@@ -13,13 +13,14 @@ BUI1 command buffer, layout rects or a new state. Only the entry program holds `
 
 ## Run the demo
 
-Export a bundle first. Running from the store reloads every called cell and is about 100 times slower.
+Export a bundle first, and use a Binaric build that caches compiled callees (`4b5557e` or later). BIRC, the
+default engine, is the fast one. Avoid `--engine interp` with the store: it reloads every called cell.
 
 ```sh
 for d in lib backend demo; do binaric project import-dir $d; done
 mkdir -p dist && binaric store export workbench -o dist/workbench.bnr
-binaric-ui run dist/workbench.bnr --root workbench --engine interp --width 1280 --height 720
-binaric-ui run dist/workbench.bnr --root workbench --engine interp --width 800 --height 480   # embedded density
+binaric-ui run dist/workbench.bnr --root workbench --width 1280 --height 720
+binaric-ui run dist/workbench.bnr --root workbench --width 800 --height 480   # embedded density
 ```
 
 `binaric-ui` is built from `crates/binaric-ui` in the Binaric repo. Tab, Enter, Escape and the arrow
@@ -38,8 +39,9 @@ in `test/heavy.json` are left out of `binaric.json`.
 
 ## Known limits
 
-* **Speed.** A Workbench frame takes about 60 ms on interp and 90 ms on BIRC. Both engines copy a `buf` on every
-  operation, and BIRC also recompiles a callee on every call.
+* **Speed.** One Workbench step (input, layout and frame) takes about 15 ms on BIRC and 75 ms on interp. Binaric
+  builds before `4b5557e` recompile a callee on every call, which makes BIRC about 7 times slower. Both engines
+  copy a `buf` on every operation.
 * **ESP32.** The panel backend runs in the simulator only. The device VM allows 8 arguments per call and 8 call
   targets per image, with a 1 KiB arena. See section 8 of the spec.
 * **Text** widths are computed for the mono font, because pure cells cannot measure text. Text must be valid UTF-8.
