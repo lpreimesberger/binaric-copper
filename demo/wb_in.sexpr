@@ -1,0 +1,7 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; wb_in(bytes st, bytes rects, i64 id, i64 px, i64 py) -> (bool): pointer inside control id
+(program [] ((%st bytes) (%rects bytes) (%id i64) (%px i64) (%py i64)) -> (bool)
+  ((%x %y %w %h) (call @wb_ctl %st %rects %id))
+  (%r (call @cu_hit %px %py %x %y %w %h))
+  (results %r))

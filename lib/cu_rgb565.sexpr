@@ -1,0 +1,11 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; cu_rgb565 (i64 rgba) -> (i64): 0xRRGGBBAA to RGB565
+(program [] ((%c i64)) -> (i64)
+  (%r (prim bitand (prim shr_u %c 24) 255))
+  (%g (prim bitand (prim shr_u %c 16) 255))
+  (%b (prim bitand (prim shr_u %c 8) 255))
+  (%r5 (prim shl (prim shr_u %r 3) 11))
+  (%g6 (prim shl (prim shr_u %g 2) 5))
+  (%b5 (prim shr_u %b 3))
+  (results (prim bitor (prim bitor %r5 %g6) %b5)))

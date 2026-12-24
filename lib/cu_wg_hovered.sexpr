@@ -1,0 +1,13 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; cu_wg_hovered(i64 state, bytes th) -> (bool): hover bit, not disabled, and the theme is not embedded (mode slot 28 is not 1)
+(program [] ((%state i64) (%th bytes)) -> (bool)
+  (%hov (call @cu_wg_bit %state 1))
+  (%dis (call @cu_wg_bit %state 8))
+  (%mode (call @cu_tok %th 28))
+  (%emb (prim eq %mode 1))
+  (%nd (prim not %dis))
+  (%ne (prim not %emb))
+  (%h1 (prim and %hov %nd))
+  (%r (prim and %h1 %ne))
+  (results %r))

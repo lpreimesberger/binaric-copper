@@ -1,0 +1,19 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; cu_list_hit (i64 px, py, x, y, w, h, row_h, top, n) -> (i64): row index or -1; only whole rows that fit in h count
+(program [] ((%px i64) (%py i64) (%x i64) (%y i64) (%w i64) (%h i64) (%row_h i64) (%top i64) (%n i64)) -> (i64)
+  (%in (call @cu_hit %px %py %x %y %w %h))
+  (%rel (prim sub %py %y))
+  ((%ok1 %q) (prim div_s %rel %row_h))
+  ((%ok2 %vis) (prim div_s %h %row_h))
+  (%idx (prim add %top %q))
+  (%a1 (prim and %in %ok1))
+  (%a2 (prim and %a1 %ok2))
+  (%a3 (prim lt %q %vis))
+  (%a4 (prim and %a2 %a3))
+  (%a5 (prim lt %idx %n))
+  (%a6 (prim lt -1 %idx))
+  (%a7 (prim and %a4 %a5))
+  (%ok (prim and %a7 %a6))
+  (%r (select %ok %idx -1))
+  (results %r))

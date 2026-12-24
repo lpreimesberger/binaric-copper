@@ -1,0 +1,15 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; sdt_find_y(bytes frame, i64 rgba) -> (i64): y of the first RECT of that colour, or -1
+(program [] ((%frame bytes) (%rgba i64)) -> (i64)
+  ((%fat %ffy) (theta ((%f_at i64 9) (%f_y i64 -1))
+      ((%nx %op %cx %cy %cw %ch %p %q %rc %tx) (call @cu_cmd %frame %f_at))
+      (%isr (prim eq %op 2))
+      (%same (prim eq %rc %rgba))
+      (%unset (prim lt %f_y 0))
+      (%hit0 (prim and %isr %same))
+      (%hit (prim and %hit0 %unset))
+      (%f_y2 (select %hit %cy %f_y))
+      (%more (prim lt -1 %nx))
+      (results %more %nx %f_y2)))
+  (results %ffy))

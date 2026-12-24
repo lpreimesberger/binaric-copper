@@ -1,0 +1,13 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; cu_frame_end(buf b, i64 c) -> (bool, bytes): freeze and slice [0, abs c); ok is c > 0
+(program [] ((%b buf) (%c i64)) -> (bool bytes)
+  (%zero (const i64 0))
+  (%full (prim buf_freeze %b))
+  (%neg (prim lt %c %zero))
+  (%negc (prim sub %zero %c))
+  (%n (select %neg %negc %c))
+  ((%sok %frame) (prim bytes_slice %full 0 %n))
+  (%pos (prim lt %zero %c))
+  (%ok (prim and %pos %sok))
+  (results %ok %frame))

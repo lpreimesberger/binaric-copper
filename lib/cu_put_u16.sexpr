@@ -1,0 +1,14 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; cu_put_u16(buf b, i64 at, i64 v) -> (buf): low 16 bits LE at at; zero bytes skipped when 0 <= v < 65536
+(program [] ((%b buf) (%at i64) (%v i64)) -> (buf)
+  (%zero (const i64 0))
+  (%lim (const i64 65536))
+  (%neg (prim lt %v %zero))
+  (%nonneg (prim not %neg))
+  (%hi (prim lt %v %lim))
+  (%small (prim and %nonneg %hi))
+  (%a1 (prim add %at 1))
+  (%b0 (call @cu_put_byte %b %at %v 0 %small))
+  (%b1 (call @cu_put_byte %b0 %a1 %v 8 %small))
+  (results %b1))

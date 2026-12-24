@@ -1,0 +1,8 @@
+{
+  "region_args": {
+    "0:0": "%items"
+  },
+  "node_outputs": {
+    "0:0": "%n"
+  }
+}

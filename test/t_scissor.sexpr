@@ -1,0 +1,8 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; SET_SCISSOR golden with a negative y and a zero-clamped w.
+(program [] () -> (bytes)
+  ((%b0 %c0) (call @cu_frame_begin 64 0))
+  ((%b1 %c1) (call @cu_scissor %b0 %c0 10 -2 0 5))
+  ((%ok %frame) (call @cu_frame_end %b1 %c1))
+  (results %frame))

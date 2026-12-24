@@ -1,0 +1,49 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; cu_text_slow: general path of cu_text (overflow, clamps, unbounded fields); cu_text calls it when its fast path does not apply
+; cu_text(buf b, i64 c, i64 x, i64 y, i64 max_w, i64 font, i64 size, i64 rgba, bytes text) -> (buf, i64): TEXT op 05, 23 + len bytes; empty or over 65535 emits nothing
+(program [] ((%b buf) (%c i64) (%x i64) (%y i64) (%max_w i64) (%font i64) (%size i64) (%rgba i64) (%text bytes)) -> (buf i64)
+  (%zero (const i64 0))
+  (%tlen (prim bytes_len %text))
+  (%big (prim lt 65535 %tlen))
+  (%empty (prim eq %tlen %zero))
+  (%skip (prim or %empty %big))
+  ((%b9 %c9)
+    (if %skip
+      (then (results %b %c))
+      (else
+        (%sz (prim add %tlen 23))
+        (%cs (prim add %c %sz))
+        ((%b0 %len) (prim buf_len %b))
+        (%pos (prim lt %zero %c))
+        (%noroom (prim lt %len %cs))
+        (%room (prim not %noroom))
+        (%fits (prim and %pos %room))
+        ((%b8 %c8)
+          (if %fits
+            (then
+              (%b1 (call @cu_set8 %b0 %c 5))
+              (%xo (prim add %c 1))
+              (%b2 (call @cu_put_i32 %b1 %xo %x))
+              (%yo (prim add %c 5))
+              (%b3 (call @cu_put_i32 %b2 %yo %y))
+              (%mo (prim add %c 9))
+              (%b4 (call @cu_put_i32 %b3 %mo %max_w))
+              (%fo (prim add %c 13))
+              (%b5 (call @cu_put_u16 %b4 %fo %font))
+              (%so (prim add %c 15))
+              (%b6 (call @cu_put_u16 %b5 %so %size))
+              (%ro (prim add %c 17))
+              (%b7 (call @cu_put_i32 %b6 %ro %rgba))
+              (%lo (prim add %c 21))
+              (%b8a (call @cu_put_u16 %b7 %lo %tlen))
+              (%to (prim add %c 23))
+              ((%b8b %wok) (prim buf_write %b8a %to %text))
+              (results %b8b %cs))
+            (else
+              (%negc (prim sub %zero %c))
+              (%ov (prim lt %c %zero))
+              (%rc (select %ov %c %negc))
+              (results %b0 %rc))))
+        (results %b8 %c8))))
+  (results %b9 %c9))

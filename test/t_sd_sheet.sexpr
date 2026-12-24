@@ -1,0 +1,22 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; t_sd_sheet(sw, sh, mode, filter) -> (bool): frame ok, RECT/BORDER inside the surface and inside the modal (after the scrim), scissor balanced
+(program [] ((%sw i64) (%sh i64) (%mode i64) (%filter bytes)) -> (bool)
+  (%th (call @cu_theme %mode))
+  (%items (const bytes #x"416C7068610A626574610A414C5048414245540A67616D6D610A64656C74610A657073696C6F6E0A7A6574610A6574610A74686574610A696F74610A6B617070610A6C616D626461"))
+  (%title (const bytes #x"46696E642063656C6C"))
+  (%rowh (call @cu_tok %th 19))
+  (%barh (call @cu_tok %th 20))
+  ((%mx %my %mw %mh %lx %ly %lw %lh) (call @cu_sheet_place %sw %sh %rowh %barh))
+  ((%b0 %c0) (call @cu_frame_begin 8192 0))
+  ((%b1 %c1) (call @cu_sheet %b0 %c0 %th %sw %sh %title %items %filter 2 0 0))
+  ((%fok %frame) (call @cu_frame_end %b1 %c1))
+  ((%wi1 %wd1 %wdok1) (call @sdt_walk %frame 9 0 0 %sw %sh))
+  ((%wi2 %wd2 %wdok2) (call @sdt_walk %frame 32 %mx %my %mw %mh))
+  (%z (prim eq %wd1 0))
+  (%a (prim and %fok %wi1))
+  (%b (prim and %a %wi2))
+  (%c (prim and %b %wdok1))
+  (%d (prim and %c %wdok2))
+  (%r (prim and %d %z))
+  (results %r))

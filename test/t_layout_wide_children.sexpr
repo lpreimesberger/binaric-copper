@@ -1,0 +1,7 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; Fixed children wider than the container: edge clamping keeps rects inside the root.
+(program [] () -> (bytes)
+  ((%nodes) (call @t_nodes_wide))
+  ((%ok %rects) (call @cu_layout %nodes 0 0 100 100))
+  (results %rects))

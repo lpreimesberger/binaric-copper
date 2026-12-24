@@ -1,0 +1,17 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; t_wb_quit () -> (bool): close quits; Escape with no overlay quits; Escape with the tray open only closes the tray
+(program [] () -> (bool)
+  (%t (const bytes #x""))
+  (%s0 (call @wb_init 1280 720))
+  ((%s1 %qa) (call @wb_update %s0 1 0 0 0 %t))
+  ((%s2 %qb) (call @wb_update %s0 7 0 0 8 %t))
+  (%open (call @wb_open_sensor 1280 720))
+  ((%s3 %qc) (call @wb_update %open 7 0 0 8 %t))
+  (%kind (call @wb_get %s3 14))
+  (%closed (prim eq %kind 0))
+  (%nq (prim not %qc))
+  (%r0 (prim and %qa %qb))
+  (%r1 (prim and %r0 %closed))
+  (%r (prim and %r1 %nq))
+  (results %r))

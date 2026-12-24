@@ -1,0 +1,11 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; cu_clamp(i64 v, i64 lo, i64 hi) -> (i64): clamp to lo..hi; lo wins if hi < lo
+(program [] ((%v i64) (%lo i64) (%hi i64)) -> (i64)
+  (%ltlo (prim lt %v %lo))
+  (%a (select %ltlo %lo %v))
+  (%gthi (prim lt %hi %a))
+  (%b (select %gthi %hi %a))
+  (%hilo (prim lt %hi %lo))
+  (%r (select %hilo %lo %b))
+  (results %r))

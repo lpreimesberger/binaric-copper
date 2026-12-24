@@ -1,0 +1,18 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; cu_item_count(bytes items) -> (i64): 0 for empty, else newlines + 1
+(program [] ((%items bytes)) -> (i64)
+  (%len (prim bytes_len %items))
+  (%has (prim lt 0 %len))
+  ((%nl %ei) (theta ((%c_n i64 0) (%c_i i64 0))
+      ((%ok %byte) (prim bytes_at %items %c_i))
+      (%isnl0 (prim eq %byte 10))
+      (%isnl (prim and %ok %isnl0))
+      (%inc (select %isnl 1 0))
+      (%n2 (prim add %c_n %inc))
+      (%i2 (prim add %c_i 1))
+      (%more (prim lt %i2 %len))
+      (results %more %n2 %i2)))
+  (%plus (prim add %nl 1))
+  (%cnt (select %has %plus 0))
+  (results %cnt))

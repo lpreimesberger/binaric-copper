@@ -1,0 +1,8 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; wb_filter(bytes st) -> (bytes): the sheet filter text after the 84 slot bytes
+(program [] ((%st bytes)) -> (bytes)
+  (%len (prim bytes_len %st))
+  (%n (prim sub %len 84))
+  ((%ok %f) (prim bytes_slice %st 84 %n))
+  (results %f))

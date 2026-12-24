@@ -1,0 +1,12 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; cu_cw(i64 k, i64 size) -> (i64): width of k mono chars: ceil(k * size * 602 / 1000), size clamped at 0
+(program [] ((%k i64) (%size i64)) -> (i64)
+  (%zero (const i64 0))
+  (%neg (prim lt %size %zero))
+  (%sz (select %neg %zero %size))
+  (%m1 (prim mul %k %sz))
+  (%m2 (prim mul %m1 602))
+  (%m3 (prim add %m2 999))
+  ((%dok %q) (prim div_s %m3 1000))
+  (results %q))

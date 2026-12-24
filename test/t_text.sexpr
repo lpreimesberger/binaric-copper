@@ -1,0 +1,9 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; TEXT golden with a negative x. colour 0x0B0F14FF is 185537791.
+(program [] () -> (bytes)
+  ((%b0 %c0) (call @cu_frame_begin 64 0))
+  (%t (const bytes #x"4869"))
+  ((%b1 %c1) (call @cu_text %b0 %c0 -3 4 0 1 13 185537791 %t))
+  ((%ok %frame) (call @cu_frame_end %b1 %c1))
+  (results %frame))

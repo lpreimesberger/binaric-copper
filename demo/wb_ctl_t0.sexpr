@@ -1,0 +1,14 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; wb_ctl_t0(cx, cy, cw, ch, ctl, gap, rowh, id) -> (x, y, w, h): ids 2 registry list and 3 Find button
+(program [] ((%cx i64) (%cy i64) (%cw i64) (%ch i64) (%ctl i64) (%gap i64) (%rowh i64) (%id i64)) -> (i64 i64 i64 i64)
+  (%l0 (prim sub %ch %ctl))
+  (%l1 (prim sub %l0 %gap))
+  (%lh_ng (prim lt %l1 0))
+  (%lh (select %lh_ng 0 %l1))
+  (%f0 (prim add %cy %ch))
+  (%fy (prim sub %f0 %ctl))
+  (%isf (prim eq %id 3))
+  (%y (select %isf %fy %cy))
+  (%h (select %isf %ctl %lh))
+  (results %cx %y %cw %h))

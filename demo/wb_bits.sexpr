@@ -1,0 +1,14 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; wb_bits(i64 id, hover, press, focus, extra) -> (i64): widget state bits 1 hover, 2 pressed, 4 focus, plus extra
+(program [] ((%id i64) (%hover i64) (%press i64) (%focus i64) (%extra i64)) -> (i64)
+  (%h (prim eq %hover %id))
+  (%p (prim eq %press %id))
+  (%f (prim eq %focus %id))
+  (%b1 (select %h 1 0))
+  (%b2 (select %p 2 0))
+  (%b4 (select %f 4 0))
+  (%r0 (prim add %b1 %b2))
+  (%r1 (prim add %r0 %b4))
+  (%r (prim add %r1 %extra))
+  (results %r))

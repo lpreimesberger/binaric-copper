@@ -1,0 +1,16 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; wb_put(buf b, i64 k, i64 v) -> (buf): write all 4 bytes of slot k (unconditional, unlike cu_put_i32)
+(program [] ((%b buf) (%k i64) (%v i64)) -> (buf)
+  (%at (prim mul %k 4))
+  (%b1 (call @cu_set8 %b %at %v))
+  (%a1 (prim add %at 1))
+  (%v8 (prim shr_u %v 8))
+  (%b2 (call @cu_set8 %b1 %a1 %v8))
+  (%a2 (prim add %at 2))
+  (%v16 (prim shr_u %v 16))
+  (%b3 (call @cu_set8 %b2 %a2 %v16))
+  (%a3 (prim add %at 3))
+  (%v24 (prim shr_u %v 24))
+  (%b4 (call @cu_set8 %b3 %a3 %v24))
+  (results %b4))

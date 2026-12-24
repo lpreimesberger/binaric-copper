@@ -1,0 +1,57 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; cu_cmd (bytes frame, i64 at) -> (next op x y w h p q rgba text): decode one BUI1 command
+(program [] ((%frame bytes) (%at i64)) -> (i64 i64 i64 i64 i64 i64 i64 i64 i64 bytes)
+  (%n (prim bytes_len %frame))
+  (%op0 (call @cu_px_u8 %frame %at))
+  (%a1 (prim add %at 1))
+  (%a5 (prim add %at 5))
+  (%a9 (prim add %at 9))
+  (%a13 (prim add %at 13))
+  (%a15 (prim add %at 15))
+  (%a17 (prim add %at 17))
+  (%a19 (prim add %at 19))
+  (%a21 (prim add %at 21))
+  (%a23 (prim add %at 23))
+  (%l16 (call @cu_px_u16 %frame %a21))
+  (%sz (select (prim eq %op0 1) 5
+        (select (prim eq %op0 2) 23
+        (select (prim eq %op0 3) 25
+        (select (prim eq %op0 4) 23
+        (select (prim eq %op0 5) (prim add 23 %l16)
+        (select (prim eq %op0 6) 17
+        (select (prim eq %op0 7) 1 0))))))))
+  (%fits (prim lt (prim add %at %sz) (prim add %n 1)))
+  (%valid (prim and (prim and (prim lt -1 %at) (prim lt 0 %sz)) %fits))
+  (%next (select %valid (prim add %at %sz) -1))
+  (%op (select %valid %op0 0))
+  (%geo (prim and (prim lt 1 %op) (prim lt %op 7)))
+  (%is5 (prim eq %op 5))
+  (%xr (call @cu_px_i32 %frame %a1))
+  (%yr (call @cu_px_i32 %frame %a5))
+  (%wr (call @cu_px_i32 %frame %a9))
+  (%hr (call @cu_px_i32 %frame %a13))
+  (%x (select %geo %xr 0))
+  (%y (select %geo %yr 0))
+  (%w (select %geo %wr 0))
+  (%h (select (prim and %geo (prim not %is5)) %hr 0))
+  (%r17 (call @cu_px_u16 %frame %a17))
+  (%r13 (call @cu_px_u16 %frame %a13))
+  (%r15 (call @cu_px_u16 %frame %a15))
+  (%r19 (call @cu_px_u16 %frame %a19))
+  (%p (select (prim or (prim or (prim eq %op 2) (prim eq %op 3)) (prim eq %op 4)) %r17
+        (select %is5 %r13 0)))
+  (%q (select (prim eq %op 3) %r19 (select %is5 %r15 0)))
+  (%c1 (call @cu_px_u32 %frame %a1))
+  (%c19 (call @cu_px_u32 %frame %a19))
+  (%c21 (call @cu_px_u32 %frame %a21))
+  (%c17 (call @cu_px_u32 %frame %a17))
+  (%rgba (select (prim eq %op 1) %c1
+          (select (prim or (prim eq %op 2) (prim eq %op 4)) %c19
+          (select (prim eq %op 3) %c21
+          (select %is5 %c17 0)))))
+  (%is5v (prim and %valid %is5))
+  (%ts (select %is5v %a23 0))
+  (%tl (select %is5v %l16 0))
+  ((%tok %text) (prim bytes_slice %frame %ts %tl))
+  (results (select %valid %next -1) %op %x %y %w %h %p %q %rgba %text))

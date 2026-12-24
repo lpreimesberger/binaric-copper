@@ -1,0 +1,18 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; wb_box(tx, ty, tw, th, head, pad) -> (cx, cy, cw, ch): content box of a tile, exactly as cu_tile computes it (1px border, header, pad)
+(program [] ((%tx i64) (%ty i64) (%tw i64) (%th i64) (%head i64) (%pad i64)) -> (i64 i64 i64 i64)
+  (%p1 (prim add %pad 1))
+  (%cx (prim add %tx %p1))
+  (%cy0 (prim add %ty %head))
+  (%cy (prim add %cy0 %pad))
+  (%p2 (prim mul %p1 2))
+  (%cw0 (prim sub %tw %p2))
+  (%cw_ng (prim lt %cw0 0))
+  (%cw (select %cw_ng 0 %cw0))
+  (%hp0 (prim add %head %p1))
+  (%hp (prim add %hp0 %pad))
+  (%ch0 (prim sub %th %hp))
+  (%ch_ng (prim lt %ch0 0))
+  (%ch (select %ch_ng 0 %ch0))
+  (results %cx %cy %cw %ch))

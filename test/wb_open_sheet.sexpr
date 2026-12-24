@@ -1,0 +1,10 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; wb_open_sheet(i64 w, i64 h) -> (bytes): fresh state, 3 next to Find cell, then activate
+(program [] ((%w i64) (%h i64)) -> (bytes)
+  (%s0 (call @wb_init %w %h))
+  (%s1 (call @wb_nav %s0 2))
+  (%s2 (call @wb_nav %s1 2))
+  (%s3 (call @wb_nav %s2 2))
+  (%s4 (call @wb_nav %s3 7))
+  (results %s4))

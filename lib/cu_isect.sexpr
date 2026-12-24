@@ -1,0 +1,21 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; cu_isect (x,y,w,h, cx,cy,cw,ch) -> (x,y,w,h): intersection, w/h never negative
+(program [] ((%x i64) (%y i64) (%w i64) (%h i64) (%cx i64) (%cy i64) (%cw i64) (%ch i64)) -> (i64 i64 i64 i64)
+  (%w0 (select (prim lt %w 0) 0 %w))
+  (%h0 (select (prim lt %h 0) 0 %h))
+  (%cw0 (select (prim lt %cw 0) 0 %cw))
+  (%ch0 (select (prim lt %ch 0) 0 %ch))
+  (%x0 (select (prim lt %x %cx) %cx %x))
+  (%y0 (select (prim lt %y %cy) %cy %y))
+  (%xr (prim add %x %w0))
+  (%yb (prim add %y %h0))
+  (%xe (prim add %cx %cw0))
+  (%ye (prim add %cy %ch0))
+  (%x1 (select (prim lt %xr %xe) %xr %xe))
+  (%y1 (select (prim lt %yb %ye) %yb %ye))
+  (%nw0 (prim sub %x1 %x0))
+  (%nh0 (prim sub %y1 %y0))
+  (%nw (select (prim lt %nw0 0) 0 %nw0))
+  (%nh (select (prim lt %nh0 0) 0 %nh0))
+  (results %x0 %y0 %nw %nh))

@@ -1,0 +1,9 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; A command that ends exactly at the buffer end keeps a positive cursor.
+(program [] () -> (i64)
+  ((%b0 %c0) (call @cu_frame_begin 64 0))
+  (%t (const bytes #x"4141414141414141414141414141414141414141414141414141414141414141"))
+  ((%b1 %c1) (call @cu_text %b0 %c0 0 0 0 1 10 0 %t))
+  (%fz (prim buf_freeze %b1))
+  (results %c1))

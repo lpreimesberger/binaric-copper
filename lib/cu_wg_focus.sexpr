@@ -1,0 +1,9 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; cu_wg_focus(buf b, i64 c, cx, cy, cw, ch, x, y, w, h, radius, i64 state, bytes th) -> (buf, i64): focus ring (border.focus, focus_w) when the focus bit is set
+(program [] ((%b buf) (%c i64) (%cx i64) (%cy i64) (%cw i64) (%ch i64) (%x i64) (%y i64) (%w i64) (%h i64) (%radius i64) (%state i64) (%th bytes)) -> (buf i64)
+  (%foc (call @cu_wg_bit %state 4))
+  (%fc (call @cu_tok %th 7))
+  (%fw (call @cu_tok %th 27))
+  ((%b1 %c1) (call @cu_wg_frame_when %b %c %foc %cx %cy %cw %ch %x %y %w %h %radius %fw %fc))
+  (results %b1 %c1))

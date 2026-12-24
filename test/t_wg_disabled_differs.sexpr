@@ -1,0 +1,14 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; a disabled button (state 8) draws different bytes from an enabled one (state 0)
+(program [] () -> (bool)
+  (%th (call @cu_theme 0))
+  ((%b0 %c0) (call @cu_frame_begin 4096 0))
+  ((%b1 %c1) (call @cu_button %b0 %c0 %th 4 6 120 26 #x"52756e" 0))
+  ((%ok1 %f1) (call @cu_frame_end %b1 %c1))
+  ((%b2 %c2) (call @cu_frame_begin 4096 0))
+  ((%b3 %c3) (call @cu_button %b2 %c2 %th 4 6 120 26 #x"52756e" 8))
+  ((%ok2 %f2) (call @cu_frame_end %b3 %c3))
+  (%eq (prim bytes_eq %f1 %f2))
+  (%r (prim not %eq))
+  (results %r))

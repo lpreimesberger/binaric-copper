@@ -1,0 +1,39 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; cu_present_panel (cap display:0, bytes frame) -> (cap display:0, bool ok, i64 err): walk a BUI1 frame onto the SPI panel
+(program [hw] ((%d (cap display:0)) (%frame bytes)) -> ((cap display:0) bool i64)
+  (%n (prim bytes_len %frame))
+  (%cnt (select (prim lt 3 %n) 4 0))
+  ((%mok %m4) (prim bytes_slice %frame 0 %cnt))
+  (%mg (prim and %mok (prim bytes_eq %m4 #x"42554931")))
+  ((%dA %oA %eA)
+    (if %mg
+      (then
+        ((%okb %stk0) (prim buf_new 272 0))
+        (%base16 (call @cu_px_rect16 0 0 65535 65535))
+        ((%stk00 %okw) (prim buf_write %stk0 0 %base16))
+        (%has (prim lt 4 %n))
+        ((%dB %oB %eB)
+          (if %has
+            (then
+              ((%stF %atF %dC %depF %okF %erF)
+                (theta ((%st buf %stk00) (%at i64 4) (%dd (cap display:0) %d) (%dep i64 0) (%ok bool true) (%er i64 0))
+                  ((%next %op %x %y %w %h %p %q %rgba %text) (call @cu_cmd %frame %at))
+                  (%bad (prim lt %next 0))
+                  ((%dd2 %st2 %dep2 %ok2 %er2)
+                    (if %bad
+                      (then (results %dd %st %dep false 22))
+                      (else
+                        ((%ea %eb %ec %ed %ee) (call @cu_px_exec %dd %st %dep %op %x %y %w %h %p %q %rgba %text))
+                        (results %ea %eb %ec %ed %ee))))
+                  (%more (prim lt %next %n))
+                  (%cont (prim and %ok2 %more))
+                  (results %cont %st2 %next %dd2 %dep2 %ok2 %er2)))
+              (%junk (prim buf_freeze %stF))
+              (results %dC %okF %erF))
+            (else
+              (%junk2 (prim buf_freeze %stk00))
+              (results %d true 0))))
+        (results %dB %oB %eB))
+      (else (results %d false 22))))
+  (results %dA %oA %eA))

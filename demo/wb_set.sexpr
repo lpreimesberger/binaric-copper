@@ -1,0 +1,8 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; wb_set(bytes st, i64 k, i64 v) -> (bytes): st with slot k set; the filter text is kept
+(program [] ((%st bytes) (%k i64) (%v i64)) -> (bytes)
+  (%b0 (prim buf_of_bytes %st))
+  (%b1 (call @wb_put %b0 %k %v))
+  (%r (prim buf_freeze %b1))
+  (results %r))

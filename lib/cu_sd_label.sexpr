@@ -1,0 +1,17 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; cu_sd_label(buf b, i64 c, x, y, w, h, align, font, size, rgba, bytes text) -> (buf, i64): cu_label only when the box is at least one line high, so text never leaves its box vertically
+(program [] ((%b buf) (%c i64) (%x i64) (%y i64) (%w i64) (%h i64) (%align i64) (%font i64) (%size i64) (%rgba i64) (%text bytes)) -> (buf i64)
+  (%s12 (prim mul %size 12))
+  (%s12p (prim add %s12 9))
+  ((%dk %lh) (prim div_s %s12p 10))
+  (%short (prim lt %h %lh))
+  (%fits (prim not %short))
+  ((%b9 %c9)
+    (if %fits
+      (then
+        ((%b2 %c2) (call @cu_label %b %c %x %y %w %h %align %font %size %rgba %text))
+        (results %b2 %c2))
+      (else
+        (results %b %c))))
+  (results %b9 %c9))

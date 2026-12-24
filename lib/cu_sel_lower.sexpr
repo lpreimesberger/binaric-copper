@@ -1,0 +1,10 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; cu_sel_lower (i64 b) -> (i64): ASCII lower-case of one byte
+(program [] ((%b i64)) -> (i64)
+  (%ge (prim lt 64 %b))
+  (%le (prim lt %b 91))
+  (%up (prim and %ge %le))
+  (%low (prim add %b 32))
+  (%r (select %up %low %b))
+  (results %r))

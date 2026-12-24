@@ -1,0 +1,14 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; cu_node(i64 kind, i64 sizing, i64 size, i64 pad, i64 gap, i64 first_child, i64 child_count) -> (bytes): one 12-byte layout node
+(program [] ((%kind i64) (%sizing i64) (%size i64) (%pad i64) (%gap i64) (%fc i64) (%cc i64)) -> (bytes)
+  ((%ok %b0) (prim buf_new 12 0))
+  (%b1 (call @cu_set8 %b0 0 %kind))
+  (%b2 (call @cu_set8 %b1 1 %sizing))
+  (%b3 (call @cu_put_u16 %b2 2 %size))
+  (%b4 (call @cu_put_u16 %b3 4 %pad))
+  (%b5 (call @cu_put_u16 %b4 6 %gap))
+  (%b6 (call @cu_put_u16 %b5 8 %fc))
+  (%b7 (call @cu_put_u16 %b6 10 %cc))
+  (%r (prim buf_freeze %b7))
+  (results %r))

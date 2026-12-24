@@ -1,0 +1,13 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; cu_place_rect(buf arena, i64 idx, i64 x, i64 y, i64 w, i64 h) -> (buf): i32 x y w h at 16*idx
+(program [] ((%b buf) (%idx i64) (%x i64) (%y i64) (%w i64) (%h i64)) -> (buf)
+  (%base (prim mul %idx 16))
+  (%yo (prim add %base 4))
+  (%wo (prim add %base 8))
+  (%ho (prim add %base 12))
+  (%b1 (call @cu_put_i32 %b %base %x))
+  (%b2 (call @cu_put_i32 %b1 %yo %y))
+  (%b3 (call @cu_put_i32 %b2 %wo %w))
+  (%b4 (call @cu_put_i32 %b3 %ho %h))
+  (results %b4))

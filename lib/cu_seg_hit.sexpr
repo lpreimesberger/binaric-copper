@@ -1,0 +1,14 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; cu_seg_hit (i64 px, py, x, y, w, h, n) -> (i64): segment index or -1. Edge j sits at x + floor(j*w/n)
+(program [] ((%px i64) (%py i64) (%x i64) (%y i64) (%w i64) (%h i64) (%n i64)) -> (i64)
+  (%in (call @cu_hit %px %py %x %y %w %h))
+  (%rel (prim sub %px %x))
+  (%m1 (prim mul (prim add %rel 1) %n))
+  (%m (prim sub %m1 1))
+  ((%ok %k) (prim div_s %m %w))
+  (%nok (prim lt 0 %n))
+  (%a (prim and %in %ok))
+  (%b (prim and %a %nok))
+  (%r (select %b %k -1))
+  (results %r))

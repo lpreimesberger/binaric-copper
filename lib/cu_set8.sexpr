@@ -1,0 +1,8 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; cu_set8(buf b, i64 at, i64 v) -> (buf): store byte v & 255 at at (no-op out of range)
+(program [] ((%b buf) (%at i64) (%v i64)) -> (buf)
+  (%ff (const i64 255))
+  (%byte (prim bitand %v %ff))
+  ((%b2 %ok) (prim buf_set %b %at %byte))
+  (results %b2))

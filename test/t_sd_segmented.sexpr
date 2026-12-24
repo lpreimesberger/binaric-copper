@@ -1,0 +1,15 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; t_sd_segmented(w, h, mode, state) -> (bool): frame ok, every RECT/BORDER inside the control box, no scissor
+(program [] ((%w i64) (%h i64) (%mode i64) (%state i64)) -> (bool)
+  (%th (call @cu_theme %mode))
+  (%items (const bytes #x"43656C6C730A47726170680A5472616365"))
+  ((%b0 %c0) (call @cu_frame_begin 4096 0))
+  ((%b1 %c1) (call @cu_segmented %b0 %c0 %th 5 5 %w %h %items 1 2 %state))
+  ((%fok %frame) (call @cu_frame_end %b1 %c1))
+  ((%wi %wd %wdok) (call @sdt_walk %frame 9 5 5 %w %h))
+  (%z (prim eq %wd 0))
+  (%a (prim and %fok %wi))
+  (%b (prim and %a %wdok))
+  (%r (prim and %b %z))
+  (results %r))

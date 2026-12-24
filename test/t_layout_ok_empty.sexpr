@@ -1,0 +1,7 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; Empty table is invalid.
+(program [] () -> (bool)
+  (%nodes (const bytes #x""))
+  ((%ok %rects) (call @cu_layout %nodes 0 0 100 100))
+  (results %ok))

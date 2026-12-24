@@ -1,0 +1,7 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; cu_px_u32 (bytes b, i64 at) -> (i64): LE u32
+(program [] ((%b bytes) (%at i64)) -> (i64)
+  (%lo (call @cu_px_u16 %b %at))
+  (%hi (call @cu_px_u16 %b (prim add %at 2)))
+  (results (prim bitor %lo (prim shl %hi 16))))

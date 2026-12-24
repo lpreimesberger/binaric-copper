@@ -1,0 +1,36 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; cu_border_slow: general path of cu_border (overflow, clamps, unbounded fields); cu_border calls it when its fast path does not apply
+; cu_border(buf b, i64 c, i64 x, i64 y, i64 w, i64 h, i64 radius, i64 width, i64 rgba) -> (buf, i64): BORDER op 03, 25 bytes
+(program [] ((%b buf) (%c i64) (%x i64) (%y i64) (%w i64) (%h i64) (%radius i64) (%width i64) (%rgba i64)) -> (buf i64)
+  (%zero (const i64 0))
+  (%size (const i64 25))
+  ((%b0 %len) (prim buf_len %b))
+  (%cs (prim add %c %size))
+  (%pos (prim lt %zero %c))
+  (%noroom (prim lt %len %cs))
+  (%room (prim not %noroom))
+  (%fits (prim and %pos %room))
+  ((%b9 %c9)
+    (if %fits
+      (then
+    (%t0 (call @cu_clamp %w 0 2147483647))
+    (%t1 (call @cu_clamp %h 0 2147483647))
+    (%t2 (call @cu_clamp %radius 0 65535))
+    (%t3 (call @cu_clamp %width 0 65535))
+    (%b1 (call @cu_set8 %b0 %c 3))
+    (%b2 (call @cu_put_i32 %b1 (prim add %c 1) %x))
+    (%b3 (call @cu_put_i32 %b2 (prim add %c 5) %y))
+    (%b4 (call @cu_put_i32 %b3 (prim add %c 9) %t0))
+    (%b5 (call @cu_put_i32 %b4 (prim add %c 13) %t1))
+    (%b6 (call @cu_put_u16 %b5 (prim add %c 17) %t2))
+    (%b7 (call @cu_put_u16 %b6 (prim add %c 19) %t3))
+    (%b8 (call @cu_put_i32 %b7 (prim add %c 21) %rgba))
+    (%cn (prim add %c 25))
+    (results %b8 %cn))
+      (else
+        (%negc (prim sub %zero %c))
+        (%ov (prim lt %c %zero))
+        (%rc (select %ov %c %negc))
+        (results %b0 %rc))))
+  (results %b9 %c9))

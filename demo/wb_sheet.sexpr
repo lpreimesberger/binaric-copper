@@ -1,0 +1,16 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; wb_sheet(bytes st, bytes rects) -> (x, y, w, h, lx, ly, lw, lh): centred modal box and its list box
+(program [] ((%st bytes) (%rects bytes)) -> (i64 i64 i64 i64 i64 i64 i64 i64)
+  (%sw (call @wb_get %st 0))
+  (%sh (call @wb_get %st 1))
+  (%dens (call @wb_get %st 19))
+  (%th (call @cu_theme %dens))
+  (%rowh_o (const i64 76))
+  ((%rowh_ok %rowh_b) (prim bytes_at %th %rowh_o))
+  (%rowh (prim add %rowh_b 0))
+  (%barh_o (const i64 80))
+  ((%barh_ok %barh_b) (prim bytes_at %th %barh_o))
+  (%barh (prim add %barh_b 0))
+  ((%x %y %w %h %lx %ly %lw %lh) (call @cu_sheet_place %sw %sh %rowh %barh))
+  (results %x %y %w %h %lx %ly %lw %lh))

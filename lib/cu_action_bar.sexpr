@@ -1,0 +1,22 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; cu_action_bar(buf b, i64 c, bytes th, x, y, w, h, bytes title) -> (buf, i64): raised bar, 1px bottom rule, 3px amber mark, bold title
+(program [] ((%b buf) (%c i64) (%th bytes) (%x i64) (%y i64) (%w i64) (%h i64) (%title bytes)) -> (buf i64)
+  (%raised (call @cu_tok %th 2))
+  (%subtle (call @cu_tok %th 5))
+  (%amber (call @cu_tok %th 13))
+  (%ink (call @cu_tok %th 8))
+  (%pad (call @cu_tok %th 24))
+  (%font (call @cu_tok %th 22))
+  (%inset (prim shr_s %pad 1))
+  (%hr (prim sub %h 1))
+  (%ry (prim add %y %hr))
+  (%mh (prim sub %hr (prim shl %inset 1)))
+  (%my (prim add %y %inset))
+  (%tx (prim add %x (prim add 3 %pad)))
+  (%tw (prim sub %w (prim add 3 (prim shl %pad 1))))
+  ((%b1 %c1) (call @cu_wg_fill %b %c %x %y %w %h %x %y %w %h 0 %raised))
+  ((%b2 %c2) (call @cu_wg_fill %b1 %c1 %x %y %w %h %x %ry %w 1 0 %subtle))
+  ((%b3 %c3) (call @cu_wg_fill %b2 %c2 %x %y %w %h %x %my 3 %mh 0 %amber))
+  ((%b4 %c4) (call @cu_wg_text %b3 %c3 %x %y %w %h %tx %y %tw %hr 0 2 %font %ink %title))
+  (results %b4 %c4))

@@ -1,0 +1,6 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; Clamp.
+(program [] ((%v i64) (%lo i64) (%hi i64)) -> (i64)
+  ((%r) (call @cu_clamp %v %lo %hi))
+  (results %r))

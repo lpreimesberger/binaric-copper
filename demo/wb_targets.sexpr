@@ -1,0 +1,7 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; wb_targets() -> (bytes): target picker items
+(program [] () -> (bytes)
+  (%s (const str "linux-x86_64\nlinux-arm64\nesp32-s3\nwasm32"))
+  (%b (prim str_as_bytes %s))
+  (results %b))

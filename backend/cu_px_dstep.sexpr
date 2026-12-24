@@ -1,0 +1,15 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; cu_px_dstep (cap, bytes scissor, x0, y0, dx, dy, n, width, rgba) -> (cap, bool, err): n+1 square stamps along a diagonal, stops on first failure
+(program [hw] ((%d (cap display:0)) (%sc bytes) (%x0 i64) (%y0 i64) (%dx i64) (%dy i64) (%n i64) (%wd i64) (%rgba i64)) -> ((cap display:0) bool i64)
+  ((%dF %okF %erF %sF)
+    (theta ((%dd (cap display:0) %d) (%ok bool true) (%er i64 0) (%s i64 0))
+      ((%okq %qx) (prim div_s (prim mul %s %dx) %n))
+      ((%okr %qy) (prim div_s (prim mul %s %dy) %n))
+      (%px (prim add %x0 %qx))
+      (%py (prim add %y0 %qy))
+      ((%d2 %o2 %e2) (call @cu_px_fill %dd %sc %px %py %wd %wd %rgba))
+      (%s1 (prim add %s 1))
+      (%more (prim lt %s1 (prim add %n 1)))
+      (results (prim and %more %o2) %d2 %o2 %e2 %s1)))
+  (results %dF %okF %erF))

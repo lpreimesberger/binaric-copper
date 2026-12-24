@@ -1,0 +1,6 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; Item count.
+(program [] ((%items bytes)) -> (i64)
+  ((%n) (call @cu_item_count %items))
+  (results %n))

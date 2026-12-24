@@ -1,0 +1,7 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; Token slot read.
+(program [] ((%mode i64) (%slot i64)) -> (i64)
+  ((%th) (call @cu_theme %mode))
+  ((%v) (call @cu_tok %th %slot))
+  (results %v))

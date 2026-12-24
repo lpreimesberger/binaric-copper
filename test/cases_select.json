@@ -1,0 +1,8 @@
+[
+  {"name": "scroll_list_hit_seg_cycle", "root": "t_select_lists", "args": [], "expect_bool": true},
+  {"name": "picker_and_sheet_placement", "root": "t_select_place", "args": [], "expect_bool": true},
+  {"name": "picker_event_transitions", "root": "t_select_picker_event", "args": [], "expect_bool": true},
+  {"name": "sheet_place_and_event", "root": "t_select_sheet", "args": [], "expect_bool": true},
+  {"name": "filter_count_nth", "root": "t_select_filter", "args": [], "expect_bool": true},
+  {"name": "picker_place_sweep", "root": "t_select_sweep", "args": [], "expect_bool": true}
+]

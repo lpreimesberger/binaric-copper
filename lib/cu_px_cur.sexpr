@@ -1,0 +1,6 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; cu_px_cur (buf stk, i64 dep) -> (buf, bytes): the 16-byte scissor at slot dep
+(program [] ((%stk buf) (%dep i64)) -> (buf bytes)
+  ((%s1 %ok %sc) (prim buf_read %stk (prim mul %dep 16) 16))
+  (results %s1 %sc))

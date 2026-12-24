@@ -1,0 +1,20 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; wb_ctl_bar(bx, by, bw, bh, ctl, gap, pad, id) -> (x, y, w, h): ids 0 segmented and 1 density toggle in the action bar
+(program [] ((%bx i64) (%by i64) (%bw i64) (%bh i64) (%ctl i64) (%gap i64) (%pad i64) (%id i64)) -> (i64 i64 i64 i64)
+  (%d0 (prim sub %bh %ctl))
+  (%d_ng (prim lt %d0 0))
+  (%d (select %d_ng 0 %d0))
+  ((%dok %half) (prim div_s %d 2))
+  (%ty (prim add %by %half))
+  (%segw (prim mul %ctl 9))
+  (%togw (prim mul %ctl 4))
+  (%tx0 (prim add %bx %bw))
+  (%tx1 (prim sub %tx0 %pad))
+  (%tx (prim sub %tx1 %togw))
+  (%sx0 (prim sub %tx %gap))
+  (%sx (prim sub %sx0 %segw))
+  (%is1 (prim eq %id 1))
+  (%x (select %is1 %tx %sx))
+  (%w (select %is1 %togw %segw))
+  (results %x %ty %w %ctl))

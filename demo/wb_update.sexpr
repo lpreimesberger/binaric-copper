@@ -1,0 +1,32 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; wb_update(bytes state, i64 ek, x, y, act, bytes text) -> (bytes state, bool quit): one normalized event
+(program [] ((%st bytes) (%ek i64) (%x i64) (%y i64) (%act i64) (%text bytes)) -> (bytes bool)
+  (%rects (call @wb_layout %st))
+  (%pa (prim eq %ek 3))
+  (%pb (prim eq %ek 4))
+  (%pc (prim eq %ek 5))
+  (%pab (prim or %pa %pb))
+  (%ptr (prim or %pab %pc))
+  (%st0 (if %ptr
+    (then
+      (%t1 (call @wb_set %st 3 %x))
+      (%t2 (call @wb_set %t1 4 %y))
+      (results %t2))
+    (else
+      (results %st))))
+  ((%st1 %cons) (call @wb_overlay %st0 %rects %ek %x %y %act %text))
+  (%st2 (if %cons
+    (then
+      (results %st1))
+    (else
+      (%sb (call @wb_base %st1 %rects %ek %x %y %act))
+      (results %sb))))
+  (%e_close (prim eq %ek 1))
+  (%e_esc (prim eq %ek 7))
+  (%e_cancel_k (prim eq %act 8))
+  (%e_cancel (prim and %e_esc %e_cancel_k))
+  (%qr (prim or %e_close %e_cancel))
+  (%ncons (prim not %cons))
+  (%quit (prim and %qr %ncons))
+  (results %st2 %quit))

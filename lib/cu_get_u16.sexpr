@@ -1,0 +1,16 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; cu_get_u16(bytes b, i64 at) -> (i64): unsigned LE u16, 0 if out of range
+(program [] ((%b bytes) (%at i64)) -> (i64)
+  (%len (prim bytes_len %b))
+  (%e (prim add %at 2))
+  (%neg (prim lt %at 0))
+  (%over (prim lt %len %e))
+  (%bad (prim or %neg %over))
+  (%a1 (prim add %at 1))
+  ((%ok0 %v0) (prim bytes_at %b %at))
+  ((%ok1 %v1) (prim bytes_at %b %a1))
+  (%hi (prim shl %v1 8))
+  (%u (prim bitor %v0 %hi))
+  (%r (select %bad 0 %u))
+  (results %r))

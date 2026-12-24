@@ -1,0 +1,7 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; wb_action_names() -> (bytes): last action names, indexed by slot 20
+(program [] () -> (bytes)
+  (%s (const str "ready\nsegment\ndensity\nlist row\nfind cell\nengine\ntarget\ntarget picked\nrun\nlive\nsensor\nsensor picked\nsheet picked\ndismissed\nresized"))
+  (%b (prim str_as_bytes %s))
+  (results %b))

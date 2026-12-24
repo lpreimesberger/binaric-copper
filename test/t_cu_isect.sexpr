@@ -1,0 +1,13 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; t_cu_isect (x,y,w,h,cx,cy,cw,ch, ex,ey,ew,eh) -> bool: cu_isect returns the expected rect
+(program [] ((%x i64) (%y i64) (%w i64) (%h i64) (%cx i64) (%cy i64) (%cw i64) (%ch i64) (%ex i64) (%ey i64) (%ew i64) (%eh i64)) -> (bool)
+  ((%rx %ry %rw %rh) (call @cu_isect %x %y %w %h %cx %cy %cw %ch))
+  (%b1 (prim eq %rx %ex))
+  (%b2 (prim eq %ry %ey))
+  (%b3 (prim eq %rw %ew))
+  (%b4 (prim eq %rh %eh))
+  (%c1 (prim and %b1 %b2))
+  (%c2 (prim and %c1 %b3))
+  (%c3 (prim and %c2 %b4))
+  (results %c3))

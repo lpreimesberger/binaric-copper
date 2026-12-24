@@ -1,0 +1,32 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; cu_line_slow: general path of cu_line (overflow, clamps, unbounded fields); cu_line calls it when its fast path does not apply
+; cu_line(buf b, i64 c, i64 x0, i64 y0, i64 x1, i64 y1, i64 width, i64 rgba) -> (buf, i64): LINE op 04, 23 bytes
+(program [] ((%b buf) (%c i64) (%x0 i64) (%y0 i64) (%x1 i64) (%y1 i64) (%width i64) (%rgba i64)) -> (buf i64)
+  (%zero (const i64 0))
+  (%size (const i64 23))
+  ((%b0 %len) (prim buf_len %b))
+  (%cs (prim add %c %size))
+  (%pos (prim lt %zero %c))
+  (%noroom (prim lt %len %cs))
+  (%room (prim not %noroom))
+  (%fits (prim and %pos %room))
+  ((%b9 %c9)
+    (if %fits
+      (then
+    (%t0 (call @cu_clamp %width 0 65535))
+    (%b1 (call @cu_set8 %b0 %c 4))
+    (%b2 (call @cu_put_i32 %b1 (prim add %c 1) %x0))
+    (%b3 (call @cu_put_i32 %b2 (prim add %c 5) %y0))
+    (%b4 (call @cu_put_i32 %b3 (prim add %c 9) %x1))
+    (%b5 (call @cu_put_i32 %b4 (prim add %c 13) %y1))
+    (%b6 (call @cu_put_u16 %b5 (prim add %c 17) %t0))
+    (%b7 (call @cu_put_i32 %b6 (prim add %c 19) %rgba))
+    (%cn (prim add %c 23))
+    (results %b7 %cn))
+      (else
+        (%negc (prim sub %zero %c))
+        (%ov (prim lt %c %zero))
+        (%rc (select %ov %c %negc))
+        (results %b0 %rc))))
+  (results %b9 %c9))

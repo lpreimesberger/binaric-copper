@@ -1,0 +1,12 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; cu_wg_frame_when(buf b, i64 c, bool flag, cx, cy, cw, ch, x, y, w, h, radius, width, rgba) -> (buf, i64): cu_wg_frame when flag, else nothing
+(program [] ((%b buf) (%c i64) (%flag bool) (%cx i64) (%cy i64) (%cw i64) (%ch i64) (%x i64) (%y i64) (%w i64) (%h i64) (%radius i64) (%width i64) (%rgba i64)) -> (buf i64)
+  ((%b9 %c9)
+    (if %flag
+      (then
+        ((%b1 %c1) (call @cu_wg_frame %b %c %cx %cy %cw %ch %x %y %w %h %radius %width %rgba))
+        (results %b1 %c1))
+      (else
+        (results %b %c))))
+  (results %b9 %c9))

@@ -1,0 +1,7 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; wb_nav(bytes st, i64 act) -> (bytes): one encoder nav action (2 next, 1 prev, 7 activate, 8 cancel)
+(program [] ((%st bytes) (%act i64)) -> (bytes)
+  (%e (const bytes #x""))
+  ((%s2 %q) (call @wb_update %st 7 0 0 %act %e))
+  (results %s2))

@@ -1,0 +1,12 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; t_wb_click_closes_tray () -> (bool): pointer down over the Run button with the sensor tray open closes the tray and does not run
+(program [] () -> (bool)
+  (%a (call @wb_open_sensor 1280 720))
+  (%b (call @wb_click %a 600 237))
+  (%kind (call @wb_get %b 14))
+  (%runs (call @wb_get %b 18))
+  (%closed (prim eq %kind 0))
+  (%norun (prim eq %runs 0))
+  (%r (prim and %closed %norun))
+  (results %r))

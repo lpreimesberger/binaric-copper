@@ -1,0 +1,17 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; cu_sel_contains (bytes hay, bytes nd) -> (bool): ASCII case-insensitive substring; empty nd matches
+(program [] ((%hay bytes) (%nd bytes)) -> (bool)
+  (%hl (prim bytes_len %hay))
+  (%nl (prim bytes_len %nd))
+  (%last (prim sub %hl %nl))
+  (%lim (prim add %last 1))
+  ((%sf %fnd) (theta ((%s i64 0) (%f bool false))
+    (%hit (call @cu_sel_at %hay %nd %s))
+    (%f1 (prim or %f %hit))
+    (%s1 (prim add %s 1))
+    (%more (prim lt %s1 %lim))
+    (%nf1 (prim not %f1))
+    (%cont (prim and %more %nf1))
+    (results %cont %s1 %f1)))
+  (results %fnd))

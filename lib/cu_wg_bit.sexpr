@@ -1,0 +1,7 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; cu_wg_bit(i64 state, i64 bit) -> (bool): the state bit (a power of two) is set
+(program [] ((%state i64) (%bit i64)) -> (bool)
+  (%m (prim bitand %state %bit))
+  (%r (prim eq %m %bit))
+  (results %r))

@@ -1,0 +1,9 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; cu_sd_fit(i64 py, ph, top, h) -> (i64 y, hh): a band from py, ph high, cut to the box top..top+h (y is clamped into it)
+(program [] ((%py i64) (%ph i64) (%top i64) (%h i64)) -> (i64 i64)
+  (%bot (prim add %top %h))
+  (%y (call @cu_clamp %py %top %bot))
+  (%room (prim sub %bot %y))
+  (%hh (call @cu_clamp %ph 0 %room))
+  (results %y %hh))

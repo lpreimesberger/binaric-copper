@@ -1,0 +1,11 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; status bar: frame ok and every RECT/BORDER inside the rect
+(program [] ((%w i64) (%h i64) (%mode i64)) -> (bool)
+  (%th (call @cu_theme %mode))
+  ((%b0 %c0) (call @cu_frame_begin 4096 0))
+  ((%b1 %c1) (call @cu_status_bar %b0 %c0 %th 4 6 %w %h #x"7265616479" #x"31322063656c6c73"))
+  ((%ok %frame) (call @cu_frame_end %b1 %c1))
+  (%inr (call @cu_wg_inside %frame 4 6 %w %h))
+  (%r (prim and %ok %inr))
+  (results %r))

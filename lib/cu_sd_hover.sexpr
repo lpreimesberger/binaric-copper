@@ -1,0 +1,13 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; cu_sd_hover(bytes th, i64 state) -> (bool): hover bit, not disabled, and ignored in embedded mode (slot 28 = 1)
+(program [] ((%th bytes) (%state i64)) -> (bool)
+  (%h (call @cu_sd_has %state 1))
+  (%d (call @cu_sd_has %state 8))
+  (%mode (call @cu_tok %th 28))
+  (%emb (prim eq %mode 1))
+  (%nd (prim not %d))
+  (%ne (prim not %emb))
+  (%a (prim and %h %nd))
+  (%r (prim and %a %ne))
+  (results %r))

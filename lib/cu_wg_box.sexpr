@@ -1,0 +1,15 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; cu_wg_box(i64 cx, cy, cw, ch, x, y, w, h) -> (x, y, w, h): the rect clipped to the clip rect, never negative and never outside it
+(program [] ((%cx i64) (%cy i64) (%cw i64) (%ch i64) (%x i64) (%y i64) (%w i64) (%h i64)) -> (i64 i64 i64 i64)
+  (%xe (prim add %cx %cw))
+  (%ye (prim add %cy %ch))
+  (%xr (prim add %x %w))
+  (%yr (prim add %y %h))
+  (%x0 (call @cu_clamp %x %cx %xe))
+  (%x1 (call @cu_clamp %xr %cx %xe))
+  (%y0 (call @cu_clamp %y %cy %ye))
+  (%y1 (call @cu_clamp %yr %cy %ye))
+  (%w0 (prim sub %x1 %x0))
+  (%h0 (prim sub %y1 %y0))
+  (results %x0 %y0 %w0 %h0))

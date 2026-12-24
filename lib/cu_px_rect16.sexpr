@@ -1,0 +1,9 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; cu_px_rect16 (x,y,w,h) -> (bytes): one scissor slot, four LE i32
+(program [] ((%x i64) (%y i64) (%w i64) (%h i64)) -> (bytes)
+  (%a (call @cu_px_b4 %x))
+  (%b (call @cu_px_b4 %y))
+  (%c (call @cu_px_b4 %w))
+  (%d (call @cu_px_b4 %h))
+  (results (prim bytes_concat %a %b %c %d)))

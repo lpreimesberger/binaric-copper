@@ -1,0 +1,18 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; cu_sel_drop_char (bytes f) -> (bytes): f without its last UTF-8 character; empty stays empty
+(program [] ((%f bytes)) -> (bytes)
+  (%len (prim bytes_len %f))
+  (%start (prim sub %len 1))
+  (%li (theta ((%i i64 %start))
+    ((%bok %bv) (prim bytes_at %f %i))
+    (%cm (prim bitand %bv 192))
+    (%isc (prim eq %cm 128))
+    (%gt (prim lt 0 %i))
+    (%cont (prim and %gt %isc))
+    (%im1 (prim sub %i 1))
+    (%inew (select %cont %im1 %i))
+    (results %cont %inew)))
+  (%lg (select (prim lt 0 %len) %li 0))
+  ((%sok %sl) (prim bytes_slice %f 0 %lg))
+  (results %sl))

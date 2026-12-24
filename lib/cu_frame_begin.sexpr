@@ -1,0 +1,17 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; cu_frame_begin(i64 cap, i64 bg) -> (buf, i64): BUI1 magic and CLEAR, cursor 9; cap outside 64..65535 becomes 16384
+(program [] ((%cap i64) (%bg i64)) -> (buf i64)
+  (%lo (prim lt %cap 64))
+  (%hi (prim lt 65535 %cap))
+  (%bad (prim or %lo %hi))
+  (%capv (select %bad 16384 %cap))
+  ((%ok %b0) (prim buf_new %capv 0))
+  (%b1 (call @cu_set8 %b0 0 66))
+  (%b2 (call @cu_set8 %b1 1 85))
+  (%b3 (call @cu_set8 %b2 2 73))
+  (%b4 (call @cu_set8 %b3 3 49))
+  (%b5 (call @cu_set8 %b4 4 1))
+  (%b6 (call @cu_put_i32 %b5 5 %bg))
+  (%cur (select %ok 9 -1))
+  (results %b6 %cur))

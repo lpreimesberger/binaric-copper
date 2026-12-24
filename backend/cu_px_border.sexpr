@@ -1,0 +1,28 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; cu_px_border (cap display, bytes scissor, x, y, w, h, width, rgba) -> (cap, bool, err): four edge fill_rects inside the rect
+(program [hw] ((%d (cap display:0)) (%sc bytes) (%x i64) (%y i64) (%w i64) (%h i64) (%bw i64) (%rgba i64)) -> ((cap display:0) bool i64)
+  (%th (select (prim lt %bw %h) %bw %h))
+  (%tw (select (prim lt %bw %w) %bw %w))
+  (%yb (prim sub (prim add %y %h) %th))
+  (%xr (prim sub (prim add %x %w) %tw))
+  ((%d1 %o1 %e1) (call @cu_px_fill %d %sc %x %y %w %th %rgba))
+  ((%d2 %o2 %e2)
+    (if %o1
+      (then
+        ((%a2 %b2 %c2) (call @cu_px_fill %d1 %sc %x %yb %w %th %rgba))
+        (results %a2 %b2 %c2))
+      (else (results %d1 %o1 %e1))))
+  ((%d3 %o3 %e3)
+    (if %o2
+      (then
+        ((%a3 %b3 %c3) (call @cu_px_fill %d2 %sc %x %y %tw %h %rgba))
+        (results %a3 %b3 %c3))
+      (else (results %d2 %o2 %e2))))
+  ((%d4 %o4 %e4)
+    (if %o3
+      (then
+        ((%a4 %b4 %c4) (call @cu_px_fill %d3 %sc %xr %y %tw %h %rgba))
+        (results %a4 %b4 %c4))
+      (else (results %d3 %o3 %e3))))
+  (results %d4 %o4 %e4))

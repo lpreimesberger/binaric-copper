@@ -1,0 +1,8 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; LINE golden with a negative x0. rgba 0x80402010 is 2151686160.
+(program [] () -> (bytes)
+  ((%b0 %c0) (call @cu_frame_begin 64 0))
+  ((%b1 %c1) (call @cu_line %b0 %c0 -1 0 5 7 2 2151686160))
+  ((%ok %frame) (call @cu_frame_end %b1 %c1))
+  (results %frame))

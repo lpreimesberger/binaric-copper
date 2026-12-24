@@ -1,0 +1,6 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; cu_present_window ((cap window), bytes frame) -> ((cap window), bool ok, i64 err): one ui_present of a BUI1 frame
+(program [ui] ((%w (cap window)) (%frame bytes)) -> ((cap window) bool i64)
+  ((%w1 %ok %err) (bedrock ui_present %w %frame))
+  (results %w1 %ok %err))

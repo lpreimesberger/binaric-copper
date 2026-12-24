@@ -1,0 +1,6 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; t_wb_frames_ok () -> (bool): idle, sensor tray and sheet frames are valid and within the 16384-byte cap
+(program [] () -> (bool)
+  (%r (call @wb_frames_ok))
+  (results %r))

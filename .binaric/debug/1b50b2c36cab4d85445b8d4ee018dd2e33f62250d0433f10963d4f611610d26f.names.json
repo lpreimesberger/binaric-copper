@@ -1,0 +1,9 @@
+{
+  "region_args": {
+    "0:0": "%text",
+    "0:1": "%size"
+  },
+  "node_outputs": {
+    "0:0": "%w"
+  }
+}

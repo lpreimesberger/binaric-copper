@@ -1,0 +1,12 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; cu_cycle_step (i64 sel, n, dir) -> (i64): sel + dir wrapped into 0..n-1; 0 when n < 1
+(program [] ((%sel i64) (%n i64) (%dir i64)) -> (i64)
+  (%t (prim add %sel %dir))
+  ((%ok %m) (prim rem_s %t %n))
+  (%neg (prim lt %m 0))
+  (%mm (prim add %m %n))
+  (%m1 (select %neg %mm %m))
+  (%pos (prim lt 0 %n))
+  (%r (select %pos %m1 0))
+  (results %r))

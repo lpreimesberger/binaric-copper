@@ -1,0 +1,29 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; workbench((cap window)) -> ((cap window)): Binaric Workbench event loop, ui_poll_event with 250 ms timeout when live, else blocking
+(program [ui] ((%w0 (cap window))) -> ((cap window))
+  ((%w1 %ww %wh %wsc) (bedrock ui_size %w0))
+  (%st0 (call @wb_init %ww %wh))
+  (%rects0 (call @wb_layout %st0))
+  (%key0 (call @wb_key %st0))
+  ((%wf %sf %rf %kf) (theta ((%wc (cap window) %w1) (%st bytes %st0) (%rects bytes %rects0) (%key i64 %key0))
+      (%live (call @wb_get %st 8))
+      (%live1 (prim eq %live 1))
+      (%tmo (select %live1 250 -1))
+      ((%w2 %kind %a %b %c %txt) (bedrock ui_poll_event %wc %tmo))
+      ((%ek %x %y %act) (call @cu_event_window %kind %a %b %c))
+      (%tb (prim str_as_bytes %txt))
+      ((%st2 %quit) (call @wb_update %st %ek %x %y %act %tb))
+      (%key2 (call @wb_key %st2))
+      (%same (prim eq %key2 %key))
+      (%rects2 (if %same
+        (then (results %rects))
+        (else
+          (%rr (call @wb_layout %st2))
+          (results %rr))))
+      ((%fok %frame %oa) (call @wb_frame %st2 %rects2))
+      ((%w3 %pok %perr) (bedrock ui_present %w2 %frame))
+      (%nq (prim not %quit))
+      (%cont (prim and %nq %pok))
+      (results %cont %w3 %st2 %rects2 %key2)))
+  (results %wf))

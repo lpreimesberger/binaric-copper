@@ -1,0 +1,13 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; wb_vis(bytes st, bytes rects) -> (i64): whole list rows that fit, at least 1
+(program [] ((%st bytes) (%rects bytes)) -> (i64)
+  (%dens (call @wb_get %st 19))
+  (%th (call @cu_theme %dens))
+  (%rowh_o (const i64 76))
+  ((%rowh_ok %rowh_b) (prim bytes_at %th %rowh_o))
+  (%rowh (prim add %rowh_b 0))
+  ((%x %y %w %h) (call @wb_ctl %st %rects 2))
+  ((%qok %q) (prim div_s %h %rowh))
+  (%v (call @cu_clamp %q 1 100000))
+  (results %v))

@@ -1,0 +1,4386 @@
+{
+  "schema_version": 1,
+  "name": "binaric-copper",
+  "license": "MIT",
+  "copyright": [
+    "Copyright (c) 2026 Creative Artistic Technology Camp"
+  ],
+  "store": ".binaric",
+  "roots": {
+    "cu_action_bar": "cu_action_bar",
+    "cu_badge": "cu_badge",
+    "cu_border": "cu_border",
+    "cu_border_slow": "cu_border_slow",
+    "cu_button": "cu_button",
+    "cu_chars": "cu_chars",
+    "cu_clamp": "cu_clamp",
+    "cu_cmd": "cu_cmd",
+    "cu_cw": "cu_cw",
+    "cu_cycle": "cu_cycle",
+    "cu_cycle_step": "cu_cycle_step",
+    "cu_event_encoder": "cu_event_encoder",
+    "cu_event_window": "cu_event_window",
+    "cu_filter_count": "cu_filter_count",
+    "cu_filter_nth": "cu_filter_nth",
+    "cu_frame_begin": "cu_frame_begin",
+    "cu_frame_end": "cu_frame_end",
+    "cu_get_i32": "cu_get_i32",
+    "cu_get_u16": "cu_get_u16",
+    "cu_hit": "cu_hit",
+    "cu_isect": "cu_isect",
+    "cu_item": "cu_item",
+    "cu_item_count": "cu_item_count",
+    "cu_key_act": "cu_key_act",
+    "cu_label": "cu_label",
+    "cu_layout": "cu_layout",
+    "cu_layout_children": "cu_layout_children",
+    "cu_line": "cu_line",
+    "cu_line_slow": "cu_line_slow",
+    "cu_list": "cu_list",
+    "cu_list_hit": "cu_list_hit",
+    "cu_node": "cu_node",
+    "cu_picker": "cu_picker",
+    "cu_picker_event": "cu_picker_event",
+    "cu_picker_place": "cu_picker_place",
+    "cu_place_rect": "cu_place_rect",
+    "cu_prefix_end": "cu_prefix_end",
+    "cu_put_byte": "cu_put_byte",
+    "cu_put_i32": "cu_put_i32",
+    "cu_put_u16": "cu_put_u16",
+    "cu_px_b4": "cu_px_b4",
+    "cu_px_cells": "cu_px_cells",
+    "cu_px_cur": "cu_px_cur",
+    "cu_px_i32": "cu_px_i32",
+    "cu_px_rect16": "cu_px_rect16",
+    "cu_px_u16": "cu_px_u16",
+    "cu_px_u32": "cu_px_u32",
+    "cu_px_u8": "cu_px_u8",
+    "cu_rect": "cu_rect",
+    "cu_rect_get": "cu_rect_get",
+    "cu_rect_slow": "cu_rect_slow",
+    "cu_rgb565": "cu_rgb565",
+    "cu_scissor": "cu_scissor",
+    "cu_scissor_end": "cu_scissor_end",
+    "cu_scissor_slow": "cu_scissor_slow",
+    "cu_scroll_to": "cu_scroll_to",
+    "cu_sd_fit": "cu_sd_fit",
+    "cu_sd_has": "cu_sd_has",
+    "cu_sd_hover": "cu_sd_hover",
+    "cu_sd_label": "cu_sd_label",
+    "cu_seg_hit": "cu_seg_hit",
+    "cu_segmented": "cu_segmented",
+    "cu_sel_at": "cu_sel_at",
+    "cu_sel_contains": "cu_sel_contains",
+    "cu_sel_drop_char": "cu_sel_drop_char",
+    "cu_sel_lower": "cu_sel_lower",
+    "cu_set8": "cu_set8",
+    "cu_sheet": "cu_sheet",
+    "cu_sheet_event": "cu_sheet_event",
+    "cu_sheet_place": "cu_sheet_place",
+    "cu_sparkline": "cu_sparkline",
+    "cu_status_bar": "cu_status_bar",
+    "cu_text": "cu_text",
+    "cu_text_slow": "cu_text_slow",
+    "cu_text_w": "cu_text_w",
+    "cu_theme": "cu_theme",
+    "cu_tile": "cu_tile",
+    "cu_tile_end": "cu_tile_end",
+    "cu_toggle": "cu_toggle",
+    "cu_tok": "cu_tok",
+    "cu_tray": "cu_tray",
+    "cu_wg_bit": "cu_wg_bit",
+    "cu_wg_box": "cu_wg_box",
+    "cu_wg_fill": "cu_wg_fill",
+    "cu_wg_fill_when": "cu_wg_fill_when",
+    "cu_wg_focus": "cu_wg_focus",
+    "cu_wg_frame": "cu_wg_frame",
+    "cu_wg_frame_when": "cu_wg_frame_when",
+    "cu_wg_hovered": "cu_wg_hovered",
+    "cu_wg_list_row": "cu_wg_list_row",
+    "cu_wg_text": "cu_wg_text",
+    "t_border": "t_border",
+    "t_clamp": "t_clamp",
+    "t_cu_cmd": "t_cu_cmd",
+    "t_cu_isect": "t_cu_isect",
+    "t_event_encoder": "t_event_encoder",
+    "t_event_window": "t_event_window",
+    "t_fit_exact": "t_fit_exact",
+    "t_hit": "t_hit",
+    "t_item": "t_item",
+    "t_item_count": "t_item_count",
+    "t_label_centre": "t_label_centre",
+    "t_label_ellipsis": "t_label_ellipsis",
+    "t_label_left": "t_label_left",
+    "t_label_multibyte": "t_label_multibyte",
+    "t_label_narrower_than_char": "t_label_narrower_than_char",
+    "t_label_right": "t_label_right",
+    "t_layout_1280": "t_layout_1280",
+    "t_layout_800": "t_layout_800",
+    "t_layout_ok_empty": "t_layout_ok_empty",
+    "t_layout_ok_len13": "t_layout_ok_len13",
+    "t_layout_ok_not_after": "t_layout_ok_not_after",
+    "t_layout_ok_range_past": "t_layout_ok_range_past",
+    "t_layout_ok_std": "t_layout_ok_std",
+    "t_layout_tiny": "t_layout_tiny",
+    "t_layout_wide_children": "t_layout_wide_children",
+    "t_line": "t_line",
+    "t_overflow_cursor": "t_overflow_cursor",
+    "t_overflow_frame": "t_overflow_frame",
+    "t_overflow_ok": "t_overflow_ok",
+    "t_rect": "t_rect",
+    "t_scissor": "t_scissor",
+    "t_scissor_end": "t_scissor_end",
+    "t_sd_cycle": "t_sd_cycle",
+    "t_sd_picker": "t_sd_picker",
+    "t_sd_segmented": "t_sd_segmented",
+    "t_sd_sheet": "t_sd_sheet",
+    "t_sd_sheet_hover": "t_sd_sheet_hover",
+    "t_sd_tray": "t_sd_tray",
+    "t_sd_tray_hover": "t_sd_tray_hover",
+    "t_select_filter": "t_select_filter",
+    "t_select_lists": "t_select_lists",
+    "t_select_picker_event": "t_select_picker_event",
+    "t_select_place": "t_select_place",
+    "t_select_sheet": "t_select_sheet",
+    "t_select_sweep": "t_select_sweep",
+    "t_text": "t_text",
+    "t_text_w": "t_text_w",
+    "t_tok": "t_tok",
+    "t_wb_click_closes_tray": "t_wb_click_closes_tray",
+    "t_wb_density_height": "t_wb_density_height",
+    "t_wb_encoder_picker": "t_wb_encoder_picker",
+    "t_wb_frames_ok": "t_wb_frames_ok",
+    "t_wb_no_overlap": "t_wb_no_overlap",
+    "t_wb_quit": "t_wb_quit",
+    "t_wb_tray_flip": "t_wb_tray_flip",
+    "t_wg_bounds_action_bar": "t_wg_bounds_action_bar",
+    "t_wg_bounds_badge": "t_wg_bounds_badge",
+    "t_wg_bounds_button": "t_wg_bounds_button",
+    "t_wg_bounds_list": "t_wg_bounds_list",
+    "t_wg_bounds_sparkline": "t_wg_bounds_sparkline",
+    "t_wg_bounds_status_bar": "t_wg_bounds_status_bar",
+    "t_wg_bounds_tile": "t_wg_bounds_tile",
+    "t_wg_bounds_toggle": "t_wg_bounds_toggle",
+    "t_wg_disabled_differs": "t_wg_disabled_differs",
+    "t_wg_hover_desktop_differs": "t_wg_hover_desktop_differs",
+    "t_wg_hover_embedded_same": "t_wg_hover_embedded_same",
+    "t_wg_list_empty": "t_wg_list_empty",
+    "t_wg_spark_map": "t_wg_spark_map",
+    "t_wg_tile_content": "t_wg_tile_content"
+  },
+  "targets": {
+    "lib": {
+      "kind": "bundle",
+      "roots": [
+        "cu_action_bar",
+        "cu_badge",
+        "cu_border",
+        "cu_border_slow",
+        "cu_button",
+        "cu_chars",
+        "cu_clamp",
+        "cu_cmd",
+        "cu_cw",
+        "cu_cycle",
+        "cu_cycle_step",
+        "cu_event_encoder",
+        "cu_event_window",
+        "cu_filter_count",
+        "cu_filter_nth",
+        "cu_frame_begin",
+        "cu_frame_end",
+        "cu_get_i32",
+        "cu_get_u16",
+        "cu_hit",
+        "cu_isect",
+        "cu_item",
+        "cu_item_count",
+        "cu_key_act",
+        "cu_label",
+        "cu_layout",
+        "cu_layout_children",
+        "cu_line",
+        "cu_line_slow",
+        "cu_list",
+        "cu_list_hit",
+        "cu_node",
+        "cu_picker",
+        "cu_picker_event",
+        "cu_picker_place",
+        "cu_place_rect",
+        "cu_prefix_end",
+        "cu_put_byte",
+        "cu_put_i32",
+        "cu_put_u16",
+        "cu_px_b4",
+        "cu_px_cells",
+        "cu_px_cur",
+        "cu_px_i32",
+        "cu_px_rect16",
+        "cu_px_u16",
+        "cu_px_u32",
+        "cu_px_u8",
+        "cu_rect",
+        "cu_rect_get",
+        "cu_rect_slow",
+        "cu_rgb565",
+        "cu_scissor",
+        "cu_scissor_end",
+        "cu_scissor_slow",
+        "cu_scroll_to",
+        "cu_sd_fit",
+        "cu_sd_has",
+        "cu_sd_hover",
+        "cu_sd_label",
+        "cu_seg_hit",
+        "cu_segmented",
+        "cu_sel_at",
+        "cu_sel_contains",
+        "cu_sel_drop_char",
+        "cu_sel_lower",
+        "cu_set8",
+        "cu_sheet",
+        "cu_sheet_event",
+        "cu_sheet_place",
+        "cu_sparkline",
+        "cu_status_bar",
+        "cu_text",
+        "cu_text_slow",
+        "cu_text_w",
+        "cu_theme",
+        "cu_tile",
+        "cu_tile_end",
+        "cu_toggle",
+        "cu_tok",
+        "cu_tray",
+        "cu_wg_bit",
+        "cu_wg_box",
+        "cu_wg_fill",
+        "cu_wg_fill_when",
+        "cu_wg_focus",
+        "cu_wg_frame",
+        "cu_wg_frame_when",
+        "cu_wg_hovered",
+        "cu_wg_list_row",
+        "cu_wg_text"
+      ],
+      "out": "dist/binaric-copper.bnr"
+    }
+  },
+  "tests": [
+    {
+      "name": "t_rect",
+      "root": "t_rect",
+      "args": [],
+      "expect_bytes": "0x42554931010000000002fcffffff020000000a00000003000000020044332211"
+    },
+    {
+      "name": "t_border",
+      "root": "t_border",
+      "args": [],
+      "expect_bytes": "0x425549310100000000030100000002000000030000000400000005000600ddccbbaa"
+    },
+    {
+      "name": "t_line",
+      "root": "t_line",
+      "args": [],
+      "expect_bytes": "0x42554931010000000004ffffffff000000000500000007000000020010204080"
+    },
+    {
+      "name": "t_text",
+      "root": "t_text",
+      "args": [],
+      "expect_bytes": "0x42554931010000000005fdffffff040000000000000001000d00ff140f0b02004869"
+    },
+    {
+      "name": "t_scissor",
+      "root": "t_scissor",
+      "args": [],
+      "expect_bytes": "0x425549310100000000060a000000feffffff0000000005000000"
+    },
+    {
+      "name": "t_scissor_end",
+      "root": "t_scissor_end",
+      "args": [],
+      "expect_bytes": "0x42554931010000000007"
+    },
+    {
+      "name": "t_overflow_frame",
+      "root": "t_overflow_frame",
+      "args": [],
+      "expect_bytes": "0x4255493101000000000200000000000000000100000001000000000000000000"
+    },
+    {
+      "name": "t_overflow_cursor",
+      "root": "t_overflow_cursor",
+      "args": [],
+      "expect_i64": -32
+    },
+    {
+      "name": "t_overflow_ok",
+      "root": "t_overflow_ok",
+      "args": [],
+      "expect_bool": false
+    },
+    {
+      "name": "t_fit_exact",
+      "root": "t_fit_exact",
+      "args": [],
+      "expect_i64": 64
+    },
+    {
+      "name": "text_w_0",
+      "root": "t_text_w",
+      "args": [
+        "0x616263",
+        10
+      ],
+      "expect_i64": 19
+    },
+    {
+      "name": "text_w_1",
+      "root": "t_text_w",
+      "args": [
+        "0x",
+        10
+      ],
+      "expect_i64": 0
+    },
+    {
+      "name": "text_w_2",
+      "root": "t_text_w",
+      "args": [
+        "0xc3a9e282ac",
+        10
+      ],
+      "expect_i64": 13
+    },
+    {
+      "name": "text_w_3",
+      "root": "t_text_w",
+      "args": [
+        "0x61f09f988062",
+        10
+      ],
+      "expect_i64": 19
+    },
+    {
+      "name": "text_w_4",
+      "root": "t_text_w",
+      "args": [
+        "0x6161616161",
+        1000
+      ],
+      "expect_i64": 3010
+    },
+    {
+      "name": "text_w_5",
+      "root": "t_text_w",
+      "args": [
+        "0xc3a9",
+        0
+      ],
+      "expect_i64": 0
+    },
+    {
+      "name": "text_w_6",
+      "root": "t_text_w",
+      "args": [
+        "0xc3a9e282ace282ace282ac",
+        10
+      ],
+      "expect_i64": 25
+    },
+    {
+      "name": "item_count_0",
+      "root": "t_item_count",
+      "args": [
+        "0x"
+      ],
+      "expect_i64": 0
+    },
+    {
+      "name": "item_count_1",
+      "root": "t_item_count",
+      "args": [
+        "0x61"
+      ],
+      "expect_i64": 1
+    },
+    {
+      "name": "item_count_2",
+      "root": "t_item_count",
+      "args": [
+        "0x610a620a63"
+      ],
+      "expect_i64": 3
+    },
+    {
+      "name": "item_count_3",
+      "root": "t_item_count",
+      "args": [
+        "0x0a"
+      ],
+      "expect_i64": 2
+    },
+    {
+      "name": "item_first",
+      "root": "t_item",
+      "args": [
+        "0x610a62620a636363",
+        0
+      ],
+      "expect_bytes": "0x61"
+    },
+    {
+      "name": "item_mid",
+      "root": "t_item",
+      "args": [
+        "0x610a62620a636363",
+        1
+      ],
+      "expect_bytes": "0x6262"
+    },
+    {
+      "name": "item_last",
+      "root": "t_item",
+      "args": [
+        "0x610a62620a636363",
+        2
+      ],
+      "expect_bytes": "0x636363"
+    },
+    {
+      "name": "item_past_end",
+      "root": "t_item",
+      "args": [
+        "0x610a62620a636363",
+        3
+      ],
+      "expect_bytes": "0x"
+    },
+    {
+      "name": "item_negative",
+      "root": "t_item",
+      "args": [
+        "0x610a62620a636363",
+        -1
+      ],
+      "expect_bytes": "0x"
+    },
+    {
+      "name": "item_empty_list",
+      "root": "t_item",
+      "args": [
+        "0x",
+        0
+      ],
+      "expect_bytes": "0x"
+    },
+    {
+      "name": "item_empty_middle",
+      "root": "t_item",
+      "args": [
+        "0x610a0a63",
+        1
+      ],
+      "expect_bytes": "0x"
+    },
+    {
+      "name": "item_empty_last",
+      "root": "t_item",
+      "args": [
+        "0x610a620a",
+        1
+      ],
+      "expect_bytes": "0x62"
+    },
+    {
+      "name": "clamp_hi",
+      "root": "t_clamp",
+      "args": [
+        5,
+        0,
+        3
+      ],
+      "expect_i64": 3
+    },
+    {
+      "name": "clamp_lo",
+      "root": "t_clamp",
+      "args": [
+        -2,
+        0,
+        3
+      ],
+      "expect_i64": 0
+    },
+    {
+      "name": "clamp_inside",
+      "root": "t_clamp",
+      "args": [
+        1,
+        0,
+        10
+      ],
+      "expect_i64": 1
+    },
+    {
+      "name": "clamp_lo_wins",
+      "root": "t_clamp",
+      "args": [
+        5,
+        4,
+        2
+      ],
+      "expect_i64": 4
+    },
+    {
+      "name": "hit_inside",
+      "root": "t_hit",
+      "args": [
+        5,
+        5,
+        0,
+        0,
+        10,
+        10
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "hit_right_edge_out",
+      "root": "t_hit",
+      "args": [
+        10,
+        5,
+        0,
+        0,
+        10,
+        10
+      ],
+      "expect_bool": false
+    },
+    {
+      "name": "hit_top_left_in",
+      "root": "t_hit",
+      "args": [
+        0,
+        0,
+        0,
+        0,
+        10,
+        10
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "hit_neg_edge_out",
+      "root": "t_hit",
+      "args": [
+        -3,
+        -3,
+        -5,
+        -5,
+        2,
+        2
+      ],
+      "expect_bool": false
+    },
+    {
+      "name": "hit_neg_inside",
+      "root": "t_hit",
+      "args": [
+        -4,
+        -4,
+        -5,
+        -5,
+        2,
+        2
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "hit_zero_width",
+      "root": "t_hit",
+      "args": [
+        5,
+        5,
+        5,
+        5,
+        0,
+        10
+      ],
+      "expect_bool": false
+    },
+    {
+      "name": "hit_negative_width",
+      "root": "t_hit",
+      "args": [
+        5,
+        5,
+        0,
+        0,
+        -1,
+        10
+      ],
+      "expect_bool": false
+    },
+    {
+      "name": "t_label_left",
+      "root": "t_label_left",
+      "args": [],
+      "expect_bytes": "0x42554931010000000005050000000a0000000000000001000a00ff140f0b0300616263"
+    },
+    {
+      "name": "t_label_centre",
+      "root": "t_label_centre",
+      "args": [],
+      "expect_bytes": "0x425549310100000000052d0000000a0000000000000001000a00ff140f0b0300616263"
+    },
+    {
+      "name": "t_label_right",
+      "root": "t_label_right",
+      "args": [],
+      "expect_bytes": "0x42554931010000000005560000000a0000000000000001000a00ff140f0b0300616263"
+    },
+    {
+      "name": "t_label_ellipsis",
+      "root": "t_label_ellipsis",
+      "args": [],
+      "expect_bytes": "0x42554931010000000005050000000a0000000000000001000a00ff140f0b030061626305180000000a0000000000000001000a00ff140f0b0300e280a6"
+    },
+    {
+      "name": "t_label_narrower_than_char",
+      "root": "t_label_narrower_than_char",
+      "args": [],
+      "expect_bytes": "0x425549310100000000"
+    },
+    {
+      "name": "t_label_multibyte",
+      "root": "t_label_multibyte",
+      "args": [],
+      "expect_bytes": "0x4255493101000000000500000000000000000000000001000a00ff140f0b0500c3a9e282ac050d000000000000000000000001000a00ff140f0b0300e280a6"
+    },
+    {
+      "name": "tok_bg_base_desktop",
+      "root": "t_tok",
+      "args": [
+        0,
+        0
+      ],
+      "expect_i64": 185537791
+    },
+    {
+      "name": "tok_bg_base_embedded",
+      "root": "t_tok",
+      "args": [
+        1,
+        0
+      ],
+      "expect_i64": 185537791
+    },
+    {
+      "name": "tok_accent_embedded",
+      "root": "t_tok",
+      "args": [
+        1,
+        11
+      ],
+      "expect_i64": 795607039
+    },
+    {
+      "name": "tok_text_on_accent",
+      "root": "t_tok",
+      "args": [
+        0,
+        17
+      ],
+      "expect_i64": 4294967295
+    },
+    {
+      "name": "tok_scrim_desktop",
+      "root": "t_tok",
+      "args": [
+        0,
+        16
+      ],
+      "expect_i64": 84413619
+    },
+    {
+      "name": "tok_control_h_desktop",
+      "root": "t_tok",
+      "args": [
+        0,
+        18
+      ],
+      "expect_i64": 26
+    },
+    {
+      "name": "tok_control_h_embedded",
+      "root": "t_tok",
+      "args": [
+        1,
+        18
+      ],
+      "expect_i64": 38
+    },
+    {
+      "name": "tok_font_desktop",
+      "root": "t_tok",
+      "args": [
+        0,
+        22
+      ],
+      "expect_i64": 13
+    },
+    {
+      "name": "tok_font_embedded",
+      "root": "t_tok",
+      "args": [
+        1,
+        22
+      ],
+      "expect_i64": 16
+    },
+    {
+      "name": "tok_mode_desktop",
+      "root": "t_tok",
+      "args": [
+        0,
+        28
+      ],
+      "expect_i64": 0
+    },
+    {
+      "name": "tok_mode_embedded",
+      "root": "t_tok",
+      "args": [
+        1,
+        28
+      ],
+      "expect_i64": 1
+    },
+    {
+      "name": "tok_overlay_offset_embedded",
+      "root": "t_tok",
+      "args": [
+        1,
+        29
+      ],
+      "expect_i64": 4
+    },
+    {
+      "name": "tok_reserved_zero",
+      "root": "t_tok",
+      "args": [
+        1,
+        31
+      ],
+      "expect_i64": 0
+    },
+    {
+      "name": "tok_out_of_range",
+      "root": "t_tok",
+      "args": [
+        0,
+        32
+      ],
+      "expect_i64": 0
+    },
+    {
+      "name": "event_00",
+      "root": "t_event_window",
+      "args": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "expect_i64": 1010001000
+    },
+    {
+      "name": "event_01",
+      "root": "t_event_window",
+      "args": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "expect_i64": 11010001000
+    },
+    {
+      "name": "event_02",
+      "root": "t_event_window",
+      "args": [
+        2,
+        800,
+        480,
+        1
+      ],
+      "expect_i64": 21018001480
+    },
+    {
+      "name": "event_03",
+      "root": "t_event_window",
+      "args": [
+        10,
+        640,
+        360,
+        0
+      ],
+      "expect_i64": 21016401360
+    },
+    {
+      "name": "event_04",
+      "root": "t_event_window",
+      "args": [
+        3,
+        12,
+        34,
+        0
+      ],
+      "expect_i64": 31010121034
+    },
+    {
+      "name": "event_05",
+      "root": "t_event_window",
+      "args": [
+        4,
+        12,
+        34,
+        1
+      ],
+      "expect_i64": 41010121034
+    },
+    {
+      "name": "event_06",
+      "root": "t_event_window",
+      "args": [
+        4,
+        12,
+        34,
+        2
+      ],
+      "expect_i64": 1010001000
+    },
+    {
+      "name": "event_07",
+      "root": "t_event_window",
+      "args": [
+        4,
+        12,
+        34,
+        3
+      ],
+      "expect_i64": 1010001000
+    },
+    {
+      "name": "event_08",
+      "root": "t_event_window",
+      "args": [
+        5,
+        12,
+        34,
+        1
+      ],
+      "expect_i64": 51010121034
+    },
+    {
+      "name": "event_09",
+      "root": "t_event_window",
+      "args": [
+        5,
+        12,
+        34,
+        2
+      ],
+      "expect_i64": 1010001000
+    },
+    {
+      "name": "event_10",
+      "root": "t_event_window",
+      "args": [
+        6,
+        0,
+        -120,
+        0
+      ],
+      "expect_i64": 60910001000
+    },
+    {
+      "name": "event_11",
+      "root": "t_event_window",
+      "args": [
+        6,
+        0,
+        120,
+        0
+      ],
+      "expect_i64": 61110001000
+    },
+    {
+      "name": "event_12",
+      "root": "t_event_window",
+      "args": [
+        6,
+        0,
+        0,
+        0
+      ],
+      "expect_i64": 61010001000
+    },
+    {
+      "name": "event_13",
+      "root": "t_event_window",
+      "args": [
+        7,
+        9,
+        0,
+        0
+      ],
+      "expect_i64": 71210001000
+    },
+    {
+      "name": "event_14",
+      "root": "t_event_window",
+      "args": [
+        7,
+        9,
+        1,
+        0
+      ],
+      "expect_i64": 71110001000
+    },
+    {
+      "name": "event_15",
+      "root": "t_event_window",
+      "args": [
+        7,
+        13,
+        0,
+        0
+      ],
+      "expect_i64": 71710001000
+    },
+    {
+      "name": "event_16",
+      "root": "t_event_window",
+      "args": [
+        7,
+        27,
+        0,
+        0
+      ],
+      "expect_i64": 71810001000
+    },
+    {
+      "name": "event_17",
+      "root": "t_event_window",
+      "args": [
+        7,
+        8,
+        0,
+        0
+      ],
+      "expect_i64": 71910001000
+    },
+    {
+      "name": "event_18",
+      "root": "t_event_window",
+      "args": [
+        7,
+        1114112,
+        0,
+        0
+      ],
+      "expect_i64": 71310001000
+    },
+    {
+      "name": "event_19",
+      "root": "t_event_window",
+      "args": [
+        7,
+        1114113,
+        0,
+        0
+      ],
+      "expect_i64": 71410001000
+    },
+    {
+      "name": "event_20",
+      "root": "t_event_window",
+      "args": [
+        7,
+        1114114,
+        0,
+        0
+      ],
+      "expect_i64": 71510001000
+    },
+    {
+      "name": "event_21",
+      "root": "t_event_window",
+      "args": [
+        7,
+        1114115,
+        0,
+        0
+      ],
+      "expect_i64": 71610001000
+    },
+    {
+      "name": "event_22",
+      "root": "t_event_window",
+      "args": [
+        7,
+        97,
+        0,
+        0
+      ],
+      "expect_i64": 1010001000
+    },
+    {
+      "name": "event_23",
+      "root": "t_event_window",
+      "args": [
+        8,
+        0,
+        0,
+        0
+      ],
+      "expect_i64": 1010001000
+    },
+    {
+      "name": "event_24",
+      "root": "t_event_window",
+      "args": [
+        9,
+        0,
+        0,
+        0
+      ],
+      "expect_i64": 81010001000
+    },
+    {
+      "name": "event_25",
+      "root": "t_event_window",
+      "args": [
+        8,
+        13,
+        0,
+        0
+      ],
+      "expect_i64": 1010001000
+    },
+    {
+      "name": "event_26",
+      "root": "t_event_window",
+      "args": [
+        99,
+        0,
+        0,
+        0
+      ],
+      "expect_i64": 1010001000
+    },
+    {
+      "name": "encoder_0",
+      "root": "t_event_encoder",
+      "args": [
+        0,
+        false,
+        false
+      ],
+      "expect_i64": 1010001000
+    },
+    {
+      "name": "encoder_1",
+      "root": "t_event_encoder",
+      "args": [
+        -1,
+        false,
+        false
+      ],
+      "expect_i64": 71110001000
+    },
+    {
+      "name": "encoder_2",
+      "root": "t_event_encoder",
+      "args": [
+        2,
+        false,
+        false
+      ],
+      "expect_i64": 71210001000
+    },
+    {
+      "name": "encoder_3",
+      "root": "t_event_encoder",
+      "args": [
+        0,
+        true,
+        false
+      ],
+      "expect_i64": 71710001000
+    },
+    {
+      "name": "encoder_4",
+      "root": "t_event_encoder",
+      "args": [
+        -1,
+        true,
+        false
+      ],
+      "expect_i64": 71710001000
+    },
+    {
+      "name": "encoder_5",
+      "root": "t_event_encoder",
+      "args": [
+        3,
+        false,
+        true
+      ],
+      "expect_i64": 71810001000
+    },
+    {
+      "name": "encoder_6",
+      "root": "t_event_encoder",
+      "args": [
+        3,
+        true,
+        true
+      ],
+      "expect_i64": 71810001000
+    },
+    {
+      "name": "t_layout_1280",
+      "root": "t_layout_1280",
+      "args": [],
+      "expect_bytes": "0x000000000000000000050000d0020000000000000000000000050000240000000000000024000000000500009402000000000000b80200000005000018000000080000002c0000007701000084020000850100002c000000f501000084020000800300002c0000007801000084020000"
+    },
+    {
+      "name": "t_layout_800",
+      "root": "t_layout_800",
+      "args": [],
+      "expect_bytes": "0x000000000000000020030000e001000000000000000000002003000024000000000000002400000020030000a401000000000000c80100002003000018000000080000002c000000e700000094010000f50000002c0000003501000094010000300200002c000000e800000094010000"
+    },
+    {
+      "name": "t_layout_tiny",
+      "root": "t_layout_tiny",
+      "args": [],
+      "expect_bytes": "0x000000000000000064000000280000000000000000000000640000002400000000000000240000006400000000000000000000002400000064000000040000000800000024000000150000000000000023000000240000001d0000000000000046000000240000001600000000000000"
+    },
+    {
+      "name": "t_layout_wide_children",
+      "root": "t_layout_wide_children",
+      "args": [],
+      "expect_bytes": "0x00000000000000006400000064000000000000000000000064000000500000000000000050000000640000001400000000000000640000006400000000000000"
+    },
+    {
+      "name": "t_layout_ok_std",
+      "root": "t_layout_ok_std",
+      "args": [],
+      "expect_bool": true
+    },
+    {
+      "name": "t_layout_ok_empty",
+      "root": "t_layout_ok_empty",
+      "args": [],
+      "expect_bool": false
+    },
+    {
+      "name": "t_layout_ok_len13",
+      "root": "t_layout_ok_len13",
+      "args": [],
+      "expect_bool": false
+    },
+    {
+      "name": "t_layout_ok_range_past",
+      "root": "t_layout_ok_range_past",
+      "args": [],
+      "expect_bool": false
+    },
+    {
+      "name": "t_layout_ok_not_after",
+      "root": "t_layout_ok_not_after",
+      "args": [],
+      "expect_bool": false
+    },
+    {
+      "name": "density_toggle_changes_control_height",
+      "root": "t_wb_density_height",
+      "args": [],
+      "expect_bool": true
+    },
+    {
+      "name": "cu_cmd_clear",
+      "root": "t_cu_cmd",
+      "args": [
+        "0x425549310144332211",
+        4,
+        9,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        287454020,
+        ""
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "cu_cmd_rect",
+      "root": "t_cu_cmd",
+      "args": [
+        "0x42554931020a000000140000001e000000280000000500ddccbbaa",
+        4,
+        27,
+        2,
+        10,
+        20,
+        30,
+        40,
+        5,
+        0,
+        2864434397,
+        ""
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "cu_cmd_border",
+      "root": "t_cu_cmd",
+      "args": [
+        "0x4255493103ffffffff0200000003000000040000000000010004030201",
+        4,
+        29,
+        3,
+        -1,
+        2,
+        3,
+        4,
+        0,
+        1,
+        16909060,
+        ""
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "cu_cmd_line",
+      "root": "t_cu_cmd",
+      "args": [
+        "0x42554931040000000000000000f9ffffff090000000200ff0000ff",
+        4,
+        27,
+        4,
+        0,
+        0,
+        -7,
+        9,
+        2,
+        0,
+        4278190335,
+        ""
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "cu_cmd_text",
+      "root": "t_cu_cmd",
+      "args": [
+        "0x425549310503000000040000006400000001001000ff00ff00050048656c6c6f",
+        4,
+        32,
+        5,
+        3,
+        4,
+        100,
+        0,
+        1,
+        16,
+        16711935,
+        "Hello"
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "cu_cmd_scissor",
+      "root": "t_cu_cmd",
+      "args": [
+        "0x425549310601000000020000000300000004000000",
+        4,
+        21,
+        6,
+        1,
+        2,
+        3,
+        4,
+        0,
+        0,
+        0,
+        ""
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "cu_cmd_end_scissor",
+      "root": "t_cu_cmd",
+      "args": [
+        "0x4255493107",
+        4,
+        5,
+        7,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        ""
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "cu_cmd_second_command",
+      "root": "t_cu_cmd",
+      "args": [
+        "0x42554931014433221107",
+        9,
+        10,
+        7,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        ""
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "cu_cmd_opcode_08_rejected",
+      "root": "t_cu_cmd",
+      "args": [
+        "0x425549310800000000000000000000000000000000",
+        4,
+        -1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        ""
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "cu_cmd_unknown_opcode_rejected",
+      "root": "t_cu_cmd",
+      "args": [
+        "0x425549310900",
+        4,
+        -1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        ""
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "cu_cmd_truncated_rect",
+      "root": "t_cu_cmd",
+      "args": [
+        "0x42554931020a00000014",
+        4,
+        -1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        ""
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "cu_cmd_truncated_text_body",
+      "root": "t_cu_cmd",
+      "args": [
+        "0x425549310503000000040000006400000001001000ff00ff0005004865",
+        4,
+        -1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        ""
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "cu_cmd_end_of_frame",
+      "root": "t_cu_cmd",
+      "args": [
+        "0x42554931",
+        4,
+        -1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        ""
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "cu_cmd_at_negative",
+      "root": "t_cu_cmd",
+      "args": [
+        "0x425549310144332211",
+        -1,
+        -1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        ""
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "cu_isect_overlap",
+      "root": "t_cu_isect",
+      "args": [
+        0,
+        0,
+        10,
+        10,
+        5,
+        5,
+        10,
+        10,
+        5,
+        5,
+        5,
+        5
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "cu_isect_contained_inner",
+      "root": "t_cu_isect",
+      "args": [
+        2,
+        3,
+        4,
+        5,
+        0,
+        0,
+        100,
+        100,
+        2,
+        3,
+        4,
+        5
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "cu_isect_contained_outer",
+      "root": "t_cu_isect",
+      "args": [
+        0,
+        0,
+        100,
+        100,
+        2,
+        3,
+        4,
+        5,
+        2,
+        3,
+        4,
+        5
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "cu_isect_disjoint",
+      "root": "t_cu_isect",
+      "args": [
+        0,
+        0,
+        5,
+        5,
+        10,
+        10,
+        5,
+        5,
+        10,
+        10,
+        0,
+        0
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "cu_isect_zero_width",
+      "root": "t_cu_isect",
+      "args": [
+        0,
+        0,
+        0,
+        10,
+        0,
+        0,
+        10,
+        10,
+        0,
+        0,
+        0,
+        10
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "cu_isect_negative_width",
+      "root": "t_cu_isect",
+      "args": [
+        0,
+        0,
+        -5,
+        10,
+        0,
+        0,
+        10,
+        10,
+        0,
+        0,
+        0,
+        10
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "cu_rgb565_white",
+      "root": "cu_rgb565",
+      "args": [
+        4294967295
+      ],
+      "expect_i64": 65535
+    },
+    {
+      "name": "cu_rgb565_black",
+      "root": "cu_rgb565",
+      "args": [
+        0
+      ],
+      "expect_i64": 0
+    },
+    {
+      "name": "cu_rgb565_red",
+      "root": "cu_rgb565",
+      "args": [
+        4278190335
+      ],
+      "expect_i64": 63488
+    },
+    {
+      "name": "cu_rgb565_green",
+      "root": "cu_rgb565",
+      "args": [
+        16711935
+      ],
+      "expect_i64": 2016
+    },
+    {
+      "name": "cu_rgb565_blue",
+      "root": "cu_rgb565",
+      "args": [
+        65535
+      ],
+      "expect_i64": 31
+    },
+    {
+      "name": "cu_rgb565_ffb020",
+      "root": "cu_rgb565",
+      "args": [
+        4289732863
+      ],
+      "expect_i64": 64900
+    },
+    {
+      "name": "segmented_0",
+      "root": "t_sd_segmented",
+      "args": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "segmented_1",
+      "root": "t_sd_segmented",
+      "args": [
+        1,
+        1,
+        0,
+        1
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "segmented_2",
+      "root": "t_sd_segmented",
+      "args": [
+        2,
+        1,
+        0,
+        0
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "segmented_3",
+      "root": "t_sd_segmented",
+      "args": [
+        3,
+        2,
+        0,
+        2
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "segmented_4",
+      "root": "t_sd_segmented",
+      "args": [
+        40,
+        26,
+        0,
+        0
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "segmented_5",
+      "root": "t_sd_segmented",
+      "args": [
+        40,
+        26,
+        0,
+        1
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "segmented_6",
+      "root": "t_sd_segmented",
+      "args": [
+        40,
+        26,
+        0,
+        8
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "segmented_7",
+      "root": "t_sd_segmented",
+      "args": [
+        40,
+        26,
+        1,
+        16
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "segmented_8",
+      "root": "t_sd_segmented",
+      "args": [
+        200,
+        26,
+        0,
+        16
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "segmented_9",
+      "root": "t_sd_segmented",
+      "args": [
+        120,
+        38,
+        1,
+        2
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "cycle_0",
+      "root": "t_sd_cycle",
+      "args": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "cycle_1",
+      "root": "t_sd_cycle",
+      "args": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "cycle_2",
+      "root": "t_sd_cycle",
+      "args": [
+        40,
+        26,
+        0,
+        1
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "cycle_3",
+      "root": "t_sd_cycle",
+      "args": [
+        150,
+        26,
+        0,
+        2
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "cycle_4",
+      "root": "t_sd_cycle",
+      "args": [
+        40,
+        26,
+        1,
+        16
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "cycle_5",
+      "root": "t_sd_cycle",
+      "args": [
+        3,
+        2,
+        0,
+        0
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "cycle_6",
+      "root": "t_sd_cycle",
+      "args": [
+        120,
+        38,
+        1,
+        8
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "picker_0",
+      "root": "t_sd_picker",
+      "args": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "picker_1",
+      "root": "t_sd_picker",
+      "args": [
+        1,
+        1,
+        0,
+        0,
+        1
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "picker_2",
+      "root": "t_sd_picker",
+      "args": [
+        120,
+        26,
+        0,
+        1,
+        1
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "picker_3",
+      "root": "t_sd_picker",
+      "args": [
+        120,
+        26,
+        0,
+        8,
+        0
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "picker_4",
+      "root": "t_sd_picker",
+      "args": [
+        120,
+        38,
+        1,
+        4,
+        0
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "picker_5",
+      "root": "t_sd_picker",
+      "args": [
+        4,
+        3,
+        1,
+        0,
+        0
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "picker_6",
+      "root": "t_sd_picker",
+      "args": [
+        160,
+        38,
+        0,
+        2,
+        1
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "tray_0",
+      "root": "t_sd_tray",
+      "args": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "tray_1",
+      "root": "t_sd_tray",
+      "args": [
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "tray_2",
+      "root": "t_sd_tray",
+      "args": [
+        130,
+        122,
+        0,
+        0,
+        0
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "tray_3",
+      "root": "t_sd_tray",
+      "args": [
+        130,
+        122,
+        0,
+        2,
+        2
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "tray_4",
+      "root": "t_sd_tray",
+      "args": [
+        160,
+        122,
+        0,
+        3,
+        1
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "tray_5",
+      "root": "t_sd_tray",
+      "args": [
+        160,
+        182,
+        1,
+        4,
+        4
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "tray_6",
+      "root": "t_sd_tray",
+      "args": [
+        40,
+        20,
+        1,
+        0,
+        0
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "tray_7",
+      "root": "t_sd_tray",
+      "args": [
+        200,
+        60,
+        0,
+        0,
+        0
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "tray_8",
+      "root": "t_sd_tray",
+      "args": [
+        2,
+        2,
+        1,
+        8,
+        8
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "tray_hover_0",
+      "root": "t_sd_tray_hover",
+      "args": [
+        0,
+        0,
+        0
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "tray_hover_1",
+      "root": "t_sd_tray_hover",
+      "args": [
+        0,
+        3,
+        2
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "tray_hover_2",
+      "root": "t_sd_tray_hover",
+      "args": [
+        0,
+        4,
+        4
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "tray_hover_3",
+      "root": "t_sd_tray_hover",
+      "args": [
+        1,
+        4,
+        4
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "tray_hover_4",
+      "root": "t_sd_tray_hover",
+      "args": [
+        1,
+        0,
+        0
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "tray_hover_5",
+      "root": "t_sd_tray_hover",
+      "args": [
+        0,
+        1,
+        0
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "scroll_list_hit_seg_cycle",
+      "root": "t_select_lists",
+      "args": [],
+      "expect_bool": true
+    },
+    {
+      "name": "picker_and_sheet_placement",
+      "root": "t_select_place",
+      "args": [],
+      "expect_bool": true
+    },
+    {
+      "name": "picker_event_transitions",
+      "root": "t_select_picker_event",
+      "args": [],
+      "expect_bool": true
+    },
+    {
+      "name": "sheet_place_and_event",
+      "root": "t_select_sheet",
+      "args": [],
+      "expect_bool": true
+    },
+    {
+      "name": "filter_count_nth",
+      "root": "t_select_filter",
+      "args": [],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_action_bar_0x0_m0",
+      "root": "t_wg_bounds_action_bar",
+      "args": [
+        0,
+        0,
+        0
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_action_bar_0x0_m1",
+      "root": "t_wg_bounds_action_bar",
+      "args": [
+        0,
+        0,
+        1
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_action_bar_0x5_m0",
+      "root": "t_wg_bounds_action_bar",
+      "args": [
+        0,
+        5,
+        0
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_action_bar_0x5_m1",
+      "root": "t_wg_bounds_action_bar",
+      "args": [
+        0,
+        5,
+        1
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_action_bar_5x0_m0",
+      "root": "t_wg_bounds_action_bar",
+      "args": [
+        5,
+        0,
+        0
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_action_bar_5x0_m1",
+      "root": "t_wg_bounds_action_bar",
+      "args": [
+        5,
+        0,
+        1
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_action_bar_1x1_m0",
+      "root": "t_wg_bounds_action_bar",
+      "args": [
+        1,
+        1,
+        0
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_action_bar_1x1_m1",
+      "root": "t_wg_bounds_action_bar",
+      "args": [
+        1,
+        1,
+        1
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_action_bar_2x3_m0",
+      "root": "t_wg_bounds_action_bar",
+      "args": [
+        2,
+        3,
+        0
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_action_bar_2x3_m1",
+      "root": "t_wg_bounds_action_bar",
+      "args": [
+        2,
+        3,
+        1
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_action_bar_3x2_m0",
+      "root": "t_wg_bounds_action_bar",
+      "args": [
+        3,
+        2,
+        0
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_action_bar_3x2_m1",
+      "root": "t_wg_bounds_action_bar",
+      "args": [
+        3,
+        2,
+        1
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_action_bar_7x9_m0",
+      "root": "t_wg_bounds_action_bar",
+      "args": [
+        7,
+        9,
+        0
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_action_bar_7x9_m1",
+      "root": "t_wg_bounds_action_bar",
+      "args": [
+        7,
+        9,
+        1
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_action_bar_10x10_m0",
+      "root": "t_wg_bounds_action_bar",
+      "args": [
+        10,
+        10,
+        0
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_action_bar_10x10_m1",
+      "root": "t_wg_bounds_action_bar",
+      "args": [
+        10,
+        10,
+        1
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_action_bar_10x0_m0",
+      "root": "t_wg_bounds_action_bar",
+      "args": [
+        10,
+        0,
+        0
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_action_bar_10x0_m1",
+      "root": "t_wg_bounds_action_bar",
+      "args": [
+        10,
+        0,
+        1
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_action_bar_0x10_m0",
+      "root": "t_wg_bounds_action_bar",
+      "args": [
+        0,
+        10,
+        0
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_action_bar_0x10_m1",
+      "root": "t_wg_bounds_action_bar",
+      "args": [
+        0,
+        10,
+        1
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_action_bar_9x4_m0",
+      "root": "t_wg_bounds_action_bar",
+      "args": [
+        9,
+        4,
+        0
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_action_bar_9x4_m1",
+      "root": "t_wg_bounds_action_bar",
+      "args": [
+        9,
+        4,
+        1
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_action_bar_120x26_m0",
+      "root": "t_wg_bounds_action_bar",
+      "args": [
+        120,
+        26,
+        0
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_action_bar_120x26_m1",
+      "root": "t_wg_bounds_action_bar",
+      "args": [
+        120,
+        26,
+        1
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_action_bar_300x36_m0",
+      "root": "t_wg_bounds_action_bar",
+      "args": [
+        300,
+        36,
+        0
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_action_bar_300x36_m1",
+      "root": "t_wg_bounds_action_bar",
+      "args": [
+        300,
+        36,
+        1
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_action_bar_48x38_m0",
+      "root": "t_wg_bounds_action_bar",
+      "args": [
+        48,
+        38,
+        0
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_action_bar_48x38_m1",
+      "root": "t_wg_bounds_action_bar",
+      "args": [
+        48,
+        38,
+        1
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_status_bar_0x0_m0",
+      "root": "t_wg_bounds_status_bar",
+      "args": [
+        0,
+        0,
+        0
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_status_bar_0x0_m1",
+      "root": "t_wg_bounds_status_bar",
+      "args": [
+        0,
+        0,
+        1
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_status_bar_0x5_m0",
+      "root": "t_wg_bounds_status_bar",
+      "args": [
+        0,
+        5,
+        0
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_status_bar_0x5_m1",
+      "root": "t_wg_bounds_status_bar",
+      "args": [
+        0,
+        5,
+        1
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_status_bar_5x0_m0",
+      "root": "t_wg_bounds_status_bar",
+      "args": [
+        5,
+        0,
+        0
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_status_bar_5x0_m1",
+      "root": "t_wg_bounds_status_bar",
+      "args": [
+        5,
+        0,
+        1
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_status_bar_1x1_m0",
+      "root": "t_wg_bounds_status_bar",
+      "args": [
+        1,
+        1,
+        0
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_status_bar_1x1_m1",
+      "root": "t_wg_bounds_status_bar",
+      "args": [
+        1,
+        1,
+        1
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_status_bar_2x3_m0",
+      "root": "t_wg_bounds_status_bar",
+      "args": [
+        2,
+        3,
+        0
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_status_bar_2x3_m1",
+      "root": "t_wg_bounds_status_bar",
+      "args": [
+        2,
+        3,
+        1
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_status_bar_3x2_m0",
+      "root": "t_wg_bounds_status_bar",
+      "args": [
+        3,
+        2,
+        0
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_status_bar_3x2_m1",
+      "root": "t_wg_bounds_status_bar",
+      "args": [
+        3,
+        2,
+        1
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_status_bar_7x9_m0",
+      "root": "t_wg_bounds_status_bar",
+      "args": [
+        7,
+        9,
+        0
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_status_bar_7x9_m1",
+      "root": "t_wg_bounds_status_bar",
+      "args": [
+        7,
+        9,
+        1
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_status_bar_10x10_m0",
+      "root": "t_wg_bounds_status_bar",
+      "args": [
+        10,
+        10,
+        0
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_status_bar_10x10_m1",
+      "root": "t_wg_bounds_status_bar",
+      "args": [
+        10,
+        10,
+        1
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_status_bar_10x0_m0",
+      "root": "t_wg_bounds_status_bar",
+      "args": [
+        10,
+        0,
+        0
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_status_bar_10x0_m1",
+      "root": "t_wg_bounds_status_bar",
+      "args": [
+        10,
+        0,
+        1
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_status_bar_0x10_m0",
+      "root": "t_wg_bounds_status_bar",
+      "args": [
+        0,
+        10,
+        0
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_status_bar_0x10_m1",
+      "root": "t_wg_bounds_status_bar",
+      "args": [
+        0,
+        10,
+        1
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_status_bar_9x4_m0",
+      "root": "t_wg_bounds_status_bar",
+      "args": [
+        9,
+        4,
+        0
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_status_bar_9x4_m1",
+      "root": "t_wg_bounds_status_bar",
+      "args": [
+        9,
+        4,
+        1
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_status_bar_120x26_m0",
+      "root": "t_wg_bounds_status_bar",
+      "args": [
+        120,
+        26,
+        0
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_status_bar_120x26_m1",
+      "root": "t_wg_bounds_status_bar",
+      "args": [
+        120,
+        26,
+        1
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_status_bar_300x36_m0",
+      "root": "t_wg_bounds_status_bar",
+      "args": [
+        300,
+        36,
+        0
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_status_bar_300x36_m1",
+      "root": "t_wg_bounds_status_bar",
+      "args": [
+        300,
+        36,
+        1
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_status_bar_48x38_m0",
+      "root": "t_wg_bounds_status_bar",
+      "args": [
+        48,
+        38,
+        0
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_status_bar_48x38_m1",
+      "root": "t_wg_bounds_status_bar",
+      "args": [
+        48,
+        38,
+        1
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_button_0x0_m0",
+      "root": "t_wg_bounds_button",
+      "args": [
+        0,
+        0,
+        0
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_button_0x0_m1",
+      "root": "t_wg_bounds_button",
+      "args": [
+        0,
+        0,
+        1
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_button_0x5_m0",
+      "root": "t_wg_bounds_button",
+      "args": [
+        0,
+        5,
+        0
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_button_0x5_m1",
+      "root": "t_wg_bounds_button",
+      "args": [
+        0,
+        5,
+        1
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_button_5x0_m0",
+      "root": "t_wg_bounds_button",
+      "args": [
+        5,
+        0,
+        0
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_button_5x0_m1",
+      "root": "t_wg_bounds_button",
+      "args": [
+        5,
+        0,
+        1
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_button_1x1_m0",
+      "root": "t_wg_bounds_button",
+      "args": [
+        1,
+        1,
+        0
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_button_1x1_m1",
+      "root": "t_wg_bounds_button",
+      "args": [
+        1,
+        1,
+        1
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_button_2x3_m0",
+      "root": "t_wg_bounds_button",
+      "args": [
+        2,
+        3,
+        0
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_button_2x3_m1",
+      "root": "t_wg_bounds_button",
+      "args": [
+        2,
+        3,
+        1
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_button_3x2_m0",
+      "root": "t_wg_bounds_button",
+      "args": [
+        3,
+        2,
+        0
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_button_3x2_m1",
+      "root": "t_wg_bounds_button",
+      "args": [
+        3,
+        2,
+        1
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_button_7x9_m0",
+      "root": "t_wg_bounds_button",
+      "args": [
+        7,
+        9,
+        0
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_button_7x9_m1",
+      "root": "t_wg_bounds_button",
+      "args": [
+        7,
+        9,
+        1
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_button_10x10_m0",
+      "root": "t_wg_bounds_button",
+      "args": [
+        10,
+        10,
+        0
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_button_10x10_m1",
+      "root": "t_wg_bounds_button",
+      "args": [
+        10,
+        10,
+        1
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_button_10x0_m0",
+      "root": "t_wg_bounds_button",
+      "args": [
+        10,
+        0,
+        0
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_button_10x0_m1",
+      "root": "t_wg_bounds_button",
+      "args": [
+        10,
+        0,
+        1
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_button_0x10_m0",
+      "root": "t_wg_bounds_button",
+      "args": [
+        0,
+        10,
+        0
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_button_0x10_m1",
+      "root": "t_wg_bounds_button",
+      "args": [
+        0,
+        10,
+        1
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_button_9x4_m0",
+      "root": "t_wg_bounds_button",
+      "args": [
+        9,
+        4,
+        0
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_button_9x4_m1",
+      "root": "t_wg_bounds_button",
+      "args": [
+        9,
+        4,
+        1
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_button_120x26_m0",
+      "root": "t_wg_bounds_button",
+      "args": [
+        120,
+        26,
+        0
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_button_120x26_m1",
+      "root": "t_wg_bounds_button",
+      "args": [
+        120,
+        26,
+        1
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_button_300x36_m0",
+      "root": "t_wg_bounds_button",
+      "args": [
+        300,
+        36,
+        0
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_button_300x36_m1",
+      "root": "t_wg_bounds_button",
+      "args": [
+        300,
+        36,
+        1
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_button_48x38_m0",
+      "root": "t_wg_bounds_button",
+      "args": [
+        48,
+        38,
+        0
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_button_48x38_m1",
+      "root": "t_wg_bounds_button",
+      "args": [
+        48,
+        38,
+        1
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_badge_0x0_m0",
+      "root": "t_wg_bounds_badge",
+      "args": [
+        0,
+        0,
+        0
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_badge_0x0_m1",
+      "root": "t_wg_bounds_badge",
+      "args": [
+        0,
+        0,
+        1
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_badge_0x5_m0",
+      "root": "t_wg_bounds_badge",
+      "args": [
+        0,
+        5,
+        0
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_badge_0x5_m1",
+      "root": "t_wg_bounds_badge",
+      "args": [
+        0,
+        5,
+        1
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_badge_5x0_m0",
+      "root": "t_wg_bounds_badge",
+      "args": [
+        5,
+        0,
+        0
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_badge_5x0_m1",
+      "root": "t_wg_bounds_badge",
+      "args": [
+        5,
+        0,
+        1
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_badge_1x1_m0",
+      "root": "t_wg_bounds_badge",
+      "args": [
+        1,
+        1,
+        0
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_badge_1x1_m1",
+      "root": "t_wg_bounds_badge",
+      "args": [
+        1,
+        1,
+        1
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_badge_2x3_m0",
+      "root": "t_wg_bounds_badge",
+      "args": [
+        2,
+        3,
+        0
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_badge_2x3_m1",
+      "root": "t_wg_bounds_badge",
+      "args": [
+        2,
+        3,
+        1
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_badge_3x2_m0",
+      "root": "t_wg_bounds_badge",
+      "args": [
+        3,
+        2,
+        0
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_badge_3x2_m1",
+      "root": "t_wg_bounds_badge",
+      "args": [
+        3,
+        2,
+        1
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_badge_7x9_m0",
+      "root": "t_wg_bounds_badge",
+      "args": [
+        7,
+        9,
+        0
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_badge_7x9_m1",
+      "root": "t_wg_bounds_badge",
+      "args": [
+        7,
+        9,
+        1
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_badge_10x10_m0",
+      "root": "t_wg_bounds_badge",
+      "args": [
+        10,
+        10,
+        0
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_badge_10x10_m1",
+      "root": "t_wg_bounds_badge",
+      "args": [
+        10,
+        10,
+        1
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_badge_10x0_m0",
+      "root": "t_wg_bounds_badge",
+      "args": [
+        10,
+        0,
+        0
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_badge_10x0_m1",
+      "root": "t_wg_bounds_badge",
+      "args": [
+        10,
+        0,
+        1
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_badge_0x10_m0",
+      "root": "t_wg_bounds_badge",
+      "args": [
+        0,
+        10,
+        0
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_badge_0x10_m1",
+      "root": "t_wg_bounds_badge",
+      "args": [
+        0,
+        10,
+        1
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_badge_9x4_m0",
+      "root": "t_wg_bounds_badge",
+      "args": [
+        9,
+        4,
+        0
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_badge_9x4_m1",
+      "root": "t_wg_bounds_badge",
+      "args": [
+        9,
+        4,
+        1
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_badge_120x26_m0",
+      "root": "t_wg_bounds_badge",
+      "args": [
+        120,
+        26,
+        0
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_badge_120x26_m1",
+      "root": "t_wg_bounds_badge",
+      "args": [
+        120,
+        26,
+        1
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_badge_300x36_m0",
+      "root": "t_wg_bounds_badge",
+      "args": [
+        300,
+        36,
+        0
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_badge_300x36_m1",
+      "root": "t_wg_bounds_badge",
+      "args": [
+        300,
+        36,
+        1
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_badge_48x38_m0",
+      "root": "t_wg_bounds_badge",
+      "args": [
+        48,
+        38,
+        0
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_badge_48x38_m1",
+      "root": "t_wg_bounds_badge",
+      "args": [
+        48,
+        38,
+        1
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_toggle_0x0_m0",
+      "root": "t_wg_bounds_toggle",
+      "args": [
+        0,
+        0,
+        0
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_toggle_0x0_m1",
+      "root": "t_wg_bounds_toggle",
+      "args": [
+        0,
+        0,
+        1
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_toggle_0x5_m0",
+      "root": "t_wg_bounds_toggle",
+      "args": [
+        0,
+        5,
+        0
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_toggle_0x5_m1",
+      "root": "t_wg_bounds_toggle",
+      "args": [
+        0,
+        5,
+        1
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_toggle_5x0_m0",
+      "root": "t_wg_bounds_toggle",
+      "args": [
+        5,
+        0,
+        0
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_toggle_5x0_m1",
+      "root": "t_wg_bounds_toggle",
+      "args": [
+        5,
+        0,
+        1
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_toggle_1x1_m0",
+      "root": "t_wg_bounds_toggle",
+      "args": [
+        1,
+        1,
+        0
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_toggle_1x1_m1",
+      "root": "t_wg_bounds_toggle",
+      "args": [
+        1,
+        1,
+        1
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_toggle_2x3_m0",
+      "root": "t_wg_bounds_toggle",
+      "args": [
+        2,
+        3,
+        0
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_toggle_2x3_m1",
+      "root": "t_wg_bounds_toggle",
+      "args": [
+        2,
+        3,
+        1
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_toggle_3x2_m0",
+      "root": "t_wg_bounds_toggle",
+      "args": [
+        3,
+        2,
+        0
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_toggle_3x2_m1",
+      "root": "t_wg_bounds_toggle",
+      "args": [
+        3,
+        2,
+        1
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_toggle_7x9_m0",
+      "root": "t_wg_bounds_toggle",
+      "args": [
+        7,
+        9,
+        0
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_toggle_7x9_m1",
+      "root": "t_wg_bounds_toggle",
+      "args": [
+        7,
+        9,
+        1
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_toggle_10x10_m0",
+      "root": "t_wg_bounds_toggle",
+      "args": [
+        10,
+        10,
+        0
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_toggle_10x10_m1",
+      "root": "t_wg_bounds_toggle",
+      "args": [
+        10,
+        10,
+        1
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_toggle_10x0_m0",
+      "root": "t_wg_bounds_toggle",
+      "args": [
+        10,
+        0,
+        0
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_toggle_10x0_m1",
+      "root": "t_wg_bounds_toggle",
+      "args": [
+        10,
+        0,
+        1
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_toggle_0x10_m0",
+      "root": "t_wg_bounds_toggle",
+      "args": [
+        0,
+        10,
+        0
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_toggle_0x10_m1",
+      "root": "t_wg_bounds_toggle",
+      "args": [
+        0,
+        10,
+        1
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_toggle_9x4_m0",
+      "root": "t_wg_bounds_toggle",
+      "args": [
+        9,
+        4,
+        0
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_toggle_9x4_m1",
+      "root": "t_wg_bounds_toggle",
+      "args": [
+        9,
+        4,
+        1
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_toggle_120x26_m0",
+      "root": "t_wg_bounds_toggle",
+      "args": [
+        120,
+        26,
+        0
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_toggle_120x26_m1",
+      "root": "t_wg_bounds_toggle",
+      "args": [
+        120,
+        26,
+        1
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_toggle_300x36_m0",
+      "root": "t_wg_bounds_toggle",
+      "args": [
+        300,
+        36,
+        0
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_toggle_300x36_m1",
+      "root": "t_wg_bounds_toggle",
+      "args": [
+        300,
+        36,
+        1
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_toggle_48x38_m0",
+      "root": "t_wg_bounds_toggle",
+      "args": [
+        48,
+        38,
+        0
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_toggle_48x38_m1",
+      "root": "t_wg_bounds_toggle",
+      "args": [
+        48,
+        38,
+        1
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_sparkline_0x0_m0",
+      "root": "t_wg_bounds_sparkline",
+      "args": [
+        0,
+        0,
+        0
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_sparkline_0x0_m1",
+      "root": "t_wg_bounds_sparkline",
+      "args": [
+        0,
+        0,
+        1
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_sparkline_0x5_m0",
+      "root": "t_wg_bounds_sparkline",
+      "args": [
+        0,
+        5,
+        0
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_sparkline_0x5_m1",
+      "root": "t_wg_bounds_sparkline",
+      "args": [
+        0,
+        5,
+        1
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_sparkline_5x0_m0",
+      "root": "t_wg_bounds_sparkline",
+      "args": [
+        5,
+        0,
+        0
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_sparkline_5x0_m1",
+      "root": "t_wg_bounds_sparkline",
+      "args": [
+        5,
+        0,
+        1
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_sparkline_1x1_m0",
+      "root": "t_wg_bounds_sparkline",
+      "args": [
+        1,
+        1,
+        0
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_sparkline_1x1_m1",
+      "root": "t_wg_bounds_sparkline",
+      "args": [
+        1,
+        1,
+        1
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_sparkline_2x3_m0",
+      "root": "t_wg_bounds_sparkline",
+      "args": [
+        2,
+        3,
+        0
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_sparkline_2x3_m1",
+      "root": "t_wg_bounds_sparkline",
+      "args": [
+        2,
+        3,
+        1
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_sparkline_3x2_m0",
+      "root": "t_wg_bounds_sparkline",
+      "args": [
+        3,
+        2,
+        0
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_sparkline_3x2_m1",
+      "root": "t_wg_bounds_sparkline",
+      "args": [
+        3,
+        2,
+        1
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_sparkline_7x9_m0",
+      "root": "t_wg_bounds_sparkline",
+      "args": [
+        7,
+        9,
+        0
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_sparkline_7x9_m1",
+      "root": "t_wg_bounds_sparkline",
+      "args": [
+        7,
+        9,
+        1
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_sparkline_10x10_m0",
+      "root": "t_wg_bounds_sparkline",
+      "args": [
+        10,
+        10,
+        0
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_sparkline_10x10_m1",
+      "root": "t_wg_bounds_sparkline",
+      "args": [
+        10,
+        10,
+        1
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_sparkline_10x0_m0",
+      "root": "t_wg_bounds_sparkline",
+      "args": [
+        10,
+        0,
+        0
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_sparkline_10x0_m1",
+      "root": "t_wg_bounds_sparkline",
+      "args": [
+        10,
+        0,
+        1
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_sparkline_0x10_m0",
+      "root": "t_wg_bounds_sparkline",
+      "args": [
+        0,
+        10,
+        0
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_sparkline_0x10_m1",
+      "root": "t_wg_bounds_sparkline",
+      "args": [
+        0,
+        10,
+        1
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_sparkline_9x4_m0",
+      "root": "t_wg_bounds_sparkline",
+      "args": [
+        9,
+        4,
+        0
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_sparkline_9x4_m1",
+      "root": "t_wg_bounds_sparkline",
+      "args": [
+        9,
+        4,
+        1
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_sparkline_120x26_m0",
+      "root": "t_wg_bounds_sparkline",
+      "args": [
+        120,
+        26,
+        0
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_sparkline_120x26_m1",
+      "root": "t_wg_bounds_sparkline",
+      "args": [
+        120,
+        26,
+        1
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_sparkline_300x36_m0",
+      "root": "t_wg_bounds_sparkline",
+      "args": [
+        300,
+        36,
+        0
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_sparkline_300x36_m1",
+      "root": "t_wg_bounds_sparkline",
+      "args": [
+        300,
+        36,
+        1
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_sparkline_48x38_m0",
+      "root": "t_wg_bounds_sparkline",
+      "args": [
+        48,
+        38,
+        0
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_bounds_sparkline_48x38_m1",
+      "root": "t_wg_bounds_sparkline",
+      "args": [
+        48,
+        38,
+        1
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_tile_bounds_0x0_m0",
+      "root": "t_wg_bounds_tile",
+      "args": [
+        0,
+        0,
+        0
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_tile_content_0x0_m0",
+      "root": "t_wg_tile_content",
+      "args": [
+        0,
+        0,
+        0
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_tile_bounds_0x0_m1",
+      "root": "t_wg_bounds_tile",
+      "args": [
+        0,
+        0,
+        1
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_tile_content_0x0_m1",
+      "root": "t_wg_tile_content",
+      "args": [
+        0,
+        0,
+        1
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_tile_bounds_0x5_m0",
+      "root": "t_wg_bounds_tile",
+      "args": [
+        0,
+        5,
+        0
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_tile_content_0x5_m0",
+      "root": "t_wg_tile_content",
+      "args": [
+        0,
+        5,
+        0
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_tile_bounds_0x5_m1",
+      "root": "t_wg_bounds_tile",
+      "args": [
+        0,
+        5,
+        1
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_tile_content_0x5_m1",
+      "root": "t_wg_tile_content",
+      "args": [
+        0,
+        5,
+        1
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_tile_bounds_5x0_m0",
+      "root": "t_wg_bounds_tile",
+      "args": [
+        5,
+        0,
+        0
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_tile_content_5x0_m0",
+      "root": "t_wg_tile_content",
+      "args": [
+        5,
+        0,
+        0
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_tile_bounds_5x0_m1",
+      "root": "t_wg_bounds_tile",
+      "args": [
+        5,
+        0,
+        1
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_tile_content_5x0_m1",
+      "root": "t_wg_tile_content",
+      "args": [
+        5,
+        0,
+        1
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_tile_bounds_1x1_m0",
+      "root": "t_wg_bounds_tile",
+      "args": [
+        1,
+        1,
+        0
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_tile_content_1x1_m0",
+      "root": "t_wg_tile_content",
+      "args": [
+        1,
+        1,
+        0
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_tile_bounds_1x1_m1",
+      "root": "t_wg_bounds_tile",
+      "args": [
+        1,
+        1,
+        1
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_tile_content_1x1_m1",
+      "root": "t_wg_tile_content",
+      "args": [
+        1,
+        1,
+        1
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_tile_bounds_2x3_m0",
+      "root": "t_wg_bounds_tile",
+      "args": [
+        2,
+        3,
+        0
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_tile_content_2x3_m0",
+      "root": "t_wg_tile_content",
+      "args": [
+        2,
+        3,
+        0
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_tile_bounds_2x3_m1",
+      "root": "t_wg_bounds_tile",
+      "args": [
+        2,
+        3,
+        1
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_tile_content_2x3_m1",
+      "root": "t_wg_tile_content",
+      "args": [
+        2,
+        3,
+        1
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_tile_bounds_3x2_m0",
+      "root": "t_wg_bounds_tile",
+      "args": [
+        3,
+        2,
+        0
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_tile_content_3x2_m0",
+      "root": "t_wg_tile_content",
+      "args": [
+        3,
+        2,
+        0
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_tile_bounds_3x2_m1",
+      "root": "t_wg_bounds_tile",
+      "args": [
+        3,
+        2,
+        1
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_tile_content_3x2_m1",
+      "root": "t_wg_tile_content",
+      "args": [
+        3,
+        2,
+        1
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_tile_bounds_7x9_m0",
+      "root": "t_wg_bounds_tile",
+      "args": [
+        7,
+        9,
+        0
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_tile_content_7x9_m0",
+      "root": "t_wg_tile_content",
+      "args": [
+        7,
+        9,
+        0
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_tile_bounds_7x9_m1",
+      "root": "t_wg_bounds_tile",
+      "args": [
+        7,
+        9,
+        1
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_tile_content_7x9_m1",
+      "root": "t_wg_tile_content",
+      "args": [
+        7,
+        9,
+        1
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_tile_bounds_10x10_m0",
+      "root": "t_wg_bounds_tile",
+      "args": [
+        10,
+        10,
+        0
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_tile_content_10x10_m0",
+      "root": "t_wg_tile_content",
+      "args": [
+        10,
+        10,
+        0
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_tile_bounds_10x10_m1",
+      "root": "t_wg_bounds_tile",
+      "args": [
+        10,
+        10,
+        1
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_tile_content_10x10_m1",
+      "root": "t_wg_tile_content",
+      "args": [
+        10,
+        10,
+        1
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_tile_bounds_10x0_m0",
+      "root": "t_wg_bounds_tile",
+      "args": [
+        10,
+        0,
+        0
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_tile_content_10x0_m0",
+      "root": "t_wg_tile_content",
+      "args": [
+        10,
+        0,
+        0
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_tile_bounds_10x0_m1",
+      "root": "t_wg_bounds_tile",
+      "args": [
+        10,
+        0,
+        1
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_tile_content_10x0_m1",
+      "root": "t_wg_tile_content",
+      "args": [
+        10,
+        0,
+        1
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_tile_bounds_0x10_m0",
+      "root": "t_wg_bounds_tile",
+      "args": [
+        0,
+        10,
+        0
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_tile_content_0x10_m0",
+      "root": "t_wg_tile_content",
+      "args": [
+        0,
+        10,
+        0
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_tile_bounds_0x10_m1",
+      "root": "t_wg_bounds_tile",
+      "args": [
+        0,
+        10,
+        1
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_tile_content_0x10_m1",
+      "root": "t_wg_tile_content",
+      "args": [
+        0,
+        10,
+        1
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_tile_bounds_9x4_m0",
+      "root": "t_wg_bounds_tile",
+      "args": [
+        9,
+        4,
+        0
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_tile_content_9x4_m0",
+      "root": "t_wg_tile_content",
+      "args": [
+        9,
+        4,
+        0
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_tile_bounds_9x4_m1",
+      "root": "t_wg_bounds_tile",
+      "args": [
+        9,
+        4,
+        1
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_tile_content_9x4_m1",
+      "root": "t_wg_tile_content",
+      "args": [
+        9,
+        4,
+        1
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_tile_bounds_120x26_m0",
+      "root": "t_wg_bounds_tile",
+      "args": [
+        120,
+        26,
+        0
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_tile_content_120x26_m0",
+      "root": "t_wg_tile_content",
+      "args": [
+        120,
+        26,
+        0
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_tile_bounds_120x26_m1",
+      "root": "t_wg_bounds_tile",
+      "args": [
+        120,
+        26,
+        1
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_tile_content_120x26_m1",
+      "root": "t_wg_tile_content",
+      "args": [
+        120,
+        26,
+        1
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_tile_bounds_300x36_m0",
+      "root": "t_wg_bounds_tile",
+      "args": [
+        300,
+        36,
+        0
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_tile_content_300x36_m0",
+      "root": "t_wg_tile_content",
+      "args": [
+        300,
+        36,
+        0
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_tile_bounds_300x36_m1",
+      "root": "t_wg_bounds_tile",
+      "args": [
+        300,
+        36,
+        1
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_tile_content_300x36_m1",
+      "root": "t_wg_tile_content",
+      "args": [
+        300,
+        36,
+        1
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_tile_bounds_48x38_m0",
+      "root": "t_wg_bounds_tile",
+      "args": [
+        48,
+        38,
+        0
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_tile_content_48x38_m0",
+      "root": "t_wg_tile_content",
+      "args": [
+        48,
+        38,
+        0
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_tile_bounds_48x38_m1",
+      "root": "t_wg_bounds_tile",
+      "args": [
+        48,
+        38,
+        1
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_tile_content_48x38_m1",
+      "root": "t_wg_tile_content",
+      "args": [
+        48,
+        38,
+        1
+      ],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_disabled_differs",
+      "root": "t_wg_disabled_differs",
+      "args": [],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_hover_embedded_same",
+      "root": "t_wg_hover_embedded_same",
+      "args": [],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_hover_desktop_differs",
+      "root": "t_wg_hover_desktop_differs",
+      "args": [],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_list_empty",
+      "root": "t_wg_list_empty",
+      "args": [],
+      "expect_bool": true
+    },
+    {
+      "name": "t_wg_spark_map",
+      "root": "t_wg_spark_map",
+      "args": [],
+      "expect_bool": true
+    }
+  ]
+}

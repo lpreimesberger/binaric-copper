@@ -1,0 +1,25 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; cu_px_cells (bytes text) -> (bytes): one byte per UTF-8 character, non-ASCII as ?
+(program [] ((%text bytes)) -> (bytes)
+  (%n (prim bytes_len %text))
+  (%out
+    (if (prim lt 0 %n)
+      (then
+        ((%okb %bb0) (prim buf_new %n 0))
+        ((%bbF %jF %kF)
+          (theta ((%bb buf %bb0) (%j i64 0) (%k i64 0))
+            ((%okv %bv) (prim bytes_at %text %j))
+            (%iscont (prim eq (prim bitand %bv 192) 128))
+            (%v (select (prim lt %bv 128) %bv 63))
+            ((%bb2 %oks) (prim buf_set %bb %k %v))
+            (%k1 (select %iscont %k (prim add %k 1)))
+            (%j1 (prim add %j 1))
+            (results (prim lt %j1 %n) %bb2 %j1 %k1)))
+        (%fz (prim buf_freeze %bbF))
+        ((%oks2 %res) (prim bytes_slice %fz 0 %kF))
+        (results %res))
+      (else
+        (%e (const bytes #x""))
+        (results %e))))
+  (results %out))

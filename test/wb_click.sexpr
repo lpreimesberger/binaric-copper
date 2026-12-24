@@ -1,0 +1,8 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; wb_click(bytes st, i64 x, i64 y) -> (bytes): pointer down then up at x, y
+(program [] ((%st bytes) (%x i64) (%y i64)) -> (bytes)
+  (%e (const bytes #x""))
+  ((%s1 %q1) (call @wb_update %st 4 %x %y 0 %e))
+  ((%s2 %q2) (call @wb_update %s1 5 %x %y 0 %e))
+  (results %s2))

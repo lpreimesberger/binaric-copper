@@ -1,0 +1,18 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; wb_overlay(bytes st, bytes rects, i64 ek, x, y, act, bytes text) -> (bytes st, bool consumed): an open tray or sheet sees the event first; with none open the state is returned unchanged
+(program [] ((%st bytes) (%rects bytes) (%ek i64) (%x i64) (%y i64) (%act i64) (%text bytes)) -> (bytes bool)
+  (%kind (call @wb_get %st 14))
+  (%k1 (prim eq %kind 1))
+  (%k2 (prim eq %kind 2))
+  (%k3 (prim eq %kind 3))
+  (%isp (prim or %k1 %k2))
+  (%any (prim or %isp %k3))
+  (%fls (prim eq 0 1))
+  ((%s2 %c2) (if %any
+    (then
+      ((%sa %ca) (call @wb_overlay_open %st %rects %ek %x %y %act %text))
+      (results %sa %ca))
+    (else
+      (results %st %fls))))
+  (results %s2 %c2))

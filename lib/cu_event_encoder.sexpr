@@ -1,0 +1,13 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; cu_event_encoder(i64 delta, bool pressed, bool held) -> (i64 ek, i64 x, i64 y, i64 act): held cancels, pressed activates, else delta sign prev/next
+(program [] ((%delta i64) (%pressed bool) (%held bool)) -> (i64 i64 i64 i64)
+  (%dneg (prim lt %delta 0))
+  (%dpos (prim lt 0 %delta))
+  (%dpn (select %dpos 2 0))
+  (%dact (select %dneg 1 %dpn))
+  (%pact (select %pressed 7 %dact))
+  (%act (select %held 8 %pact))
+  (%actz (prim eq %act 0))
+  (%ek (select %actz 0 7))
+  (results %ek 0 0 %act))

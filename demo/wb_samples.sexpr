@@ -1,0 +1,8 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; wb_samples(i64 tick) -> (bytes): 32 telemetry samples read from the constant 64-byte table at an offset that advances with the tick
+(program [] ((%tick i64)) -> (bytes)
+  (%table (const bytes #x"6b8e897d8daaa67b514b54431c0b264e5a525e8aaea7877a86835a2a1d323c2b203d718d847d92ada2755150563f170c2c50564e6190afa2837d8a8154272136"))
+  ((%qok %off) (prim rem_s %tick 33))
+  ((%sok %s) (prim bytes_slice %table %off 32))
+  (results %s))

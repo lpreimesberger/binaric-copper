@@ -1,0 +1,18 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; cu_scroll_to (i64 top, i64 idx, i64 vis, i64 n) -> (i64): smallest top that shows idx, clamped to 0..=max(0,n-vis). vis < 1 is treated as 1.
+(program [] ((%top i64) (%idx i64) (%vis i64) (%n i64)) -> (i64)
+  (%v (select (prim lt %vis 1) 1 %vis))
+  (%below (prim lt %idx %top))
+  (%vend (prim add %top %v))
+  (%inside (prim lt %idx %vend))
+  (%beyond (prim not %inside))
+  (%idx1 (prim add %idx 1))
+  (%idxv (prim sub %idx1 %v))
+  (%t1 (select %beyond %idxv %top))
+  (%t2 (select %below %idx %t1))
+  (%nv (prim sub %n %v))
+  (%negn (prim lt %nv 0))
+  (%maxt (select %negn 0 %nv))
+  (%r (call @cu_clamp %t2 0 %maxt))
+  (results %r))

@@ -1,0 +1,7 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; wb_registry() -> (bytes): the 16 cell names of the registry list, newline separated
+(program [] () -> (bytes)
+  (%s (const str "bytes_concat\nbuf_freeze\ncu_layout\ncu_picker_event\ncu_sheet_event\ncu_tile\ncu_text_w\nbui1_emit\nbirc_decode\ninterp_eval\nui_present\nui_poll_event\nsample_table\nframe_budget\nwb_frame\nwb_update"))
+  (%b (prim str_as_bytes %s))
+  (results %b))

@@ -1,0 +1,16 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; wb_init(i64 w, i64 h) -> (bytes): embedded when w <= 800 or h <= 480; density starts equal to mode
+(program [] ((%w i64) (%h i64)) -> (bytes)
+  (%lw (prim lt %w 801))
+  (%lh (prim lt %h 481))
+  (%emb (prim or %lw %lh))
+  (%mode (select %emb 1 0))
+  ((%ok %b0) (prim buf_new 84 0))
+  (%b1 (call @wb_put %b0 0 %w))
+  (%b2 (call @wb_put %b1 1 %h))
+  (%b3 (call @wb_put %b2 2 %mode))
+  (%b4 (call @wb_put %b3 19 %mode))
+  (%b5 (call @wb_put %b4 5 -1))
+  (%r (prim buf_freeze %b5))
+  (results %r))

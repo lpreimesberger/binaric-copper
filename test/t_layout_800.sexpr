@@ -1,0 +1,7 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; Layout at 800x480.
+(program [] () -> (bytes)
+  ((%nodes) (call @t_nodes_std))
+  ((%ok %rects) (call @cu_layout %nodes 0 0 800 480))
+  (results %rects))

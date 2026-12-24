@@ -1,0 +1,61 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; cu_px_exec (cap, buf stack, depth, op, x, y, w, h, p, q, rgba, text) -> (cap, buf, depth, bool, err): one decoded command on the panel
+(program [hw] ((%d (cap display:0)) (%stk buf) (%dep i64) (%op i64) (%x i64) (%y i64) (%w i64) (%h i64) (%p i64) (%q i64) (%rgba i64) (%text bytes)) -> ((cap display:0) buf i64 bool i64)
+  ((%stk1 %sc) (call @cu_px_cur %stk %dep))
+  (%sx (call @cu_px_i32 %sc 0))
+  (%sy (call @cu_px_i32 %sc 4))
+  (%sw (call @cu_px_i32 %sc 8))
+  (%sh (call @cu_px_i32 %sc 12))
+  ((%o1 %o2 %o3 %o4 %o5) (if (prim eq %op 6)
+    (then
+    (%room (prim lt %dep 16))
+    ((%da %sa %pa %oa %ea)
+      (if %room
+        (then
+          ((%ix %iy %iw %ih) (call @cu_isect %x %y %w %h %sx %sy %sw %sh))
+          (%r16 (call @cu_px_rect16 %ix %iy %iw %ih))
+          ((%sb %okw) (prim buf_write %stk1 (prim mul (prim add %dep 1) 16) %r16))
+          (results %d %sb (prim add %dep 1) %okw (select %okw 0 22)))
+        (else (results %d %stk1 %dep false 22))))
+    (results %da %sa %pa %oa %ea))
+    (else
+    ((%r1_0 %r1_1 %r1_2 %r1_3 %r1_4) (if (prim eq %op 7)
+      (then
+    (%okp (prim lt 0 %dep))
+    (%dp (select %okp (prim sub %dep 1) 0))
+    (%ep (select %okp 0 22))
+    (results %d %stk1 %dp %okp %ep))
+      (else
+    ((%r2_0 %r2_1 %r2_2 %r2_3 %r2_4) (if (prim eq %op 1)
+      (then
+    ((%dd %ok %er) (call @cu_px_fill %d %sc %sx %sy %sw %sh %rgba))
+    (results %dd %stk1 %dep %ok %er))
+      (else
+    ((%r3_0 %r3_1 %r3_2 %r3_3 %r3_4) (if (prim eq %op 2)
+      (then
+    ((%dd %ok %er) (call @cu_px_fill %d %sc %x %y %w %h %rgba))
+    (results %dd %stk1 %dep %ok %er))
+      (else
+    ((%r4_0 %r4_1 %r4_2 %r4_3 %r4_4) (if (prim eq %op 3)
+      (then
+    ((%dd %ok %er) (call @cu_px_border %d %sc %x %y %w %h %q %rgba))
+    (results %dd %stk1 %dep %ok %er))
+      (else
+    ((%r5_0 %r5_1 %r5_2 %r5_3 %r5_4) (if (prim eq %op 4)
+      (then
+    ((%dd %ok %er) (call @cu_px_line %d %sc %x %y %w %h %p %rgba))
+    (results %dd %stk1 %dep %ok %er))
+      (else
+    ((%r6_0 %r6_1 %r6_2 %r6_3 %r6_4) (if (prim eq %op 5)
+      (then
+    ((%dd %ok %er) (call @cu_px_text %d %sc %x %y %q %rgba %text))
+    (results %dd %stk1 %dep %ok %er))
+      (else (results %d %stk1 %dep false 22))))
+    (results %r6_0 %r6_1 %r6_2 %r6_3 %r6_4))))
+    (results %r5_0 %r5_1 %r5_2 %r5_3 %r5_4))))
+    (results %r4_0 %r4_1 %r4_2 %r4_3 %r4_4))))
+    (results %r3_0 %r3_1 %r3_2 %r3_3 %r3_4))))
+    (results %r2_0 %r2_1 %r2_2 %r2_3 %r2_4))))
+    (results %r1_0 %r1_1 %r1_2 %r1_3 %r1_4))))
+  (results %o1 %o2 %o3 %o4 %o5))

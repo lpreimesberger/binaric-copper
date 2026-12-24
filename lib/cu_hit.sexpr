@@ -1,0 +1,16 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; cu_hit(i64 px, i64 py, i64 x, i64 y, i64 w, i64 h) -> (bool): half-open box test
+(program [] ((%px i64) (%py i64) (%x i64) (%y i64) (%w i64) (%h i64)) -> (bool)
+  (%xe (prim add %x %w))
+  (%ye (prim add %y %h))
+  (%ltx (prim lt %px %x))
+  (%okx0 (prim not %ltx))
+  (%ltxe (prim lt %px %xe))
+  (%inx (prim and %okx0 %ltxe))
+  (%lty (prim lt %py %y))
+  (%oky0 (prim not %lty))
+  (%ltye (prim lt %py %ye))
+  (%iny (prim and %oky0 %ltye))
+  (%r (prim and %inx %iny))
+  (results %r))

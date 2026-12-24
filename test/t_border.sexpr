@@ -1,0 +1,8 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; BORDER golden. rgba 0xAABBCCDD is 2864434397.
+(program [] () -> (bytes)
+  ((%b0 %c0) (call @cu_frame_begin 64 0))
+  ((%b1 %c1) (call @cu_border %b0 %c0 1 2 3 4 5 6 2864434397))
+  ((%ok %frame) (call @cu_frame_end %b1 %c1))
+  (results %frame))

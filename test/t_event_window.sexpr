@@ -1,0 +1,15 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; Packs (ek, x, y, act) into one i64: ((ek*100+act+10)*10000+x+1000)*10000+y+1000.
+(program [] ((%kind i64) (%a i64) (%b i64) (%c i64)) -> (i64)
+  ((%ek %x %y %act) (call @cu_event_window %kind %a %b %c))
+  (%p1 (prim mul %ek 100))
+  (%p2 (prim add %p1 %act))
+  (%p3 (prim add %p2 10))
+  (%q1 (prim mul %p3 10000))
+  (%xx (prim add %x 1000))
+  (%q2 (prim add %q1 %xx))
+  (%q3 (prim mul %q2 10000))
+  (%yy (prim add %y 1000))
+  (%q4 (prim add %q3 %yy))
+  (results %q4))

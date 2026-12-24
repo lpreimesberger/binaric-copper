@@ -1,0 +1,22 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; cu_px_fill (cap display, bytes scissor, x, y, w, h, rgba) -> (cap, bool, err): intersect and fill_rect, alpha < 128 draws nothing
+(program [hw] ((%d (cap display:0)) (%sc bytes) (%x i64) (%y i64) (%w i64) (%h i64) (%rgba i64)) -> ((cap display:0) bool i64)
+  (%al (prim bitand %rgba 255))
+  (%vis (prim lt 127 %al))
+  (%sx (call @cu_px_i32 %sc 0))
+  (%sy (call @cu_px_i32 %sc 4))
+  (%sw (call @cu_px_i32 %sc 8))
+  (%sh (call @cu_px_i32 %sc 12))
+  ((%ix %iy %iw %ih) (call @cu_isect %x %y %w %h %sx %sy %sw %sh))
+  (%ne (prim and (prim lt 0 %iw) (prim lt 0 %ih)))
+  (%go (prim and %vis %ne))
+  (%c565 (call @cu_rgb565 %rgba))
+  ((%d2 %ok2 %er2)
+    (if %go
+      (then
+        ((%d3 %o3 %e3) (periph fill_rect 0 %d %ix %iy %iw %ih %c565))
+        (results %d3 %o3 %e3))
+      (else
+        (results %d true 0))))
+  (results %d2 %ok2 %er2))

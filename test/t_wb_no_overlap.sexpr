@@ -1,0 +1,12 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; t_wb_no_overlap () -> (bool): no wb_ctl rects overlap at 1280x720 and 800x480, desktop and embedded density
+(program [] () -> (bool)
+  (%a (call @wb_overlap_ok 1280 720 0))
+  (%b (call @wb_overlap_ok 800 480 1))
+  (%c (call @wb_overlap_ok 1280 720 1))
+  (%d (call @wb_overlap_ok 800 480 0))
+  (%ab (prim and %a %b))
+  (%cd (prim and %c %d))
+  (%r (prim and %ab %cd))
+  (results %r))

@@ -1,0 +1,13 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; t_wb_encoder_picker () -> (bool): encoder alone opens the sensor picker, moves to the second row and chooses it
+(program [] () -> (bool)
+  (%a (call @wb_open_sensor 1280 720))
+  (%b (call @wb_nav %a 2))
+  (%c (call @wb_nav %b 7))
+  (%kind (call @wb_get %c 14))
+  (%sel (call @wb_get %c 13))
+  (%closed (prim eq %kind 0))
+  (%pick (prim eq %sel 1))
+  (%r (prim and %closed %pick))
+  (results %r))

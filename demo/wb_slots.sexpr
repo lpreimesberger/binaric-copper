@@ -1,0 +1,6 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; wb_slots(bytes st) -> (bytes): the 21 i32 slots, without the filter text
+(program [] ((%st bytes)) -> (bytes)
+  ((%ok %s) (prim bytes_slice %st 0 84))
+  (results %s))

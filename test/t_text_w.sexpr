@@ -1,0 +1,6 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; Mono width of text.
+(program [] ((%text bytes) (%size i64)) -> (i64)
+  ((%w) (call @cu_text_w %text %size))
+  (results %w))

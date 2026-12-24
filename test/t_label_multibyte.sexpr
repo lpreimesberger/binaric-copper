@@ -1,0 +1,8 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; Label truncation on whole characters: prefix e-acute euro (width 13) plus ellipsis.
+(program [] () -> (bytes)
+  ((%b0 %c0) (call @cu_frame_begin 64 0))
+  ((%b1 %c1) (call @cu_label %b0 %c0 0 0 20 12 0 1 10 185537791 #x"c3a9e282ace282ace282ac"))
+  ((%ok %frame) (call @cu_frame_end %b1 %c1))
+  (results %frame))

@@ -1,0 +1,11 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; Overflow: the cursor goes negative at -32 and later emitters keep it.
+(program [] () -> (i64)
+  ((%b0 %c0) (call @cu_frame_begin 64 0))
+  ((%b1 %c1) (call @cu_rect %b0 %c0 0 0 1 1 0 0))
+  (%t (const bytes #x"30313233343536373839303132333435363738393031323334353637383930313233343536373839"))
+  ((%b2 %c2) (call @cu_text %b1 %c1 0 0 0 1 10 0 %t))
+  ((%b3 %c3) (call @cu_scissor_end %b2 %c2))
+  (%fz (prim buf_freeze %b3))
+  (results %c3))

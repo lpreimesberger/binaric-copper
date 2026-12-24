@@ -1,0 +1,14 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; sparkline with 0, 1 and 5 samples: frame ok and inside the rect
+(program [] ((%w i64) (%h i64) (%mode i64)) -> (bool)
+  (%th (call @cu_theme %mode))
+  ((%b0 %c0) (call @cu_frame_begin 4096 0))
+  ((%b1 %c1) (call @cu_sparkline %b0 %c0 %th 4 6 %w %h #x"" 1284 ))
+  ((%b2 %c2) (call @cu_sparkline %b1 %c1 %th 4 6 %w %h #x"00" 1284 ))
+  ((%b3 %c3) (call @cu_sparkline %b2 %c2 %th 4 6 %w %h #x"c3bf" 1284 ))
+  ((%b4 %c4) (call @cu_sparkline %b3 %c3 %th 4 6 %w %h #x"00c3bfc28040c380" 1284 ))
+  ((%ok %frame) (call @cu_frame_end %b4 %c4))
+  (%inr (call @cu_wg_inside %frame 4 6 %w %h))
+  (%r (prim and %ok %inr))
+  (results %r))

@@ -1,0 +1,7 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; wb_focus_names() -> (bytes): name of each focus id 0..8, for the status bar
+(program [] () -> (bytes)
+  (%s (const str "segmented\ndensity\nregistry\nfind cell\nengine\ntarget\nrun\nlive\nsensor"))
+  (%b (prim str_as_bytes %s))
+  (results %b))

@@ -1,0 +1,430 @@
+[
+  {
+    "name": "cu_cmd_clear",
+    "root": "t_cu_cmd",
+    "args": [
+      "0x425549310144332211",
+      "4",
+      "9",
+      "1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "287454020",
+      ""
+    ],
+    "expect_bool": true
+  },
+  {
+    "name": "cu_cmd_rect",
+    "root": "t_cu_cmd",
+    "args": [
+      "0x42554931020a000000140000001e000000280000000500ddccbbaa",
+      "4",
+      "27",
+      "2",
+      "10",
+      "20",
+      "30",
+      "40",
+      "5",
+      "0",
+      "2864434397",
+      ""
+    ],
+    "expect_bool": true
+  },
+  {
+    "name": "cu_cmd_border",
+    "root": "t_cu_cmd",
+    "args": [
+      "0x4255493103ffffffff0200000003000000040000000000010004030201",
+      "4",
+      "29",
+      "3",
+      "-1",
+      "2",
+      "3",
+      "4",
+      "0",
+      "1",
+      "16909060",
+      ""
+    ],
+    "expect_bool": true
+  },
+  {
+    "name": "cu_cmd_line",
+    "root": "t_cu_cmd",
+    "args": [
+      "0x42554931040000000000000000f9ffffff090000000200ff0000ff",
+      "4",
+      "27",
+      "4",
+      "0",
+      "0",
+      "-7",
+      "9",
+      "2",
+      "0",
+      "4278190335",
+      ""
+    ],
+    "expect_bool": true
+  },
+  {
+    "name": "cu_cmd_text",
+    "root": "t_cu_cmd",
+    "args": [
+      "0x425549310503000000040000006400000001001000ff00ff00050048656c6c6f",
+      "4",
+      "32",
+      "5",
+      "3",
+      "4",
+      "100",
+      "0",
+      "1",
+      "16",
+      "16711935",
+      "Hello"
+    ],
+    "expect_bool": true
+  },
+  {
+    "name": "cu_cmd_scissor",
+    "root": "t_cu_cmd",
+    "args": [
+      "0x425549310601000000020000000300000004000000",
+      "4",
+      "21",
+      "6",
+      "1",
+      "2",
+      "3",
+      "4",
+      "0",
+      "0",
+      "0",
+      ""
+    ],
+    "expect_bool": true
+  },
+  {
+    "name": "cu_cmd_end_scissor",
+    "root": "t_cu_cmd",
+    "args": [
+      "0x4255493107",
+      "4",
+      "5",
+      "7",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      ""
+    ],
+    "expect_bool": true
+  },
+  {
+    "name": "cu_cmd_second_command",
+    "root": "t_cu_cmd",
+    "args": [
+      "0x42554931014433221107",
+      "9",
+      "10",
+      "7",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      ""
+    ],
+    "expect_bool": true
+  },
+  {
+    "name": "cu_cmd_opcode_08_rejected",
+    "root": "t_cu_cmd",
+    "args": [
+      "0x425549310800000000000000000000000000000000",
+      "4",
+      "-1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      ""
+    ],
+    "expect_bool": true
+  },
+  {
+    "name": "cu_cmd_unknown_opcode_rejected",
+    "root": "t_cu_cmd",
+    "args": [
+      "0x425549310900",
+      "4",
+      "-1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      ""
+    ],
+    "expect_bool": true
+  },
+  {
+    "name": "cu_cmd_truncated_rect",
+    "root": "t_cu_cmd",
+    "args": [
+      "0x42554931020a00000014",
+      "4",
+      "-1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      ""
+    ],
+    "expect_bool": true
+  },
+  {
+    "name": "cu_cmd_truncated_text_body",
+    "root": "t_cu_cmd",
+    "args": [
+      "0x425549310503000000040000006400000001001000ff00ff0005004865",
+      "4",
+      "-1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      ""
+    ],
+    "expect_bool": true
+  },
+  {
+    "name": "cu_cmd_end_of_frame",
+    "root": "t_cu_cmd",
+    "args": [
+      "0x42554931",
+      "4",
+      "-1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      ""
+    ],
+    "expect_bool": true
+  },
+  {
+    "name": "cu_cmd_at_negative",
+    "root": "t_cu_cmd",
+    "args": [
+      "0x425549310144332211",
+      "-1",
+      "-1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      ""
+    ],
+    "expect_bool": true
+  },
+  {
+    "name": "cu_isect_overlap",
+    "root": "t_cu_isect",
+    "args": [
+      "0",
+      "0",
+      "10",
+      "10",
+      "5",
+      "5",
+      "10",
+      "10",
+      "5",
+      "5",
+      "5",
+      "5"
+    ],
+    "expect_bool": true
+  },
+  {
+    "name": "cu_isect_contained_inner",
+    "root": "t_cu_isect",
+    "args": [
+      "2",
+      "3",
+      "4",
+      "5",
+      "0",
+      "0",
+      "100",
+      "100",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "expect_bool": true
+  },
+  {
+    "name": "cu_isect_contained_outer",
+    "root": "t_cu_isect",
+    "args": [
+      "0",
+      "0",
+      "100",
+      "100",
+      "2",
+      "3",
+      "4",
+      "5",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "expect_bool": true
+  },
+  {
+    "name": "cu_isect_disjoint",
+    "root": "t_cu_isect",
+    "args": [
+      "0",
+      "0",
+      "5",
+      "5",
+      "10",
+      "10",
+      "5",
+      "5",
+      "10",
+      "10",
+      "0",
+      "0"
+    ],
+    "expect_bool": true
+  },
+  {
+    "name": "cu_isect_zero_width",
+    "root": "t_cu_isect",
+    "args": [
+      "0",
+      "0",
+      "0",
+      "10",
+      "0",
+      "0",
+      "10",
+      "10",
+      "0",
+      "0",
+      "0",
+      "10"
+    ],
+    "expect_bool": true
+  },
+  {
+    "name": "cu_isect_negative_width",
+    "root": "t_cu_isect",
+    "args": [
+      "0",
+      "0",
+      "-5",
+      "10",
+      "0",
+      "0",
+      "10",
+      "10",
+      "0",
+      "0",
+      "0",
+      "10"
+    ],
+    "expect_bool": true
+  },
+  {
+    "name": "cu_rgb565_white",
+    "root": "cu_rgb565",
+    "args": [
+      "4294967295"
+    ],
+    "expect_i64": 65535
+  },
+  {
+    "name": "cu_rgb565_black",
+    "root": "cu_rgb565",
+    "args": [
+      "0"
+    ],
+    "expect_i64": 0
+  },
+  {
+    "name": "cu_rgb565_red",
+    "root": "cu_rgb565",
+    "args": [
+      "4278190335"
+    ],
+    "expect_i64": 63488
+  },
+  {
+    "name": "cu_rgb565_green",
+    "root": "cu_rgb565",
+    "args": [
+      "16711935"
+    ],
+    "expect_i64": 2016
+  },
+  {
+    "name": "cu_rgb565_blue",
+    "root": "cu_rgb565",
+    "args": [
+      "65535"
+    ],
+    "expect_i64": 31
+  },
+  {
+    "name": "cu_rgb565_ffb020",
+    "root": "cu_rgb565",
+    "args": [
+      "4289732863"
+    ],
+    "expect_i64": 64900
+  }
+]

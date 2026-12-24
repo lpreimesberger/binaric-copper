@@ -1,0 +1,23 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; wb_hit(bytes st, bytes rects, i64 px, i64 py) -> (i64): focusable control id (0..8) under the point, or -1
+(program [] ((%st bytes) (%rects bytes) (%px i64) (%py i64)) -> (i64)
+  (%i8 (call @wb_in %st %rects 8 %px %py))
+  (%i7 (call @wb_in %st %rects 7 %px %py))
+  (%i6 (call @wb_in %st %rects 6 %px %py))
+  (%i5 (call @wb_in %st %rects 5 %px %py))
+  (%i4 (call @wb_in %st %rects 4 %px %py))
+  (%i3 (call @wb_in %st %rects 3 %px %py))
+  (%i2 (call @wb_in %st %rects 2 %px %py))
+  (%i1 (call @wb_in %st %rects 1 %px %py))
+  (%i0 (call @wb_in %st %rects 0 %px %py))
+  (%r8 (select %i8 8 -1))
+  (%r7 (select %i7 7 %r8))
+  (%r6 (select %i6 6 %r7))
+  (%r5 (select %i5 5 %r6))
+  (%r4 (select %i4 4 %r5))
+  (%r3 (select %i3 3 %r4))
+  (%r2 (select %i2 2 %r3))
+  (%r1 (select %i1 1 %r2))
+  (%r0 (select %i0 0 %r1))
+  (results %r0))

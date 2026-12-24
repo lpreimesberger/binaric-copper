@@ -1,0 +1,7 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; wb_sensors() -> (bytes): sensor picker items
+(program [] () -> (bytes)
+  (%s (const str "die.temp\ncore.volt\nrail.amps\nfan.tach\nlux.ambient\nbox.humid\nbar.pressure\naxis.vibe"))
+  (%b (prim str_as_bytes %s))
+  (results %b))

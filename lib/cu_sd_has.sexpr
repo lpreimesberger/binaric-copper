@@ -1,0 +1,8 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; cu_sd_has(i64 state, i64 bit) -> (bool): state bit set
+(program [] ((%state i64) (%bit i64)) -> (bool)
+  (%zero (const i64 0))
+  (%m (prim bitand %state %bit))
+  (%r (prim lt %zero %m))
+  (results %r))

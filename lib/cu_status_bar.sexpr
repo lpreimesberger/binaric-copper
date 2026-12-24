@@ -1,0 +1,21 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; cu_status_bar(buf b, i64 c, bytes th, x, y, w, h, bytes left, bytes right) -> (buf, i64): tile background, 1px top rule, small muted left and right text
+(program [] ((%b buf) (%c i64) (%th bytes) (%x i64) (%y i64) (%w i64) (%h i64) (%left bytes) (%right bytes)) -> (buf i64)
+  (%tile (call @cu_tok %th 1))
+  (%subtle (call @cu_tok %th 5))
+  (%muted (call @cu_tok %th 9))
+  (%pad (call @cu_tok %th 24))
+  (%fs (call @cu_tok %th 23))
+  (%inner (prim sub %w (prim shl %pad 1)))
+  (%half (prim shr_s %inner 1))
+  (%tx (prim add %x %pad))
+  (%tx2 (prim add %tx %half))
+  (%tw2 (prim sub %inner %half))
+  (%ty (prim add %y 1))
+  (%th1 (prim sub %h 1))
+  ((%b1 %c1) (call @cu_wg_fill %b %c %x %y %w %h %x %y %w %h 0 %tile))
+  ((%b2 %c2) (call @cu_wg_fill %b1 %c1 %x %y %w %h %x %y %w 1 0 %subtle))
+  ((%b3 %c3) (call @cu_wg_text %b2 %c2 %x %y %w %h %tx %ty %half %th1 0 1 %fs %muted %left))
+  ((%b4 %c4) (call @cu_wg_text %b3 %c3 %x %y %w %h %tx2 %ty %tw2 %th1 2 1 %fs %muted %right))
+  (results %b4 %c4))

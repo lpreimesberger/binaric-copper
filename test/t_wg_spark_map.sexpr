@@ -1,0 +1,19 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; sparkline with one sample: 255 maps to the top row (y) and 0 to the bottom row (y + h - 1); the dot RECT is the 2nd op, y at byte 37
+(program [] () -> (bool)
+  (%th (call @cu_theme 0))
+  ((%b0 %c0) (call @cu_frame_begin 4096 0))
+  ((%b1 %c1) (call @cu_sparkline %b0 %c0 %th 4 6 30 20 #x"ff" 1284))
+  ((%ok1 %f1) (call @cu_frame_end %b1 %c1))
+  ((%b2 %c2) (call @cu_frame_begin 4096 0))
+  ((%b3 %c3) (call @cu_sparkline %b2 %c2 %th 4 6 30 20 #x"00" 1284))
+  ((%ok2 %f2) (call @cu_frame_end %b3 %c3))
+  (%ty1 (call @cu_get_i32 %f1 37))
+  (%ty0 (call @cu_get_i32 %f2 37))
+  (%a (prim eq %ty1 6))
+  (%b (prim eq %ty0 25))
+  (%ab (prim and %a %b))
+  (%r0 (prim and %ok1 %ok2))
+  (%r (prim and %r0 %ab))
+  (results %r))

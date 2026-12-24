@@ -1,0 +1,7 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; cu_wg_fill(buf b, i64 c, cx, cy, cw, ch, x, y, w, h, radius, rgba) -> (buf, i64): RECT clipped to the clip rect
+(program [] ((%b buf) (%c i64) (%cx i64) (%cy i64) (%cw i64) (%ch i64) (%x i64) (%y i64) (%w i64) (%h i64) (%radius i64) (%rgba i64)) -> (buf i64)
+  ((%x0 %y0 %w0 %h0) (call @cu_wg_box %cx %cy %cw %ch %x %y %w %h))
+  ((%b1 %c1) (call @cu_rect %b %c %x0 %y0 %w0 %h0 %radius %rgba))
+  (results %b1 %c1))

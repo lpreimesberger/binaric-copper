@@ -1,0 +1,12 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; a list with 0 items draws nothing: the frame is just the 9-byte header
+(program [] () -> (bool)
+  (%th (call @cu_theme 0))
+  ((%b0 %c0) (call @cu_frame_begin 4096 0))
+  ((%b1 %c1) (call @cu_list %b0 %c0 %th 4 6 160 80 #x"" -1 -1 0 0))
+  ((%ok %frame) (call @cu_frame_end %b1 %c1))
+  (%n (prim bytes_len %frame))
+  (%r0 (prim eq %n 9))
+  (%r (prim and %ok %r0))
+  (results %r))

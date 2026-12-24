@@ -1,0 +1,10 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; t_wb_tray_flip () -> (bool): sensor tray opened by encoder alone is open, inside the surface and flipped, at 1280x720 and 800x480
+(program [] () -> (bool)
+  (%a (call @wb_open_sensor 1280 720))
+  (%b (call @wb_open_sensor 800 480))
+  (%ra (call @wb_tray_ok %a))
+  (%rb (call @wb_tray_ok %b))
+  (%r (prim and %ra %rb))
+  (results %r))

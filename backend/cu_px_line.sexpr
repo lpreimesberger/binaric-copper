@@ -1,0 +1,30 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; cu_px_line (cap, bytes scissor, x0, y0, x1, y1, width, rgba) -> (cap, bool, err): horizontal/vertical as one rect, diagonal as stamps
+(program [hw] ((%d (cap display:0)) (%sc bytes) (%x0 i64) (%y0 i64) (%x1 i64) (%y1 i64) (%width i64) (%rgba i64)) -> ((cap display:0) bool i64)
+  (%wd (select (prim lt %width 1) 1 %width))
+  (%dx (prim sub %x1 %x0))
+  (%dy (prim sub %y1 %y0))
+  (%adx (select (prim lt %dx 0) (prim sub 0 %dx) %dx))
+  (%ady (select (prim lt %dy 0) (prim sub 0 %dy) %dy))
+  (%mnx (select (prim lt %x0 %x1) %x0 %x1))
+  (%mny (select (prim lt %y0 %y1) %y0 %y1))
+  (%hz (prim eq %dy 0))
+  (%vt (prim eq %dx 0))
+  (%big (select (prim lt %adx %ady) %ady %adx))
+  ((%d2 %o2 %e2)
+    (if %hz
+      (then
+        ((%a1 %b1 %c1) (call @cu_px_fill %d %sc %mnx %y0 (prim add %adx 1) %wd %rgba))
+        (results %a1 %b1 %c1))
+      (else
+        ((%d3 %o3 %e3)
+          (if %vt
+            (then
+              ((%a2 %b2 %c2) (call @cu_px_fill %d %sc %x0 %mny %wd (prim add %ady 1) %rgba))
+              (results %a2 %b2 %c2))
+            (else
+              ((%a3 %b3 %c3) (call @cu_px_dstep %d %sc %x0 %y0 %dx %dy %big %wd %rgba))
+              (results %a3 %b3 %c3))))
+        (results %d3 %o3 %e3))))
+  (results %d2 %o2 %e2))

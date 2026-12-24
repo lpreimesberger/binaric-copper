@@ -1,0 +1,22 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; toggle in several states: frame ok and inside the rect
+(program [] ((%w i64) (%h i64) (%mode i64)) -> (bool)
+  (%th (call @cu_theme %mode))
+  ((%b0 %c0) (call @cu_frame_begin 4096 0))
+  ((%b1 %c1) (call @cu_toggle %b0 %c0 %th 4 6 %w %h #x"4c697665" 0 0))
+  ((%b2 %c2) (call @cu_toggle %b1 %c1 %th 4 6 %w %h #x"4c697665" 0 1))
+  ((%b3 %c3) (call @cu_toggle %b2 %c2 %th 4 6 %w %h #x"4c697665" 0 2))
+  ((%b4 %c4) (call @cu_toggle %b3 %c3 %th 4 6 %w %h #x"4c697665" 0 4))
+  ((%b5 %c5) (call @cu_toggle %b4 %c4 %th 4 6 %w %h #x"4c697665" 0 8))
+  ((%b6 %c6) (call @cu_toggle %b5 %c5 %th 4 6 %w %h #x"4c697665" 0 16))
+  ((%b7 %c7) (call @cu_toggle %b6 %c6 %th 4 6 %w %h #x"4c697665" 1 0))
+  ((%b8 %c8) (call @cu_toggle %b7 %c7 %th 4 6 %w %h #x"4c697665" 1 1))
+  ((%b9 %c9) (call @cu_toggle %b8 %c8 %th 4 6 %w %h #x"4c697665" 1 2))
+  ((%b10 %c10) (call @cu_toggle %b9 %c9 %th 4 6 %w %h #x"4c697665" 1 4))
+  ((%b11 %c11) (call @cu_toggle %b10 %c10 %th 4 6 %w %h #x"4c697665" 1 8))
+  ((%b12 %c12) (call @cu_toggle %b11 %c11 %th 4 6 %w %h #x"4c697665" 1 16))
+  ((%ok %frame) (call @cu_frame_end %b12 %c12))
+  (%inr (call @cu_wg_inside %frame 4 6 %w %h))
+  (%r (prim and %ok %inr))
+  (results %r))

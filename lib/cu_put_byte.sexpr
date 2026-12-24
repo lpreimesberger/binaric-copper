@@ -1,0 +1,17 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; cu_put_byte(buf b, i64 at, i64 v, i64 sh, bool skip) -> (buf): byte (v >> sh) & 255 at at; skipped when skip and the byte is 0
+(program [] ((%b buf) (%at i64) (%v i64) (%sh i64) (%skip bool)) -> (buf)
+  (%ff (const i64 255))
+  (%zero (const i64 0))
+  (%sv (prim shr_u %v %sh))
+  (%byte (prim bitand %sv %ff))
+  (%isz (prim eq %byte %zero))
+  (%drop (prim and %skip %isz))
+  (%b2
+    (if %drop
+      (then (results %b))
+      (else
+        (%b3 (call @cu_set8 %b %at %byte))
+        (results %b3))))
+  (results %b2))

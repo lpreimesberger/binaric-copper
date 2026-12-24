@@ -1,0 +1,612 @@
+[
+  {
+    "name": "segmented_0",
+    "root": "t_sd_segmented",
+    "args": [
+      "0",
+      "0",
+      "0",
+      "0"
+    ],
+    "expect_bool": true
+  },
+  {
+    "name": "segmented_1",
+    "root": "t_sd_segmented",
+    "args": [
+      "1",
+      "1",
+      "0",
+      "1"
+    ],
+    "expect_bool": true
+  },
+  {
+    "name": "segmented_2",
+    "root": "t_sd_segmented",
+    "args": [
+      "2",
+      "1",
+      "0",
+      "0"
+    ],
+    "expect_bool": true
+  },
+  {
+    "name": "segmented_3",
+    "root": "t_sd_segmented",
+    "args": [
+      "3",
+      "2",
+      "0",
+      "2"
+    ],
+    "expect_bool": true
+  },
+  {
+    "name": "segmented_4",
+    "root": "t_sd_segmented",
+    "args": [
+      "40",
+      "26",
+      "0",
+      "0"
+    ],
+    "expect_bool": true
+  },
+  {
+    "name": "segmented_5",
+    "root": "t_sd_segmented",
+    "args": [
+      "40",
+      "26",
+      "0",
+      "1"
+    ],
+    "expect_bool": true
+  },
+  {
+    "name": "segmented_6",
+    "root": "t_sd_segmented",
+    "args": [
+      "40",
+      "26",
+      "0",
+      "8"
+    ],
+    "expect_bool": true
+  },
+  {
+    "name": "segmented_7",
+    "root": "t_sd_segmented",
+    "args": [
+      "40",
+      "26",
+      "1",
+      "16"
+    ],
+    "expect_bool": true
+  },
+  {
+    "name": "segmented_8",
+    "root": "t_sd_segmented",
+    "args": [
+      "200",
+      "26",
+      "0",
+      "16"
+    ],
+    "expect_bool": true
+  },
+  {
+    "name": "segmented_9",
+    "root": "t_sd_segmented",
+    "args": [
+      "120",
+      "38",
+      "1",
+      "2"
+    ],
+    "expect_bool": true
+  },
+  {
+    "name": "cycle_0",
+    "root": "t_sd_cycle",
+    "args": [
+      "0",
+      "0",
+      "0",
+      "0"
+    ],
+    "expect_bool": true
+  },
+  {
+    "name": "cycle_1",
+    "root": "t_sd_cycle",
+    "args": [
+      "1",
+      "1",
+      "0",
+      "0"
+    ],
+    "expect_bool": true
+  },
+  {
+    "name": "cycle_2",
+    "root": "t_sd_cycle",
+    "args": [
+      "40",
+      "26",
+      "0",
+      "1"
+    ],
+    "expect_bool": true
+  },
+  {
+    "name": "cycle_3",
+    "root": "t_sd_cycle",
+    "args": [
+      "150",
+      "26",
+      "0",
+      "2"
+    ],
+    "expect_bool": true
+  },
+  {
+    "name": "cycle_4",
+    "root": "t_sd_cycle",
+    "args": [
+      "40",
+      "26",
+      "1",
+      "16"
+    ],
+    "expect_bool": true
+  },
+  {
+    "name": "cycle_5",
+    "root": "t_sd_cycle",
+    "args": [
+      "3",
+      "2",
+      "0",
+      "0"
+    ],
+    "expect_bool": true
+  },
+  {
+    "name": "cycle_6",
+    "root": "t_sd_cycle",
+    "args": [
+      "120",
+      "38",
+      "1",
+      "8"
+    ],
+    "expect_bool": true
+  },
+  {
+    "name": "picker_0",
+    "root": "t_sd_picker",
+    "args": [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+    ],
+    "expect_bool": true
+  },
+  {
+    "name": "picker_1",
+    "root": "t_sd_picker",
+    "args": [
+      "1",
+      "1",
+      "0",
+      "0",
+      "1"
+    ],
+    "expect_bool": true
+  },
+  {
+    "name": "picker_2",
+    "root": "t_sd_picker",
+    "args": [
+      "120",
+      "26",
+      "0",
+      "1",
+      "1"
+    ],
+    "expect_bool": true
+  },
+  {
+    "name": "picker_3",
+    "root": "t_sd_picker",
+    "args": [
+      "120",
+      "26",
+      "0",
+      "8",
+      "0"
+    ],
+    "expect_bool": true
+  },
+  {
+    "name": "picker_4",
+    "root": "t_sd_picker",
+    "args": [
+      "120",
+      "38",
+      "1",
+      "4",
+      "0"
+    ],
+    "expect_bool": true
+  },
+  {
+    "name": "picker_5",
+    "root": "t_sd_picker",
+    "args": [
+      "4",
+      "3",
+      "1",
+      "0",
+      "0"
+    ],
+    "expect_bool": true
+  },
+  {
+    "name": "picker_6",
+    "root": "t_sd_picker",
+    "args": [
+      "160",
+      "38",
+      "0",
+      "2",
+      "1"
+    ],
+    "expect_bool": true
+  },
+  {
+    "name": "tray_0",
+    "root": "t_sd_tray",
+    "args": [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+    ],
+    "expect_bool": true
+  },
+  {
+    "name": "tray_1",
+    "root": "t_sd_tray",
+    "args": [
+      "1",
+      "1",
+      "0",
+      "0",
+      "0"
+    ],
+    "expect_bool": true
+  },
+  {
+    "name": "tray_2",
+    "root": "t_sd_tray",
+    "args": [
+      "130",
+      "122",
+      "0",
+      "0",
+      "0"
+    ],
+    "expect_bool": true
+  },
+  {
+    "name": "tray_3",
+    "root": "t_sd_tray",
+    "args": [
+      "130",
+      "122",
+      "0",
+      "2",
+      "2"
+    ],
+    "expect_bool": true
+  },
+  {
+    "name": "tray_4",
+    "root": "t_sd_tray",
+    "args": [
+      "160",
+      "122",
+      "0",
+      "3",
+      "1"
+    ],
+    "expect_bool": true
+  },
+  {
+    "name": "tray_5",
+    "root": "t_sd_tray",
+    "args": [
+      "160",
+      "182",
+      "1",
+      "4",
+      "4"
+    ],
+    "expect_bool": true
+  },
+  {
+    "name": "tray_6",
+    "root": "t_sd_tray",
+    "args": [
+      "40",
+      "20",
+      "1",
+      "0",
+      "0"
+    ],
+    "expect_bool": true
+  },
+  {
+    "name": "tray_7",
+    "root": "t_sd_tray",
+    "args": [
+      "200",
+      "60",
+      "0",
+      "0",
+      "0"
+    ],
+    "expect_bool": true
+  },
+  {
+    "name": "tray_8",
+    "root": "t_sd_tray",
+    "args": [
+      "2",
+      "2",
+      "1",
+      "8",
+      "8"
+    ],
+    "expect_bool": true
+  },
+  {
+    "name": "sheet_0",
+    "root": "t_sd_sheet",
+    "args": [
+      "1280",
+      "720",
+      "0",
+      "#x\"\""
+    ],
+    "expect_bool": true
+  },
+  {
+    "name": "sheet_1",
+    "root": "t_sd_sheet",
+    "args": [
+      "1280",
+      "720",
+      "0",
+      "al"
+    ],
+    "expect_bool": true
+  },
+  {
+    "name": "sheet_2",
+    "root": "t_sd_sheet",
+    "args": [
+      "1280",
+      "720",
+      "1",
+      "mu"
+    ],
+    "expect_bool": true
+  },
+  {
+    "name": "sheet_3",
+    "root": "t_sd_sheet",
+    "args": [
+      "800",
+      "480",
+      "1",
+      "#x\"\""
+    ],
+    "expect_bool": true
+  },
+  {
+    "name": "sheet_4",
+    "root": "t_sd_sheet",
+    "args": [
+      "100",
+      "60",
+      "0",
+      "#x\"\""
+    ],
+    "expect_bool": true
+  },
+  {
+    "name": "sheet_5",
+    "root": "t_sd_sheet",
+    "args": [
+      "1",
+      "1",
+      "0",
+      "#x\"\""
+    ],
+    "expect_bool": true
+  },
+  {
+    "name": "sheet_6",
+    "root": "t_sd_sheet",
+    "args": [
+      "0",
+      "0",
+      "0",
+      "#x\"\""
+    ],
+    "expect_bool": true
+  },
+  {
+    "name": "sheet_7",
+    "root": "t_sd_sheet",
+    "args": [
+      "16",
+      "16",
+      "0",
+      "#x\"\""
+    ],
+    "expect_bool": true
+  },
+  {
+    "name": "sheet_8",
+    "root": "t_sd_sheet",
+    "args": [
+      "84",
+      "44",
+      "0",
+      "#x\"\""
+    ],
+    "expect_bool": true
+  },
+  {
+    "name": "sheet_9",
+    "root": "t_sd_sheet",
+    "args": [
+      "120",
+      "60",
+      "1",
+      "zz"
+    ],
+    "expect_bool": true
+  },
+  {
+    "name": "sheet_10",
+    "root": "t_sd_sheet",
+    "args": [
+      "300",
+      "200",
+      "0",
+      "e"
+    ],
+    "expect_bool": true
+  },
+  {
+    "name": "tray_hover_0",
+    "root": "t_sd_tray_hover",
+    "args": [
+      "0",
+      "0",
+      "0"
+    ],
+    "expect_bool": true
+  },
+  {
+    "name": "tray_hover_1",
+    "root": "t_sd_tray_hover",
+    "args": [
+      "0",
+      "3",
+      "2"
+    ],
+    "expect_bool": true
+  },
+  {
+    "name": "tray_hover_2",
+    "root": "t_sd_tray_hover",
+    "args": [
+      "0",
+      "4",
+      "4"
+    ],
+    "expect_bool": true
+  },
+  {
+    "name": "tray_hover_3",
+    "root": "t_sd_tray_hover",
+    "args": [
+      "1",
+      "4",
+      "4"
+    ],
+    "expect_bool": true
+  },
+  {
+    "name": "tray_hover_4",
+    "root": "t_sd_tray_hover",
+    "args": [
+      "1",
+      "0",
+      "0"
+    ],
+    "expect_bool": true
+  },
+  {
+    "name": "tray_hover_5",
+    "root": "t_sd_tray_hover",
+    "args": [
+      "0",
+      "1",
+      "0"
+    ],
+    "expect_bool": true
+  },
+  {
+    "name": "sheet_hover_0",
+    "root": "t_sd_sheet_hover",
+    "args": [
+      "0",
+      "0",
+      "0"
+    ],
+    "expect_bool": true
+  },
+  {
+    "name": "sheet_hover_1",
+    "root": "t_sd_sheet_hover",
+    "args": [
+      "0",
+      "3",
+      "2"
+    ],
+    "expect_bool": true
+  },
+  {
+    "name": "sheet_hover_2",
+    "root": "t_sd_sheet_hover",
+    "args": [
+      "0",
+      "6",
+      "5"
+    ],
+    "expect_bool": true
+  },
+  {
+    "name": "sheet_hover_3",
+    "root": "t_sd_sheet_hover",
+    "args": [
+      "1",
+      "4",
+      "4"
+    ],
+    "expect_bool": true
+  },
+  {
+    "name": "sheet_hover_4",
+    "root": "t_sd_sheet_hover",
+    "args": [
+      "1",
+      "0",
+      "1"
+    ],
+    "expect_bool": true
+  }
+]

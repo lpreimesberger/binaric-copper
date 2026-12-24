@@ -1,0 +1,12 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; wb_soak_report((cap window)) -> ((cap window)): runs wb_soak for 240 frames, then presents one frame showing the totals
+(program [ui] ((%w (cap window))) -> ((cap window))
+  ((%w1 %ok %bad %mn %mx) (call @wb_soak %w 240))
+  (%s (prim str_concat "ok=" (prim i64_to_str %ok) " bad=" (prim i64_to_str %bad) " min=" (prim i64_to_str %mn) " max=" (prim i64_to_str %mx)))
+  ((%b %c) (call @cu_frame_begin 4096 255))
+  (%t (prim str_as_bytes %s))
+  ((%b1 %c1) (call @cu_text %b %c 10 10 0 1 20 4294967295 %t))
+  ((%k %f) (call @cu_frame_end %b1 %c1))
+  ((%w2 %o %e) (call @cu_present_window %w1 %f))
+  (results %w2))

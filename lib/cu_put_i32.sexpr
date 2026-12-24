@@ -1,0 +1,18 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; cu_put_i32(buf b, i64 at, i64 v) -> (buf): low 32 bits LE at at; zero bytes skipped when 0 <= v < 65536 (buffer must be zero-filled)
+(program [] ((%b buf) (%at i64) (%v i64)) -> (buf)
+  (%zero (const i64 0))
+  (%lim (const i64 65536))
+  (%neg (prim lt %v %zero))
+  (%nonneg (prim not %neg))
+  (%hi (prim lt %v %lim))
+  (%small (prim and %nonneg %hi))
+  (%a1 (prim add %at 1))
+  (%a2 (prim add %at 2))
+  (%a3 (prim add %at 3))
+  (%b0 (call @cu_put_byte %b %at %v 0 %small))
+  (%b1 (call @cu_put_byte %b0 %a1 %v 8 %small))
+  (%b2 (call @cu_put_byte %b1 %a2 %v 16 %small))
+  (%b3 (call @cu_put_byte %b2 %a3 %v 24 %small))
+  (results %b3))

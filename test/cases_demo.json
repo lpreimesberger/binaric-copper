@@ -1,0 +1,9 @@
+[
+  {"name": "sensor_tray_inside_and_flipped", "root": "t_wb_tray_flip", "args": [], "expect_bool": true},
+  {"name": "pointer_down_closes_tray_no_click_through", "root": "t_wb_click_closes_tray", "args": [], "expect_bool": true},
+  {"name": "encoder_alone_opens_and_chooses_picker", "root": "t_wb_encoder_picker", "args": [], "expect_bool": true},
+  {"name": "density_toggle_changes_control_height", "root": "t_wb_density_height", "args": [], "expect_bool": true},
+  {"name": "quit_rules", "root": "t_wb_quit", "args": [], "expect_bool": true},
+  {"name": "no_wb_ctl_overlap_both_sizes_both_densities", "root": "t_wb_no_overlap", "args": [], "expect_bool": true},
+  {"name": "frames_valid_and_within_cap", "root": "t_wb_frames_ok", "args": [], "expect_bool": true}
+]

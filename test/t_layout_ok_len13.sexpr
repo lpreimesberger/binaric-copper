@@ -1,0 +1,7 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; Length not a multiple of 12 is invalid.
+(program [] () -> (bool)
+  (%nodes (prim bytes_concat (const bytes #x"00000000000000000000000000") (const bytes #x"00")))
+  ((%ok %rects) (call @cu_layout %nodes 0 0 100 100))
+  (results %ok))
