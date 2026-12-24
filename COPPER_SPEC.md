@@ -244,11 +244,14 @@ width or font; `q` is border width or text size; for TEXT `w` is max_w.
 
 ### Device status
 
-The panel backend runs in the simulator, but **not on ESP32-S3 hardware yet**. The device VM
-(`binaric-embed`) allows at most 8 arguments or results per call and 8 call targets per image, and
-the firmware gives it a 1 KiB arena. Copper cells take up to 21 arguments and a frame is several KiB. Running on
-the board needs either larger VM limits or a native BUI1 rasterizer in the firmware that takes the
-same bytes. The `embedded` density is therefore verified on the desktop at 800x480.
+The panel backend runs in the simulator and on ESP32-S3 hardware (Freenove FNK0104, 240x320) with the
+[binaric-esp32](https://github.com/lpreimesberger/binaric-esp32) kernel v0.3.0 or later. One full redraw of its
+`examples/copper` takes 111 ms. That kernel builds the device VM (`binaric-embed`) with `wide-calls`: 16 arguments,
+call targets and nested calls. Without that feature the VM allows 8, which is too few for Copper.
+
+Limits per app on kernel v0.3.0: 64 cells, 8,128 bytes per compiled cell, 65,536 bytes in all, 160 registers per
+cell, a 16 KiB arena and 100,000 fuel per tick. An app there is a tick, not an event loop, and the Workbench is too
+big. The `embedded` density is therefore verified on the desktop at 800x480.
 
 ## 9. Demo: Binaric Workbench
 
