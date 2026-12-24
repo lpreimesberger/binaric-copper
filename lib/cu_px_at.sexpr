@@ -1,0 +1,14 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; cu_px_at (bytes text, i64 from, i64 k) -> (i64): byte offset of the k-th character after offset `from`, or the length
+(program [] ((%text bytes) (%from i64) (%k i64)) -> (i64)
+  (%n (prim bytes_len %text))
+  ((%at %left)
+    (theta ((%i i64 %from) (%m i64 %k))
+      ((%ok %b) (prim bytes_at %text %i))
+      (%start (prim not (prim eq (prim bitand %b 192) 128)))
+      (%stop (prim or (prim not %ok) (prim and %start (prim lt %m 1))))
+      (%m1 (select (prim and %start (prim not %stop)) (prim sub %m 1) %m))
+      (%i1 (select %stop %i (prim add %i 1)))
+      (results (prim not %stop) %i1 %m1)))
+  (results (select (prim lt %n %at) %n %at)))

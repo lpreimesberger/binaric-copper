@@ -234,8 +234,9 @@ A backend is one cell: it takes its own cap and the frame, and returns
 | ESP32 SPI panel | `backend/cu_present_panel`: `((cap display:0), bytes) -> ((cap display:0), bool, i64)` | `hw` |
 
 The panel backend walks the same bytes with the pure `cu_cmd` decoder, keeps a scissor stack,
-intersects every rect, converts to RGB565 and draws with `fill_rect` and `draw_text`. Radii are
-drawn square, alpha is a threshold at 128 (the scrim is opaque), text uses the 5x7 panel font.
+intersects every rect, converts to RGB565 and draws with `fill_rect` and `draw_text/2`. Radii are
+drawn square, alpha is a threshold at 128 (the scrim is opaque). Text is smooth mono at its real size, 8 to
+64 px, in the widths that `cu_text_w` computes; every font id draws as mono.
 
 `cu_cmd(bytes frame, i64 at) -> (i64 next, i64 op, i64 x, i64 y, i64 w, i64 h, i64 p, i64 q, i64 rgba, bytes text)`:
 `next` is -1 at the end or on a malformed command. For LINE `w,h` are x1,y1; `p` is radius, line
@@ -245,11 +246,12 @@ width or font; `q` is border width or text size; for TEXT `w` is max_w.
 ### Device status
 
 The panel backend runs in the simulator and on ESP32-S3 hardware (Freenove FNK0104, 240x320) with the
-[binaric-esp32](https://github.com/lpreimesberger/binaric-esp32) kernel v0.3.0 or later. One full redraw of its
-`examples/copper` takes 111 ms. That kernel builds the device VM (`binaric-embed`) with `wide-calls`: 16 arguments,
-call targets and nested calls. Without that feature the VM allows 8, which is too few for Copper.
+[binaric-esp32](https://github.com/lpreimesberger/binaric-esp32) kernel v0.4.0 or later: earlier kernels refuse
+`draw_text/2`. One full redraw of its `examples/copper` takes 120 ms. That kernel builds the device VM
+(`binaric-embed`) with `wide-calls`: 16 arguments, call targets and nested calls. Without that feature the VM allows
+8, which is too few for Copper.
 
-Limits per app on kernel v0.3.0: 64 cells, 8,128 bytes per compiled cell, 65,536 bytes in all, 160 registers per
+Limits per app on that kernel: 64 cells, 8,128 bytes per compiled cell, 65,536 bytes in all, 160 registers per
 cell, a 16 KiB arena and 100,000 fuel per tick. An app there is a tick, not an event loop, and the Workbench is too
 big. The `embedded` density is therefore verified on the desktop at 800x480.
 

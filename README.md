@@ -71,9 +71,8 @@ in `test/heavy.json` are left out of `binaric.json`.
 * **Speed.** One Workbench step (input, layout and frame) takes about 15 ms on BIRC and 75 ms on interp. Binaric
   builds before `4b5557e` recompile a callee on every call, which makes BIRC about 7 times slower. Both engines
   copy a `buf` on every operation.
-* **ESP32.** Copper's cells run unmodified on an ESP32-S3 with the
-  [binaric-esp32](https://github.com/lpreimesberger/binaric-esp32) kernel v0.3.0 or later; its `examples/copper` is a
-  small app. An app there has at most 64 cells, so the Workbench does not fit. Panel text uses the 5x7 font, which
-  is wider than the mono font Copper lays out for, so centred labels sit off-centre.
+* **ESP32.** Copper's cells run on an ESP32-S3 with the
+  [binaric-esp32](https://github.com/lpreimesberger/binaric-esp32) kernel v0.4.0 or later; its `examples/copper` is a
+  small app. An app there has at most 64 cells, so the Workbench does not fit.
 * **Text** widths are computed for the mono font, because pure cells cannot measure text. Text must be valid UTF-8.
 * A frame that outgrows its buffer is cut at the last whole command and reported with `ok = false`.
