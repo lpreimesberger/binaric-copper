@@ -1,0 +1,12 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; sb_key(bytes st) -> (i64): layout key, changes only when w, h or density change
+(program [] ((%st bytes)) -> (i64)
+  (%w (call @sb_get %st 0))
+  (%h (call @sb_get %st 1))
+  (%d (call @sb_get %st 2))
+  (%wk (prim mul %w 131072))
+  (%hk (prim mul %h 2))
+  (%wh (prim add %wk %hk))
+  (%k (prim add %wh %d))
+  (results %k))

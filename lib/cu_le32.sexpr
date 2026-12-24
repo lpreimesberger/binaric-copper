@@ -1,0 +1,5 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; cu_le32(i64 v) -> (bytes): v as 4 little-endian bytes
+(program [] ((%v i64)) -> (bytes)
+  (results (prim bytes_concat (prim bytes_of_u8 %v) (prim bytes_of_u8 (prim shr_u %v 8)) (prim bytes_of_u8 (prim shr_u %v 16)) (prim bytes_of_u8 (prim shr_u %v 24)))))

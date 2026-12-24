@@ -1,0 +1,7 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; sb_vis(i64 row_h, i64 h) -> (i64): whole rows that fit in h, at least 1
+(program [] ((%rowh i64) (%h i64)) -> (i64)
+  ((%ok %q) (prim div_s %h %rowh))
+  (%v (call @cu_clamp %q 1 100000))
+  (results %v))

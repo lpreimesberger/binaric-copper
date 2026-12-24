@@ -1,0 +1,18 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; t_keyboard_calls() -> (i64): keyboard only: Tab x5 to the cell list, Down x3 to cell 3, Tab to calls, Enter follows call 0 (cell 4)
+(program [] () -> (i64)
+  (%st0 (call @sb_init 1280 720))
+  (%r0 (call @sb_layout %st0))
+  ((%s1 %q1) (call @sb_update %st0 %r0 7 0 0 2 #x""))
+  ((%s2 %q2) (call @sb_update %s1 %r0 7 0 0 2 #x""))
+  ((%s3 %q3) (call @sb_update %s2 %r0 7 0 0 2 #x""))
+  ((%s4 %q4) (call @sb_update %s3 %r0 7 0 0 2 #x""))
+  ((%s5 %q5) (call @sb_update %s4 %r0 7 0 0 2 #x""))
+  ((%s6 %q6) (call @sb_update %s5 %r0 7 0 0 4 #x""))
+  ((%s7 %q7) (call @sb_update %s6 %r0 7 0 0 4 #x""))
+  ((%s8 %q8) (call @sb_update %s7 %r0 7 0 0 4 #x""))
+  ((%s9 %q9) (call @sb_update %s8 %r0 7 0 0 2 #x""))
+  ((%s10 %q10) (call @sb_update %s9 %r0 7 0 0 7 #x""))
+  (%sel (call @sb_get %s10 9))
+  (results %sel))

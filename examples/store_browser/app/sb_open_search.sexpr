@@ -1,0 +1,11 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; sb_open_search(bytes st) -> (bytes): open the search sheet with an empty filter
+(program [] ((%st bytes)) -> (bytes)
+  (%s1 (call @sb_set %st 15 2))
+  (%s2 (call @sb_set %s1 18 0))
+  (%s3 (call @sb_set %s2 19 0))
+  (%emp (const bytes #x""))
+  (%s4 (call @sb_set_filter %s3 %emp))
+  (%s5 (call @sb_set %s4 6 2))
+  (results %s5))

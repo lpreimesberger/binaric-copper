@@ -21,6 +21,9 @@ def fix(t):
 # `binaric project test` has a fixed fuel budget. Tests whose name or root is here need more; tools/test.py runs all tests.
 HEAVY = set(json.load(open("test/heavy.json")))
 libs = sorted(os.path.basename(p)[:-6] for p in glob.glob("lib/*.sexpr"))
+# The published API: lib cells documented in the spec. Helpers travel in the bundle without a name.
+documented = set(re.findall(r"cu_[a-z0-9_]+", open("COPPER_SPEC.md").read()))
+public = [n for n in libs if n in documented and not re.search(r"^cu_(wg|sd|sel|px)_|_slow$", n)]
 tests, seen = [], set()
 for p in sorted(glob.glob("test/cases_*.json")):
     for t in json.load(open(p)):
@@ -30,9 +33,9 @@ m = {"schema_version": 1, "name": "binaric-copper", "license": "MIT",
      "copyright": ["Copyright (c) 2026 Creative Artistic Technology Camp"],
      "store": ".binaric",
      "roots": {n: n for n in libs + sorted({t["root"] for t in tests} - set(libs))},
-     "targets": {"lib": {"kind": "bundle", "roots": libs, "out": "dist/binaric-copper.bnr"}},
+     "targets": {"binaric-copper": {"kind": "bundle", "roots": public, "out": "dist/binaric-copper.bnr"}},
      "tests": [t for t in tests if not {t["name"], t["root"]} & HEAVY]}
 json.dump(m, open("binaric.json", "w"), indent=2, ensure_ascii=False); 
 os.makedirs(".scratch", exist_ok=True)
 json.dump(tests, open(".scratch/tests.json", "w"))
-print(len(libs), "cells,", len(tests), "tests,", len(tests) - len(m["tests"]), "too heavy for project test")
+print(len(libs), "cells,", len(public), "public,", len(tests), "tests,", len(tests) - len(m["tests"]), "too heavy for project test")

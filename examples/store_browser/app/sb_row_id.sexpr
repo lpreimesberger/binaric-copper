@@ -1,0 +1,17 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; sb_row_id(bytes st, i64 which, i64 row) -> (i64): cell id at row of the call list (which 0) or used-by list (which 1) of the selected cell; 65535 if none
+(program [] ((%st bytes) (%which i64) (%row i64)) -> (i64)
+  (%k (call @sb_get %st 8))
+  ((%nm %rc %ed %tx %ord) (call @sb_lib %k))
+  (%sel (call @sb_get %st 9))
+  (%rb (prim mul %sel 32))
+  (%wb (prim mul %which 8))
+  (%fo (prim add 8 %wb))
+  (%fn (prim add %fo 4))
+  (%at_o (prim add %rb %fo))
+  (%at_n (prim add %rb %fn))
+  (%off (call @cu_get_i32 %rc %at_o))
+  (%n (call @cu_get_i32 %rc %at_n))
+  (%id (call @sb_edge %ed %off %n %row))
+  (results %id))

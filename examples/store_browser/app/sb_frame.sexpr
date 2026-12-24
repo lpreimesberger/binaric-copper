@@ -1,0 +1,18 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; sb_frame(bytes st, bytes rects) -> (bool ok, bytes frame, i64 overlay_at): one BUI1 frame; base tiles first, the overlay from overlay_at on
+(program [] ((%st bytes) (%rects bytes)) -> (bool bytes i64)
+  (%dens (call @sb_get %st 2))
+  (%th (call @cu_theme %dens))
+  (%bg (call @cu_tok %th 0))
+  ((%b0 %c0) (call @cu_frame_begin 16384 %bg))
+  (%k (call @sb_get %st 8))
+  ((%names %recs %edges %text %orders) (call @sb_lib %k))
+  (%libs (call @sb_libs))
+  ((%b1 %c1) (call @sb_draw_top %b0 %c0 %st %rects %th %libs))
+  ((%b2 %c2) (call @sb_draw_body %b1 %c1 %st %rects %th %names %recs %edges %text %orders))
+  ((%b3 %c3) (call @sb_draw_status %b2 %c2 %st %rects %th %libs %names %orders))
+  (%ovat (prim add %c3 0))
+  ((%b4 %c4) (call @sb_draw_over %b3 %c3 %st %rects %th %libs %names))
+  ((%ok %frame) (call @cu_frame_end %b4 %c4))
+  (results %ok %frame %ovat))

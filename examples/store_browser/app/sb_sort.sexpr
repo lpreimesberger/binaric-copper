@@ -1,0 +1,10 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; sb_sort(bytes st, bytes rects, i64 s) -> (bytes): sort 0 name, 1 used, 2 size; the selected cell stays selected and visible
+(program [] ((%st bytes) (%rects bytes) (%s i64)) -> (bytes)
+  (%s1 (call @sb_set %st 7 %s))
+  (%sel (call @sb_get %s1 9))
+  (%g (call @sb_goto %s1 %rects %sel))
+  (%code (prim add %s 1))
+  (%s2 (call @sb_set %g 20 %code))
+  (results %s2))

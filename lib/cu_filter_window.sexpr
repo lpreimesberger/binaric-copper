@@ -1,0 +1,23 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; cu_filter_window(bytes items, bytes filter, i64 first, i64 cnt) -> (i64 total, bytes win): one pass over items; total = matches, win = a 12-byte record (i32 LE original index, start, length) for matches first .. first+cnt-1
+(program [] ((%items bytes) (%filter bytes) (%first i64) (%cnt i64)) -> (i64 bytes)
+  (%len (prim bytes_len %items))
+  (%has (prim lt 0 %len))
+  (%lim (prim add %first %cnt))
+  ((%sf %if_ %mf %wf) (theta ((%s i64 0) (%i i64 0) (%m i64 0) (%w bytes #x""))
+    (%e (call @cu_item_end %items %s))
+    (%n (prim sub %e %s))
+    ((%ok %it) (prim bytes_slice %items %s %n))
+    (%hit (call @cu_sel_contains %it %filter))
+    (%in0 (prim and (prim not (prim lt %m %first)) (prim lt %m %lim)))
+    (%w1 (if (prim and %hit %in0)
+      (then
+        (%ra (call @cu_le32 %i))
+        (%rb (call @cu_le32 %s))
+        (%rc (call @cu_le32 %n))
+        (%w2 (prim bytes_concat %w %ra %rb %rc))
+        (results %w2))
+      (else (results %w))))
+    (results (prim lt %e %len) (prim add %e 1) (prim add %i 1) (prim add %m (select %hit 1 0)) %w1)))
+  (results (select %has %mf 0) (select %has %wf #x"")))

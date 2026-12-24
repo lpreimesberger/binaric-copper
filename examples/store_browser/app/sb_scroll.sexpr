@@ -1,0 +1,27 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; sb_scroll(bytes st, bytes rects, i64 x, i64 y, i64 act) -> (bytes): wheel over a list moves it three rows, clamped to 0 .. n - visible
+(program [] ((%st bytes) (%rects bytes) (%x i64) (%y i64) (%act i64)) -> (bytes)
+  ((%lx %ly %lw %lh) (call @cu_rect_get %rects 12))
+  (%in (call @cu_hit %x %y %lx %ly %lw %lh))
+  (%r (if %in
+    (then
+      (%dens (call @sb_get %st 2))
+      (%th (call @cu_theme %dens))
+      (%rowh (call @cu_tok %th 19))
+      (%vis (call @sb_vis %rowh %lh))
+      (%k (call @sb_get %st 8))
+      ((%nm %rc %ed %tx %ord) (call @sb_lib %k))
+      (%cnt (call @cu_item_count %nm))
+      (%lim (prim sub %cnt %vis))
+      (%top0 (call @sb_get %st 10))
+      (%step (prim mul %act 3))
+      (%top1 (prim add %top0 %step))
+      (%top (call @cu_clamp %top1 0 %lim))
+      (%s1 (call @sb_set %st 10 %top))
+      (results %s1))
+    (else
+      (%q0 (call @sb_scroll_rows %st %rects %x %y %act 0))
+      (%q1 (call @sb_scroll_rows %q0 %rects %x %y %act 1))
+      (results %q1))))
+  (results %r))

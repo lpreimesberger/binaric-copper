@@ -1,0 +1,66 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; sb_base(bytes st, bytes rects, i64 ek, i64 x, i64 y, i64 act, bytes text) -> (bytes): one event with no overlay consuming it
+(program [] ((%st bytes) (%rects bytes) (%ek i64) (%x i64) (%y i64) (%act i64) (%text bytes)) -> (bytes)
+  (%is2 (prim eq %ek 2))
+  (%is3 (prim eq %ek 3))
+  (%is4 (prim eq %ek 4))
+  (%is5 (prim eq %ek 5))
+  (%is6 (prim eq %ek 6))
+  (%is7 (prim eq %ek 7))
+  (%is8 (prim eq %ek 8))
+  (%r (if %is2
+    (then
+      (%a0 (call @sb_set %st 0 %x))
+      (%a (call @sb_set %a0 1 %y))
+      (results %a))
+    (else
+      (%r3 (if %is3
+        (then
+          (%b0 (call @sb_set %st 3 %x))
+          (%b (call @sb_set %b0 4 %y))
+          (results %b))
+        (else
+          (%r4 (if %is4
+            (then
+              (%c0 (call @sb_set %st 3 %x))
+              (%c1 (call @sb_set %c0 4 %y))
+              (%c2 (call @sb_set %c1 5 1))
+              (%c (call @sb_click %c2 %rects %x %y))
+              (results %c))
+            (else
+              (%r5 (if %is5
+                (then
+                  (%d0 (call @sb_set %st 3 %x))
+                  (%d1 (call @sb_set %d0 4 %y))
+                  (%d (call @sb_set %d1 5 0))
+                  (results %d))
+                (else
+                  (%r6 (if %is6
+                    (then
+                      (%e (call @sb_scroll %st %rects %x %y %act))
+                      (results %e))
+                    (else
+                      (%r7 (if %is7
+                        (then
+                          (%f (call @sb_nav %st %rects %act))
+                          (results %f))
+                        (else
+                          (%r8 (if %is8
+                            (then
+                              (%slash (const bytes #x"2f"))
+                              (%is_slash (prim bytes_eq %text %slash))
+                              (%ovl (call @sb_get %st 15))
+                              (%no_ovl (prim eq %ovl 0))
+                              (%go (prim and %is_slash %no_ovl))
+                              (%g (call @sb_open_search %st))
+                              (%h (select %go %g %st))
+                              (results %h))
+                            (else (results %st))))
+                          (results %r8))))
+                      (results %r7))))
+                  (results %r6))))
+              (results %r5))))
+          (results %r4))))
+      (results %r3))))
+  (results %r))

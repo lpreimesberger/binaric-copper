@@ -1,0 +1,7 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; t_sort_size_second() -> (i64): size sort, second position is cell 3 (11 nodes, lowest index of the 11s)
+(program [] () -> (i64)
+  ((%nm %rc %ed %tx %ord) (call @sb_lib 0))
+  (%c (call @sb_ord %ord 43 2 1))
+  (results %c))

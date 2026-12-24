@@ -1,0 +1,12 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; sb_edge(bytes edges, i64 off, i64 n, i64 j) -> (i64): j-th edge of a cell's list (cell index or 65535); 65535 out of range
+(program [] ((%edges bytes) (%off i64) (%n i64) (%j i64)) -> (i64)
+  (%hi_ok (prim lt %j %n))
+  (%lo_ok (prim lt -1 %j))
+  (%in (prim and %hi_ok %lo_ok))
+  (%e (prim add %off %j))
+  (%at (prim mul %e 2))
+  (%id (call @sb_u16 %edges %at))
+  (%r (select %in %id 65535))
+  (results %r))

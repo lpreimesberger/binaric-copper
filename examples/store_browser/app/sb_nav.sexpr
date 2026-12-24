@@ -1,0 +1,75 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; sb_nav(bytes st, bytes rects, i64 act) -> (bytes): keyboard navigation with no overlay open (act codes as in cu_event_window)
+(program [] ((%st bytes) (%rects bytes) (%act i64)) -> (bytes)
+  (%f (call @sb_get %st 6))
+  (%is_next (prim eq %act 2))
+  (%is_prev (prim eq %act 1))
+  (%is_up (prim eq %act 3))
+  (%is_down (prim eq %act 4))
+  (%is_left (prim eq %act 5))
+  (%is_right (prim eq %act 6))
+  (%is_act (prim eq %act 7))
+  (%is_back (prim eq %act 9))
+  (%fnext0 (prim add %f 1))
+  (%fnext (prim bitand %fnext0 7))
+  (%fprev0 (prim add %f 7))
+  (%fprev (prim bitand %fprev0 7))
+  (%r (if %is_next
+    (then
+      (%a (call @sb_set %st 6 %fnext))
+      (results %a))
+    (else
+      (%r1 (if %is_prev
+        (then
+          (%b (call @sb_set %st 6 %fprev))
+          (results %b))
+        (else
+          (%r2 (if %is_up
+            (then
+              (%c (call @sb_move %st %rects %f -1))
+              (results %c))
+            (else
+              (%r3 (if %is_down
+                (then
+                  (%d (call @sb_move %st %rects %f 1))
+                  (results %d))
+                (else
+                  (%r4 (if %is_left
+                    (then
+                      (%srt (call @sb_get %st 7))
+                      (%isseg (prim eq %f 4))
+                      (%sl0 (prim sub %srt 1))
+                      (%sl (call @cu_clamp %sl0 0 2))
+                      (%e (call @sb_sort %st %rects %sl))
+                      (%e2 (select %isseg %e %st))
+                      (results %e2))
+                    (else
+                      (%r5 (if %is_right
+                        (then
+                          (%srt2 (call @sb_get %st 7))
+                          (%isseg2 (prim eq %f 4))
+                          (%sr0 (prim add %srt2 1))
+                          (%sr (call @cu_clamp %sr0 0 2))
+                          (%g (call @sb_sort %st %rects %sr))
+                          (%g2 (select %isseg2 %g %st))
+                          (results %g2))
+                        (else
+                          (%r6 (if %is_act
+                            (then
+                              (%h (call @sb_activate %st %rects))
+                              (results %h))
+                            (else
+                              (%r7 (if %is_back
+                                (then
+                                  (%i (call @sb_back %st %rects))
+                                  (results %i))
+                                (else (results %st))))
+                              (results %r7))))
+                          (results %r6))))
+                      (results %r5))))
+                  (results %r4))))
+              (results %r3))))
+          (results %r2))))
+      (results %r1))))
+  (results %r))

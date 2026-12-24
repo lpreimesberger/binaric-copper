@@ -1,0 +1,9 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; t_decode_text() -> (bytes): arguments line of cell_00 is bytes i64
+(program [] () -> (bytes)
+  ((%nm %rc %ed %tx %ord) (call @sb_lib 0))
+  (%off (call @cu_get_i32 %rc 0))
+  (%len (call @cu_get_i32 %rc 4))
+  (%a (call @sb_tl %tx %off %len 0))
+  (results %a))

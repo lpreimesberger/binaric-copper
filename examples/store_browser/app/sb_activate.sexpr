@@ -1,0 +1,51 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; sb_activate(bytes st, bytes rects) -> (bytes): Enter on the focused control: open, go back, or follow the highlighted call or used-by row
+(program [] ((%st bytes) (%rects bytes)) -> (bytes)
+  (%f (call @sb_get %st 6))
+  (%f0 (prim eq %f 0))
+  (%f1 (prim eq %f 1))
+  (%f2 (prim eq %f 2))
+  (%f3 (prim eq %f 3))
+  (%f6 (prim eq %f 6))
+  (%f7 (prim eq %f 7))
+  (%r (if %f0
+    (then
+      (%a (call @sb_open_picker %st))
+      (results %a))
+    (else
+      (%r1 (if %f1
+        (then
+          (%b (call @sb_back %st %rects))
+          (results %b))
+        (else
+          (%r2 (if %f2
+            (then
+              (%c (call @sb_open_search %st))
+              (results %c))
+            (else
+              (%r3 (if %f3
+                (then
+                  (%d (call @sb_density %st))
+                  (results %d))
+                (else
+                  (%r4 (if %f6
+                    (then
+                      (%cs (call @sb_get %st 11))
+                      (%ic (call @sb_row_id %st 0 %cs))
+                      (%e (call @sb_follow %st %rects %ic))
+                      (results %e))
+                    (else
+                      (%r5 (if %f7
+                        (then
+                          (%us (call @sb_get %st 13))
+                          (%iu (call @sb_row_id %st 1 %us))
+                          (%g (call @sb_follow %st %rects %iu))
+                          (results %g))
+                        (else (results %st))))
+                      (results %r5))))
+                  (results %r4))))
+              (results %r3))))
+          (results %r2))))
+      (results %r1))))
+  (results %r))

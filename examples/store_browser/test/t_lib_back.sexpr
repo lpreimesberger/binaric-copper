@@ -1,0 +1,17 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; t_lib_back() -> (i64): after switching to library 2, Backspace returns to library 0, cell 0: result 1
+(program [] () -> (i64)
+  (%st0 (call @sb_init 1280 720))
+  (%r0 (call @sb_layout %st0))
+  ((%st1 %q1) (call @sb_update %st0 %r0 4 850 18 1 #x""))
+  ((%st2 %q2) (call @sb_update %st1 %r0 7 0 0 4 #x""))
+  ((%st3 %q3) (call @sb_update %st2 %r0 7 0 0 4 #x""))
+  ((%st4 %q4) (call @sb_update %st3 %r0 7 0 0 7 #x""))
+  ((%st5 %q5) (call @sb_update %st4 %r0 7 0 0 9 #x""))
+  (%lib (call @sb_get %st5 8))
+  (%sel (call @sb_get %st5 9))
+  (%lb (prim mul %lib 1000))
+  (%sp (prim add %sel 1))
+  (%r (prim add %lb %sp))
+  (results %r))

@@ -1,0 +1,7 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; t_decode_calls_n() -> (i64): wide_router has 14 call edges (13 named, one unnamed)
+(program [] () -> (i64)
+  ((%nm %rc %ed %tx %ord) (call @sb_lib 0))
+  (%n (call @cu_get_i32 %rc 1356))
+  (results %n))

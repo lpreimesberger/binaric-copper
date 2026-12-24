@@ -1,0 +1,17 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; sb_follow(bytes st, bytes rects, i64 id) -> (bytes): follow a call or search pick: push the current place, select id; unnamed (0xFFFF) and bad ids do nothing
+(program [] ((%st bytes) (%rects bytes) (%id i64)) -> (bytes)
+  (%unn (prim eq %id 65535))
+  (%neg (prim lt %id 0))
+  (%bad (prim or %unn %neg))
+  (%r (if %bad
+    (then
+      (%sb (call @sb_set %st 20 9))
+      (results %sb))
+    (else
+      (%p (call @sb_push %st))
+      (%g (call @sb_goto %p %rects %id))
+      (%sf (call @sb_set %g 20 4))
+      (results %sf))))
+  (results %r))

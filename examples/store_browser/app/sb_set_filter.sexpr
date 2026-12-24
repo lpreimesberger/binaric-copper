@@ -1,0 +1,7 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; sb_set_filter(bytes st, bytes f) -> (bytes): st with its header kept and the filter text replaced by f
+(program [] ((%st bytes) (%f bytes)) -> (bytes)
+  ((%ok %head) (prim bytes_slice %st 0 256))
+  (%r (prim bytes_concat %head %f))
+  (results %r))

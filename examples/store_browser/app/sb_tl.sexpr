@@ -1,0 +1,9 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; sb_tl(bytes text, i64 off, i64 len, i64 line) -> (bytes): line of a cell text record (args, results, effects, hash), empty when out of range
+(program [] ((%text bytes) (%off i64) (%len i64) (%line i64)) -> (bytes)
+  ((%ok %s) (prim bytes_slice %text %off %len))
+  (%item (call @cu_item %s %line))
+  (%emp (const bytes #x""))
+  (%r (select %ok %item %emp))
+  (results %r))

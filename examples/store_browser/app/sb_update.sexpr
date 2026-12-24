@@ -1,0 +1,14 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; sb_update(bytes st, bytes rects, i64 ek, i64 x, i64 y, i64 act, bytes text) -> (bytes st, bool quit): one normalized event from cu_event_window
+(program [] ((%st bytes) (%rects bytes) (%ek i64) (%x i64) (%y i64) (%act i64) (%text bytes)) -> (bytes bool)
+  ((%ov %cons) (call @sb_overlay %st %rects %ek %x %y %act %text))
+  (%st2 (if %cons
+    (then (results %ov))
+    (else
+      (%b (call @sb_base %ov %rects %ek %x %y %act %text))
+      (results %b))))
+  (%is_close (prim eq %ek 1))
+  (%ncons (prim not %cons))
+  (%quit (prim and %is_close %ncons))
+  (results %st2 %quit))

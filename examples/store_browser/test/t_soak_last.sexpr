@@ -1,0 +1,6 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; t_soak_last(i64 n) -> (bytes): the frame after the last of n scripted events; must match on both engines
+(program [] ((%n i64)) -> (bytes)
+  ((%okc %fr) (call @t_soak_core %n))
+  (results %fr))

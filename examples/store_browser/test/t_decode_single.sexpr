@@ -1,0 +1,11 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; t_decode_single() -> (bytes): library 2 has one cell, only_cell, with no calls
+(program [] () -> (bytes)
+  ((%nm %rc %ed %tx %ord) (call @sb_lib 2))
+  (%s (call @sb_name %nm 0))
+  (%cn (call @cu_get_i32 %rc 12))
+  (%nb (prim i64_to_str %cn))
+  (%nbb (prim str_as_bytes %nb))
+  (%r (prim bytes_concat %s %nbb))
+  (results %r))

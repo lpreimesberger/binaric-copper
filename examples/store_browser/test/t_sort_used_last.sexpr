@@ -1,0 +1,7 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; t_sort_used_last() -> (i64): used sort, last position is wide_router (0 used-by, highest index of the group)
+(program [] () -> (i64)
+  ((%nm %rc %ed %tx %ord) (call @sb_lib 0))
+  (%c (call @sb_ord %ord 43 1 42))
+  (results %c))

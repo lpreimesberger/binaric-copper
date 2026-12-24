@@ -1,0 +1,17 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; t_search_size_cell03() -> (i64): size sort chosen by keyboard, search cell_03 with Enter selects cell 3 (not its position 1)
+(program [] () -> (i64)
+  (%st0 (call @sb_init 1280 720))
+  (%r0 (call @sb_layout %st0))
+  ((%s1 %q1) (call @sb_update %st0 %r0 7 0 0 2 #x""))
+  ((%s2 %q2) (call @sb_update %s1 %r0 7 0 0 2 #x""))
+  ((%s3 %q3) (call @sb_update %s2 %r0 7 0 0 2 #x""))
+  ((%s4 %q4) (call @sb_update %s3 %r0 7 0 0 2 #x""))
+  ((%s5 %q5) (call @sb_update %s4 %r0 7 0 0 6 #x""))
+  ((%s6 %q6) (call @sb_update %s5 %r0 7 0 0 6 #x""))
+  ((%s7 %q7) (call @sb_update %s6 %r0 8 0 0 0 #x"2f"))
+  ((%s8 %q8) (call @sb_update %s7 %r0 8 0 0 0 #x"63656c6c5f3033"))
+  ((%s9 %q9) (call @sb_update %s8 %r0 7 0 0 7 #x""))
+  (%sel (call @sb_get %s9 9))
+  (results %sel))

@@ -1,0 +1,12 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; sb_name(bytes names, i64 id) -> (bytes): cell name, (unnamed) for 0xFFFF, empty for any other bad index
+(program [] ((%names bytes) (%id i64)) -> (bytes)
+  (%unn (prim eq %id 65535))
+  (%neg (prim lt %id 0))
+  (%item (call @cu_item %names %id))
+  (%ut (const bytes #x"28756e6e616d656429"))
+  (%emp (const bytes #x""))
+  (%t1 (select %unn %ut %item))
+  (%r (select %neg %emp %t1))
+  (results %r))

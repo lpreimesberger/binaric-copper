@@ -1,0 +1,17 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; sb_ord(bytes orders, i64 n, i64 sort, i64 pos) -> (i64): cell at display position pos in sort 0 name, 1 used, 2 size; -1 out of range
+(program [] ((%orders bytes) (%n i64) (%sort i64) (%pos i64)) -> (i64)
+  (%ge (prim lt -1 %pos))
+  (%lt_n (prim lt %pos %n))
+  (%inr (prim and %ge %lt_n))
+  (%is0 (prim eq %sort 0))
+  (%is2 (prim eq %sort 2))
+  (%n2 (prim mul %n 2))
+  (%base (select %is2 %n2 0))
+  (%p2 (prim mul %pos 2))
+  (%at (prim add %base %p2))
+  (%u (call @sb_u16 %orders %at))
+  (%r0 (select %is0 %pos %u))
+  (%r (select %inr %r0 -1))
+  (results %r))

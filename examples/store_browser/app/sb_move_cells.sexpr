@@ -1,0 +1,23 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; sb_move_cells(bytes st, bytes rects, i64 dir) -> (bytes): move the selected cell one display position up (-1) or down (+1)
+(program [] ((%st bytes) (%rects bytes) (%dir i64)) -> (bytes)
+  (%k (call @sb_get %st 8))
+  ((%nm %rc %ed %tx %ord) (call @sb_lib %k))
+  (%cnt (call @cu_item_count %nm))
+  (%sort (call @sb_get %st 7))
+  (%sel (call @sb_get %st 9))
+  (%p (call @sb_pos %ord %cnt %sort %sel))
+  (%pneg (prim lt %p 0))
+  (%base (select %pneg 0 %p))
+  (%nxt0 (prim add %base %dir))
+  (%nm1 (prim sub %cnt 1))
+  (%nxt (call @cu_clamp %nxt0 0 %nm1))
+  (%id (call @sb_ord %ord %cnt %sort %nxt))
+  (%has (prim lt 0 %cnt))
+  (%r (if %has
+    (then
+      (%g (call @sb_goto %st %rects %id))
+      (results %g))
+    (else (results %st))))
+  (results %r))

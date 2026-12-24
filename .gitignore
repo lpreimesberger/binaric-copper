@@ -1,5 +1,6 @@
 dist/
 .scratch/
+examples/*/.build/
 .binaric/objects/*.sexpr
 .binaric/history/
 .binaric/provenance/

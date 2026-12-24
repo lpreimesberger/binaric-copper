@@ -1,0 +1,12 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; t_empty_library() -> (i64): switching to the empty library 1 leaves no selection (-1)
+(program [] () -> (i64)
+  (%st0 (call @sb_init 1280 720))
+  (%r0 (call @sb_layout %st0))
+  ((%st1 %q1) (call @sb_update %st0 %r0 4 850 18 1 #x""))
+  ((%st2 %q2) (call @sb_update %st1 %r0 7 0 0 4 #x""))
+  ((%st3 %q3) (call @sb_update %st2 %r0 7 0 0 7 #x""))
+  (%sel (call @sb_get %st3 9))
+  (%st (call @sb_get %st3 20))
+  (results %sel))

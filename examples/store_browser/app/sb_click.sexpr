@@ -1,0 +1,64 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; sb_click(bytes st, bytes rects, i64 px, i64 py) -> (bytes): pointer down with no overlay open: act on the control under the pointer
+(program [] ((%st bytes) (%rects bytes) (%px i64) (%py i64)) -> (bytes)
+  ((%x5 %y5 %w5 %h5) (call @cu_rect_get %rects 5))
+  ((%x6 %y6 %w6 %h6) (call @cu_rect_get %rects 6))
+  ((%x7 %y7 %w7 %h7) (call @cu_rect_get %rects 7))
+  ((%x8 %y8 %w8 %h8) (call @cu_rect_get %rects 8))
+  ((%x11 %y11 %w11 %h11) (call @cu_rect_get %rects 11))
+  ((%x12 %y12 %w12 %h12) (call @cu_rect_get %rects 12))
+  (%hp (call @cu_hit %px %py %x5 %y5 %w5 %h5))
+  (%hb (call @cu_hit %px %py %x6 %y6 %w6 %h6))
+  (%hs (call @cu_hit %px %py %x7 %y7 %w7 %h7))
+  (%hd (call @cu_hit %px %py %x8 %y8 %w8 %h8))
+  (%hg (call @cu_hit %px %py %x11 %y11 %w11 %h11))
+  (%hl (call @cu_hit %px %py %x12 %y12 %w12 %h12))
+  (%r (if %hp
+    (then
+      (%r1 (call @sb_open_picker %st))
+      (results %r1))
+    (else
+      (%r2 (if %hb
+        (then
+          (%rb (call @sb_set %st 6 1))
+          (%rb2 (call @sb_back %rb %rects))
+          (results %rb2))
+        (else
+          (%r3 (if %hs
+            (then
+              (%r3a (call @sb_open_search %st))
+              (results %r3a))
+            (else
+              (%r4 (if %hd
+                (then
+                  (%r4a (call @sb_density %st))
+                  (results %r4a))
+                (else
+                  (%r5 (if %hg
+                    (then
+                      (%sidx (call @cu_seg_hit %px %py %x11 %y11 %w11 %h11 3))
+                      (%ok5 (prim lt -1 %sidx))
+                      (%fg (call @sb_set %st 6 4))
+                      (%r5a (if %ok5
+                        (then
+                          (%r5b (call @sb_sort %fg %rects %sidx))
+                          (results %r5b))
+                        (else
+                          (results %fg))))
+                      (results %r5a))
+                    (else
+                      (%r6 (if %hl
+                        (then
+                          (%r6a (call @sb_click_list %st %rects %px %py))
+                          (results %r6a))
+                        (else
+                          (%r7 (call @sb_click_rows %st %rects %px %py 0))
+                          (%r8 (call @sb_click_rows %r7 %rects %px %py 1))
+                          (results %r8))))
+                      (results %r6))))
+                  (results %r5))))
+              (results %r4))))
+          (results %r3))))
+      (results %r2))))
+  (results %r))

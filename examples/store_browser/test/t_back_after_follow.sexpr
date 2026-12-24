@@ -1,0 +1,15 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; t_back_after_follow() -> (i64): after following cell_03 from cell_00, Backspace returns to cell 0
+(program [] () -> (i64)
+  (%st0 (call @sb_init 1280 720))
+  (%r0 (call @sb_layout %st0))
+  (%th (call @cu_theme 0))
+  ((%tx %ty %tw %thh) (call @cu_rect_get %r0 15))
+  ((%cx %cy %cw %ch) (call @cu_tile_box %th %tx %ty %tw %thh))
+  (%px (prim add %cx 20))
+  (%py (prim add %cy 30))
+  ((%st1 %q1) (call @sb_update %st0 %r0 4 %px %py 1 #x""))
+  ((%st2 %q2) (call @sb_update %st1 %r0 7 0 0 9 #x""))
+  (%sel (call @sb_get %st2 9))
+  (results %sel))

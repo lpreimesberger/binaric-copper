@@ -2,13 +2,5 @@
 ; SPDX-License-Identifier: MIT
 ; cu_filter_count (bytes items, bytes filter) -> (i64): items containing filter, ASCII case-insensitive; empty filter matches all
 (program [] ((%items bytes) (%filter bytes)) -> (i64)
-  (%n (call @cu_item_count %items))
-  ((%ii %cc) (theta ((%i i64 0) (%c i64 0))
-    (%it (call @cu_item %items %i))
-    (%m (call @cu_sel_contains %it %filter))
-    (%inc (select %m 1 0))
-    (%c1 (prim add %c %inc))
-    (%i1 (prim add %i 1))
-    (results (prim lt %i1 %n) %i1 %c1)))
-  (%r (select (prim lt 0 %n) %cc 0))
-  (results %r))
+  ((%n %w) (call @cu_filter_window %items %filter 0 0))
+  (results %n))

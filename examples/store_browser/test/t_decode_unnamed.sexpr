@@ -1,0 +1,8 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; t_decode_unnamed() -> (i64): the 14th call edge of wide_router is unnamed (65535)
+(program [] () -> (i64)
+  ((%nm %rc %ed %tx %ord) (call @sb_lib 0))
+  (%off (call @cu_get_i32 %rc 1352))
+  (%e (call @sb_edge %ed %off 14 13))
+  (results %e))

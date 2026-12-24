@@ -1,0 +1,25 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; sb_move(bytes st, bytes rects, i64 focus, i64 dir) -> (bytes): arrow up or down in the focused list
+(program [] ((%st bytes) (%rects bytes) (%focus i64) (%dir i64)) -> (bytes)
+  (%f5 (prim eq %focus 5))
+  (%f6 (prim eq %focus 6))
+  (%f7 (prim eq %focus 7))
+  (%r (if %f5
+    (then
+      (%a (call @sb_move_cells %st %rects %dir))
+      (results %a))
+    (else
+      (%r2 (if %f6
+        (then
+          (%b (call @sb_move_rows %st %rects 0 %dir))
+          (results %b))
+        (else
+          (%r3 (if %f7
+            (then
+              (%c (call @sb_move_rows %st %rects 1 %dir))
+              (results %c))
+            (else (results %st))))
+          (results %r3))))
+      (results %r2))))
+  (results %r))

@@ -1,0 +1,10 @@
+{
+  "region_args": {
+    "0:0": "%items",
+    "0:1": "%filter"
+  },
+  "node_outputs": {
+    "1:0": "%n",
+    "1:1": "%w"
+  }
+}

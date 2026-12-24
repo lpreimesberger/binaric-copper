@@ -1,0 +1,10 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; sb_lib_2() -> five bytes for fixture library 2 (generated, see SPEC.md data format)
+(program [] () -> (bytes bytes bytes bytes bytes)
+  (%names (const bytes #x"6f6e6c795f63656c6c"))
+  (%recs (const bytes #x"000000001a000000000000000000000000000000000000000100000000000000"))
+  (%edges (const bytes #x""))
+  (%text (const bytes #x"6e6f6e650a6936340a707572650a323837636232316366383436"))
+  (%orders (const bytes #x"00000000"))
+  (results %names %recs %edges %text %orders))

@@ -1,0 +1,13 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; t_click_scrolled() -> (i64): one wheel step (3 rows) then a click on the first visible row selects cell 3
+(program [] () -> (i64)
+  (%st0 (call @sb_init 1280 720))
+  (%r0 (call @sb_layout %st0))
+  ((%x %y %w %h) (call @cu_rect_get %r0 12))
+  (%px (prim add %x 20))
+  (%py (prim add %y 5))
+  ((%st1 %q1) (call @sb_update %st0 %r0 6 %px %py 1 #x""))
+  ((%st2 %q2) (call @sb_update %st1 %r0 4 %px %py 1 #x""))
+  (%sel (call @sb_get %st2 9))
+  (results %sel))

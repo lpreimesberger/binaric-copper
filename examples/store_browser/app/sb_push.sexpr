@@ -1,0 +1,20 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; sb_push(bytes st) -> (bytes): record the current (library, cell) as the newest of the 16 history places
+(program [] ((%st bytes)) -> (bytes)
+  (%lib (call @sb_get %st 8))
+  (%cell (call @sb_get %st 9))
+  (%hp (call @sb_get %st 22))
+  (%hl (call @sb_get %st 23))
+  (%e2 (prim mul %hp 2))
+  (%i0 (prim add 32 %e2))
+  (%i1 (prim add %i0 1))
+  (%s1 (call @sb_set %st %i0 %lib))
+  (%s2 (call @sb_set %s1 %i1 %cell))
+  (%hp1a (prim add %hp 1))
+  (%hp1 (prim bitand %hp1a 15))
+  (%hla (prim add %hl 1))
+  (%hl1 (call @cu_clamp %hla 0 16))
+  (%s3 (call @sb_set %s2 22 %hp1))
+  (%s4 (call @sb_set %s3 23 %hl1))
+  (results %s4))

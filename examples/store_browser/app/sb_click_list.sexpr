@@ -1,0 +1,24 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; sb_click_list(bytes st, bytes rects, i64 px, i64 py) -> (bytes): click a row of the cell list: select that cell
+(program [] ((%st bytes) (%rects bytes) (%px i64) (%py i64)) -> (bytes)
+  (%dens (call @sb_get %st 2))
+  (%th (call @cu_theme %dens))
+  (%rowh (call @cu_tok %th 19))
+  ((%x %y %w %h) (call @cu_rect_get %rects 12))
+  (%top (call @sb_get %st 10))
+  (%k (call @sb_get %st 8))
+  ((%nm %rc %ed %tx %ord) (call @sb_lib %k))
+  (%cnt (call @cu_item_count %nm))
+  (%sort (call @sb_get %st 7))
+  (%row (call @cu_list_hit %px %py %x %y %w %h %rowh %top %cnt))
+  (%hit (prim lt -1 %row))
+  (%f (call @sb_set %st 6 5))
+  (%r (if %hit
+    (then
+      (%id (call @sb_ord %ord %cnt %sort %row))
+      (%g (call @sb_goto %f %rects %id))
+      (results %g))
+    (else
+      (results %f))))
+  (results %r))

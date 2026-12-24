@@ -1,0 +1,13 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; t_scroll_limit() -> (i64): 40 wheel steps down over the cell list stop at 43 - 25 visible rows = 18
+(program [] () -> (i64)
+  (%st0 (call @sb_init 1280 720))
+  (%r0 (call @sb_layout %st0))
+  ((%ri %rs) (theta ((%i i64 0) (%s bytes %st0))
+    ((%s2 %q2) (call @sb_update %s %r0 6 200 300 1 #x""))
+    (%i1 (prim add %i 1))
+    (%more (prim lt %i1 40))
+    (results %more %i1 %s2)))
+  (%top (call @sb_get %rs 10))
+  (results %top))

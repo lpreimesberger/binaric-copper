@@ -1,0 +1,29 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; sb_move_rows(bytes st, bytes rects, i64 which, i64 dir) -> (bytes): move the row selection of the call (0) or used-by (1) list by dir, keeping it visible
+(program [] ((%st bytes) (%rects bytes) (%which i64) (%dir i64)) -> (bytes)
+  (%n (call @sb_row_count %st %which))
+  (%none (prim lt %n 1))
+  (%r (if %none
+    (then (results %st))
+    (else
+      (%csl (prim add 11 (prim mul %which 2)))
+      (%cur (call @sb_get %st %csl))
+      (%nxt0 (prim add %cur %dir))
+      (%nm1 (prim sub %n 1))
+      (%nxt (call @cu_clamp %nxt0 0 %nm1))
+      (%dens (call @sb_get %st 2))
+      (%th (call @cu_theme %dens))
+      (%rowh (call @cu_tok %th 19))
+      (%ri (prim add 15 %which))
+      ((%x %y %w %h) (call @cu_rect_get %rects %ri))
+      ((%cx %cy %cw %ch) (call @cu_tile_box %th %x %y %w %h))
+      (%vis (call @sb_vis %rowh %ch))
+      (%tsl (prim add 12 (prim mul %which 2)))
+      (%top0 (call @sb_get %st %tsl))
+      (%top (call @cu_scroll_to %top0 %nxt %vis %n))
+      (%s1 (call @sb_set %st %csl %nxt))
+      (%s2 (call @sb_set %s1 %tsl %top))
+      (%s3 (call @sb_set %s2 6 (prim add 6 %which)))
+      (results %s3))))
+  (results %r))

@@ -1,0 +1,10 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; sb_density(bytes st) -> (bytes): flip roomy (0) and embedded (1) density; the entry relays out and reveals the selection
+(program [] ((%st bytes)) -> (bytes)
+  (%d (call @sb_get %st 2))
+  (%nd (prim sub 1 %d))
+  (%s1 (call @sb_set %st 2 %nd))
+  (%s2 (call @sb_set %s1 6 3))
+  (%s3 (call @sb_set %s2 20 8))
+  (results %s3))

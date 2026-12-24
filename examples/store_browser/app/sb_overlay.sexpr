@@ -1,0 +1,20 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; sb_overlay(bytes st, bytes rects, i64 ek, i64 x, i64 y, i64 act, bytes text) -> (bytes, bool): the open overlay (picker 1 or sheet 2) consumes input first
+(program [] ((%st bytes) (%rects bytes) (%ek i64) (%x i64) (%y i64) (%act i64) (%text bytes)) -> (bytes bool)
+  (%ovl (call @sb_get %st 15))
+  (%isp (prim eq %ovl 1))
+  (%iss (prim eq %ovl 2))
+  (%fls (prim eq 0 1))
+  ((%o1 %c1) (if %isp
+    (then
+      ((%pa %pb) (call @sb_overlay_picker %st %rects %ek %x %y %act))
+      (results %pa %pb))
+    (else
+      ((%qa %qb) (if %iss
+        (then
+          ((%sa %sb) (call @sb_overlay_sheet %st %rects %ek %x %y %act %text))
+          (results %sa %sb))
+        (else (results %st %fls))))
+      (results %qa %qb))))
+  (results %o1 %c1))

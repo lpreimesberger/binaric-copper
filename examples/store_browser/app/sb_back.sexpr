@@ -1,0 +1,26 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; sb_back(bytes st, bytes rects) -> (bytes): return to the newest history place (library and cell); no-op when history is empty
+(program [] ((%st bytes) (%rects bytes)) -> (bytes)
+  (%hl (call @sb_get %st 23))
+  (%has (prim lt 0 %hl))
+  (%r (if %has
+    (then
+      (%hp (call @sb_get %st 22))
+      (%hpm (prim add %hp 15))
+      (%hp1 (prim bitand %hpm 15))
+      (%hl1 (prim sub %hl 1))
+      (%s1 (call @sb_set %st 22 %hp1))
+      (%s2 (call @sb_set %s1 23 %hl1))
+      (%e2 (prim mul %hp1 2))
+      (%i0 (prim add 32 %e2))
+      (%i1 (prim add %i0 1))
+      (%lib2 (call @sb_get %s2 %i0))
+      (%cell2 (call @sb_get %s2 %i1))
+      (%s3 (call @sb_set %s2 8 %lib2))
+      (%s4 (call @sb_goto %s3 %rects %cell2))
+      (%s5 (call @sb_set %s4 20 5))
+      (results %s5))
+    (else
+      (results %st))))
+  (results %r))

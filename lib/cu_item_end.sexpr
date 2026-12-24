@@ -1,0 +1,21 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; cu_item_end(bytes items, i64 from) -> (i64): offset of the first newline at or after from, else the length
+; Reads through 48-byte slices, because the engines copy the whole value for each bytes_at.
+(program [] ((%items bytes) (%from i64)) -> (i64)
+  (%len (prim bytes_len %items))
+  (%from0 (call @cu_clamp %from 0 %len))
+  ((%pos %done) (theta ((%p i64 %from0) (%d bool false))
+    (%n (call @cu_clamp (prim sub %len %p) 0 48))
+    ((%sok %chunk) (prim bytes_slice %items %p %n))
+    ((%i %hit) (theta ((%j i64 0) (%h bool false))
+      ((%ok %byte) (prim bytes_at %chunk %j))
+      (%h1 (prim and %ok (prim eq %byte 10)))
+      (%stop (prim or %h1 (prim not %ok)))
+      (%j1 (select %stop %j (prim add %j 1)))
+      (results (prim not %stop) %j1 %h1)))
+    (%p1 (prim add %p %i))
+    (%atend (prim not (prim lt %p1 %len)))
+    (%d1 (prim or %hit %atend))
+    (results (prim not %d1) %p1 %d1)))
+  (results %pos))

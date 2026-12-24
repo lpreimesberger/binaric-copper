@@ -77,9 +77,13 @@
   (%c3 (prim or %c2 %ak_close))
   (%close (prim or %c3 %can_close))
   (%pick_k (select %down_row %row %hi))
-  (%picked (call @cu_filter_nth %items %filter %pick_k))
-  (%pk_ok (prim lt -1 %picked))
   (%pk_src (prim or %down_row %ak_close))
+  (%picked (if %pk_src
+    (then
+      (%pk (call @cu_filter_nth %items %filter %pick_k))
+      (results %pk))
+    (else (results -1))))
+  (%pk_ok (prim lt -1 %picked))
   (%pk_now (prim and %pk_src %pk_ok))
   (%sel_out (select %pk_now %picked %sel))
   (%nav_hit (prim and %e_nav %isnav))

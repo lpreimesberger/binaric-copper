@@ -1,0 +1,19 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; sb_edge_items(bytes names, bytes edges, i64 off, i64 n, i64 top, i64 count) -> (bytes): names of edges top..top+count-1, joined by newline
+(program [] ((%names bytes) (%edges bytes) (%off i64) (%n i64) (%top i64) (%count i64)) -> (bytes)
+  (%nl (const bytes #x"0a"))
+  (%emp (const bytes #x""))
+  ((%jf %af) (theta ((%j i64 0) (%acc bytes #x""))
+    (%jj (prim add %top %j))
+    (%id (call @sb_edge %edges %off %n %jj))
+    (%nm (call @sb_name %names %id))
+    (%first (prim eq %j 0))
+    (%sepb (select %first %emp %nl))
+    (%acc1 (prim bytes_concat %acc %sepb %nm))
+    (%j1 (prim add %j 1))
+    (%more (prim lt %j1 %count))
+    (results %more %j1 %acc1)))
+  (%cz (prim lt 0 %count))
+  (%r (select %cz %af %emp))
+  (results %r))

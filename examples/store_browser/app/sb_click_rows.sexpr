@@ -1,0 +1,34 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; sb_click_rows(bytes st, bytes rects, i64 px, i64 py, i64 which) -> (bytes): click in the call list (0) or used-by list (1): follow the row under the pointer
+(program [] ((%st bytes) (%rects bytes) (%px i64) (%py i64) (%which i64)) -> (bytes)
+  (%dens (call @sb_get %st 2))
+  (%th (call @cu_theme %dens))
+  (%rowh (call @cu_tok %th 19))
+  (%ri (prim add 15 %which))
+  ((%x %y %w %h) (call @cu_rect_get %rects %ri))
+  ((%cx %cy %cw %ch) (call @cu_tile_box %th %x %y %w %h))
+  (%k (call @sb_get %st 8))
+  ((%nm %rc %ed %tx %ord) (call @sb_lib %k))
+  (%sel (call @sb_get %st 9))
+  (%rb (prim mul %sel 32))
+  (%wb (prim mul %which 8))
+  (%fo (prim add 8 %wb))
+  (%fn (prim add %fo 4))
+  (%at_o (prim add %rb %fo))
+  (%at_n (prim add %rb %fn))
+  (%off (call @cu_get_i32 %rc %at_o))
+  (%n (call @cu_get_i32 %rc %at_n))
+  (%tslot (prim add 12 (prim mul %which 2)))
+  (%top (call @sb_get %st %tslot))
+  (%row (call @cu_list_hit %px %py %cx %cy %cw %ch %rowh %top %n))
+  (%hit (prim lt -1 %row))
+  (%r (if %hit
+    (then
+      (%id (call @sb_row_id %st %which %row))
+      (%f (call @sb_set %st 6 (prim add 6 %which)))
+      (%g (call @sb_follow %f %rects %id))
+      (results %g))
+    (else
+      (results %st))))
+  (results %r))

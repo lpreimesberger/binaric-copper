@@ -1,0 +1,13 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; sb_open_picker(bytes st) -> (bytes): open the library picker tray with the current library highlighted
+(program [] ((%st bytes)) -> (bytes)
+  (%libs (call @sb_libs))
+  (%nl (call @cu_item_count %libs))
+  (%k (call @sb_get %st 8))
+  (%top (call @cu_scroll_to 0 %k 8 %nl))
+  (%s1 (call @sb_set %st 15 1))
+  (%s2 (call @sb_set %s1 16 %k))
+  (%s3 (call @sb_set %s2 17 %top))
+  (%s4 (call @sb_set %s3 6 0))
+  (results %s4))

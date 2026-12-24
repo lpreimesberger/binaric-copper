@@ -1,0 +1,17 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; sb_switch(bytes st, bytes rects, i64 newk) -> (bytes): change to library newk: push the place, select its first cell in the current sort, clear the filter
+(program [] ((%st bytes) (%rects bytes) (%newk i64)) -> (bytes)
+  (%p (call @sb_push %st))
+  (%s2 (call @sb_set %p 8 %newk))
+  (%emp (const bytes #x""))
+  (%s3 (call @sb_set_filter %s2 %emp))
+  ((%nm %rc %ed %tx %ord) (call @sb_lib %newk))
+  (%cnt (call @cu_item_count %nm))
+  (%sort (call @sb_get %s3 7))
+  (%id0 (call @sb_ord %ord %cnt %sort 0))
+  (%s4 (call @sb_goto %s3 %rects %id0))
+  (%has (prim lt 0 %cnt))
+  (%stat (select %has 6 10))
+  (%s5 (call @sb_set %s4 20 %stat))
+  (results %s5))

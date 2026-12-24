@@ -1,0 +1,23 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; cu_tile_box(bytes th, i64 x, y, w, h) -> (i64 ix, iy, iw, ih): the content box cu_tile gives for this rect, for hit testing
+(program [] ((%th bytes) (%x i64) (%y i64) (%w i64) (%h i64)) -> (i64 i64 i64 i64)
+  (%head (call @cu_tok %th 21))
+  (%pad (call @cu_tok %th 24))
+  (%xe (prim add %x %w))
+  (%ye (prim add %y %h))
+  (%inset (prim add 1 %pad))
+  (%cx0 (prim add %x %inset))
+  (%hp (prim add %head %pad))
+  (%cy0 (prim add %y %hp))
+  (%ix (call @cu_clamp %cx0 %x %xe))
+  (%iy (call @cu_clamp %cy0 %y %ye))
+  (%rx (prim sub %xe %inset))
+  (%by (prim sub %ye %inset))
+  (%dw (prim sub %rx %ix))
+  (%dwe (prim sub %xe %ix))
+  (%dh (prim sub %by %iy))
+  (%dhe (prim sub %ye %iy))
+  (%iw (call @cu_clamp %dw 0 %dwe))
+  (%ih (call @cu_clamp %dh 0 %dhe))
+  (results %ix %iy %iw %ih))

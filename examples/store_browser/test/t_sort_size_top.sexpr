@@ -1,0 +1,7 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; t_sort_size_top() -> (i64): size sort, first position is wide_router (17 nodes)
+(program [] () -> (i64)
+  ((%nm %rc %ed %tx %ord) (call @sb_lib 0))
+  (%c (call @sb_ord %ord 43 2 0))
+  (results %c))

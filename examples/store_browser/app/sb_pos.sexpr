@@ -1,0 +1,21 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; sb_pos(bytes orders, i64 n, i64 sort, i64 cell) -> (i64): display position of cell in sort, or -1
+(program [] ((%orders bytes) (%n i64) (%sort i64) (%cell i64)) -> (i64)
+  (%valid (prim lt -1 %cell))
+  (%byname (prim eq %sort 0))
+  (%ff (if %byname
+    (then (results (select (prim lt %cell %n) %cell -1)))
+    (else
+      ((%pp %fs) (theta ((%p i64 0) (%f i64 -1))
+        (%cid (call @sb_ord %orders %n %sort %p))
+        (%hit (prim eq %cid %cell))
+        (%fn (select %hit %p %f))
+        (%p1 (prim add %p 1))
+        (%more (prim lt %p1 %n))
+        (%nf (prim lt %fn 0))
+        (%cont (prim and %more %nf))
+        (results %cont %p1 %fn)))
+      (results %fs))))
+  (%r (select %valid %ff -1))
+  (results %r))

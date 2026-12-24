@@ -1,0 +1,14 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; t_sort_keeps_sel() -> (bool): sorting to used keeps cell 0 selected at position 1 and visible
+(program [] () -> (bool)
+  (%st0 (call @sb_init 1280 720))
+  (%r0 (call @sb_layout %st0))
+  (%st1 (call @sb_sort %st0 %r0 1))
+  (%sel (call @sb_get %st1 9))
+  ((%nm %rc %ed %tx %ord) (call @sb_lib 0))
+  (%pos (call @sb_pos %ord 43 1 %sel))
+  (%a (prim eq %sel 0))
+  (%b (prim eq %pos 1))
+  (%r (prim and %a %b))
+  (results %r))

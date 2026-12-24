@@ -1,0 +1,12 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; cu_item_at(bytes items, i64 idx) -> (i64 start, i64 end): byte range of item idx; (0, 0) when out of range
+(program [] ((%items bytes) (%idx i64)) -> (i64 i64)
+  (%len (prim bytes_len %items))
+  ((%kf %sf %ef %found) (theta ((%k i64 0) (%s i64 0) (%e i64 0) (%f bool false))
+    (%e1 (call @cu_item_end %items %s))
+    (%f1 (prim eq %k %idx))
+    (%more (prim and (prim lt %e1 %len) (prim lt %k %idx)))
+    (%s1 (select %more (prim add %e1 1) %s))
+    (results %more (prim add %k 1) %s1 %e1 %f1)))
+  (results (select %found %sf 0) (select %found %ef 0)))

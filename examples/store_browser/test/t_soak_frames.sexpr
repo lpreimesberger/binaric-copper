@@ -1,0 +1,6 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; t_soak_frames(i64 n) -> (i64): frames accepted by ui_present over n scripted events, expect n
+(program [] ((%n i64)) -> (i64)
+  ((%okc %fr) (call @t_soak_core %n))
+  (results %okc))

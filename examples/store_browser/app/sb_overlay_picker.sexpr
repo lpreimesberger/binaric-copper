@@ -1,0 +1,35 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; sb_overlay_picker(bytes st, bytes rects, i64 ek, i64 x, i64 y, i64 act) -> (bytes, bool): the open library tray sees the event first
+(program [] ((%st bytes) (%rects bytes) (%ek i64) (%x i64) (%y i64) (%act i64)) -> (bytes bool)
+  (%dens (call @sb_get %st 2))
+  (%th (call @cu_theme %dens))
+  (%rowh (call @cu_tok %th 19))
+  (%offt (call @cu_tok %th 29))
+  (%libs (call @sb_libs))
+  (%nl (call @cu_item_count %libs))
+  ((%ax %ay %aw %ah) (call @cu_rect_get %rects 5))
+  (%sw (call @sb_get %st 0))
+  (%sh (call @sb_get %st 1))
+  ((%tx %ty %tw %tq %tfl) (call @cu_picker_place %ax %ay %aw %ah %sw %sh %nl %rowh %offt))
+  (%phi (call @sb_get %st 16))
+  (%ptop (call @sb_get %st 17))
+  (%k (call @sb_get %st 8))
+  ((%op %hi %sl %tp %cons) (call @cu_picker_event 1 %phi %k %ptop %nl %ek %x %y %act %tx %ty %tw %tq %rowh))
+  (%s1 (call @sb_set %st 16 %hi))
+  (%s2 (call @sb_set %s1 17 %tp))
+  (%closed (prim eq %op 0))
+  (%same (prim eq %sl %k))
+  (%diff (prim not %same))
+  (%pick (prim and %closed %diff))
+  (%s3 (if %closed
+    (then
+      (%s3a (call @sb_set %s2 15 0))
+      (results %s3a))
+    (else (results %s2))))
+  (%s4 (if %pick
+    (then
+      (%s4a (call @sb_switch %s3 %rects %sl))
+      (results %s4a))
+    (else (results %s3))))
+  (results %s4 %cons))

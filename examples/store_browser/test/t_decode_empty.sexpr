@@ -1,0 +1,7 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; t_decode_empty() -> (i64): library 1 (empty) has no cells
+(program [] () -> (i64)
+  ((%nm %rc %ed %tx %ord) (call @sb_lib 1))
+  (%n (call @cu_item_count %nm))
+  (results %n))

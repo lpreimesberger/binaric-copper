@@ -1,0 +1,10 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; sb_u16(bytes b, i64 at) -> (i64): u16 LE at byte offset at; bytes outside the table read as 0
+(program [] ((%b bytes) (%at i64)) -> (i64)
+  ((%k0 %b0) (prim bytes_at %b %at))
+  (%at1 (prim add %at 1))
+  ((%k1 %b1) (prim bytes_at %b %at1))
+  (%hi (prim shl %b1 8))
+  (%r (prim bitor %b0 %hi))
+  (results %r))

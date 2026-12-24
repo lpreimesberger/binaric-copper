@@ -1,0 +1,8 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; sb_filter(bytes st) -> (bytes): the search filter text, the bytes after the 256-byte header
+(program [] ((%st bytes)) -> (bytes)
+  (%ln (prim bytes_len %st))
+  (%cnt (prim sub %ln 256))
+  ((%ok %f) (prim bytes_slice %st 256 %cnt))
+  (results %f))

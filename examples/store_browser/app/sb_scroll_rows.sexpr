@@ -1,0 +1,23 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; sb_scroll_rows(bytes st, bytes rects, i64 x, i64 y, i64 act, i64 which) -> (bytes): wheel over the call (0) or used-by (1) list
+(program [] ((%st bytes) (%rects bytes) (%x i64) (%y i64) (%act i64) (%which i64)) -> (bytes)
+  ((%rx %ry %rw %rh) (call @cu_rect_get %rects (prim add 15 %which)))
+  (%in (call @cu_hit %x %y %rx %ry %rw %rh))
+  (%r (if %in
+    (then
+      (%dens (call @sb_get %st 2))
+      (%th (call @cu_theme %dens))
+      (%rowh (call @cu_tok %th 19))
+      ((%cx %cy %cw %ch) (call @cu_tile_box %th %rx %ry %rw %rh))
+      (%vis (call @sb_vis %rowh %ch))
+      (%n (call @sb_row_count %st %which))
+      (%lim0 (prim sub %n %vis))
+      (%lim (select (prim lt %lim0 0) 0 %lim0))
+      (%slot (prim add 12 (prim mul %which 2)))
+      (%top0 (call @sb_get %st %slot))
+      (%top (call @cu_clamp (prim add %top0 (prim mul %act 3)) 0 %lim))
+      (%s1 (call @sb_set %st %slot %top))
+      (results %s1))
+    (else (results %st))))
+  (results %r))

@@ -1,0 +1,7 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; sb_get(bytes st, i64 k) -> (i64): state slot k (i32 LE at byte 4k); 0 out of range
+(program [] ((%st bytes) (%k i64)) -> (i64)
+  (%at (prim mul %k 4))
+  (%v (call @cu_get_i32 %st %at))
+  (results %v))

@@ -1,0 +1,12 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; sb_bits(bool hov, bool press, bool foc, bool act) -> (i64): cu_ state bits, 1 hover 2 pressed 4 focus 16 active
+(program [] ((%hov bool) (%press bool) (%foc bool) (%act bool)) -> (i64)
+  (%hv (select %hov 1 0))
+  (%pv (select %press 2 0))
+  (%fv (select %foc 4 0))
+  (%av (select %act 16 0))
+  (%a (prim add %hv %pv))
+  (%b (prim add %a %fv))
+  (%c (prim add %b %av))
+  (results %c))

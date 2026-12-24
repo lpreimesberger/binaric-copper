@@ -73,6 +73,7 @@ Options are one `bytes` value, items separated by `\n`. Empty bytes is 0 items.
 | --- | --- |
 | `cu_item_count` | `(bytes items) -> (i64)` |
 | `cu_item` | `(bytes items, i64 idx) -> (bytes)`; empty if out of range |
+| `cu_item_at` / `cu_item_end` | `(items, idx) -> (i64 start, i64 end)`; `(items, from) -> (i64)` offset of the next newline or the end. To visit many items, start at `cu_item_at` and step with `cu_item_end`; `cu_item` scans from the start |
 
 ## 4. Tokens
 
@@ -149,7 +150,8 @@ Normalized events are `(ek, x, y, act)`:
 
 * `cu_event_window(kind, a, b, c) -> (ek, x, y, act)` maps `ui_poll_event`. Tab is next, Shift+Tab
   prev, arrows, Enter activate, Escape cancel, Backspace backspace. Space and other characters come
-  only as text (8). Non-left buttons and key-ups give 0. Redraw requested gives 2.
+  only as text (8). Non-left buttons and key-ups give 0. Redraw requested gives 0: it is not a resize,
+  so open overlays stay open; just present a frame.
 * `cu_event_encoder(delta, pressed, held) -> (ek, x, y, act)`: held gives cancel, else pressed gives
   activate, else delta < 0 prev, > 0 next, 0 none.
 
@@ -165,6 +167,7 @@ returns `(buf, i64)` unless stated. Controls are drawn at the rect given; they n
 | `ui:action_bar` | `cu_action_bar` | `bytes title`: raised background, 1px bottom rule, 3px amber mark at the left, bold title |
 | `ui:status_bar` | `cu_status_bar` | `bytes left, bytes right`: tile background, 1px top rule, small muted text |
 | `ui:tile` | `cu_tile` | `bytes title, i64 state` returns `(buf, i64, ix, iy, iw, ih)`: SET_SCISSOR to the rect, background, 1px border (focus colour if focused), header with bold title and rule. The last four are the padded content box. Must be closed by `cu_tile_end(b, c)` |
+| | `cu_tile_box` | `(bytes th, x, y, w, h) -> (ix, iy, iw, ih)`: the same content box without drawing, for hit testing and layout |
 | `ui:button` | `cu_button` | `bytes label, i64 state`: active = accent fill, with a second inner ring in text.on_accent when focused |
 | `ui:badge` | `cu_badge` | `bytes text, i64 tone`: tone 0 neutral, 1 accent, 2 amber, 3 ok, 4 danger; tinted border and text on raised |
 | `ui:toggle` | `cu_toggle` | `bytes label, i64 on, i64 state`: label left, pill track and knob right |
@@ -191,6 +194,7 @@ There is no generic dropdown.
 | | `cu_sheet` | `(b, c, th, sw, sh, bytes title, bytes items, bytes filter, i64 sel, i64 hi, i64 top)`: scrim, panel, bold title, filter line, filtered rows |
 | | `cu_sheet_event` | below |
 | | `cu_filter_count` / `cu_filter_nth` | `(items, filter) -> (i64)` / `(items, filter, k) -> (i64)` original index or -1. Case-insensitive (ASCII) substring; empty filter matches all |
+| | `cu_filter_window` | `(items, filter, i64 first, i64 cnt) -> (i64 total, bytes win)`: count and visible matches in one pass; 12 bytes per match: index, start, length as i32. Use this, not `cu_filter_nth` per row |
 
 **Placement.** Tray width = `max(aw, 160)` clamped to `sw - 2*offset`; height = `n*row_h + 2`. Below the anchor at
 `ay + ah + offset` if it fits above `sh - offset`; else above at `ay - offset - h` if that is

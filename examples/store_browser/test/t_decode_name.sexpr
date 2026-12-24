@@ -1,0 +1,7 @@
+; Copyright (c) 2026 Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+; t_decode_name() -> (bytes): cell 42 of library 0 is wide_router
+(program [] () -> (bytes)
+  ((%nm %rc %ed %tx %ord) (call @sb_lib 0))
+  (%s (call @sb_name %nm 42))
+  (results %s))
