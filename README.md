@@ -73,6 +73,7 @@ in `test/heavy.json` are left out of `binaric.json`.
   copy a `buf` on every operation.
 * **ESP32.** Copper's cells run on an ESP32-S3 with the
   [binaric-esp32](https://github.com/lpreimesberger/binaric-esp32) kernel v0.4.0 or later; its `examples/copper` is a
-  small app. An app there has at most 64 cells, so the Workbench does not fit.
+  small app. Building a board app needs Binaric 0.1+26 or later: older builds do not know `draw_text/2`, which
+  `cu_px_text` uses. An app there has at most 64 cells, so the Workbench does not fit.
 * **Text** widths are computed for the mono font, because pure cells cannot measure text. Text must be valid UTF-8.
 * A frame that outgrows its buffer is cut at the last whole command and reported with `ok = false`.
